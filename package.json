@@ -12,7 +12,9 @@
     "benchmark": "node scripts/benchmark.js",
     "check": "node scripts/benchmark.js --check",
     "query": "node scripts/query.js",
+    "semantic": "node scripts/semantic-query.js",
     "profile": "node scripts/profile.js",
+    "profile:semantic": "node scripts/semantic-profile.js",
     "export:corpus": "node scripts/export.js",
     "parity": "node scripts/parity.js"
   },

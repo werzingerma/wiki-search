@@ -4,6 +4,9 @@ import { loadCases, documents } from '../src/data.js'
 import { evaluate } from '../src/evaluation.js'
 import { markdown } from '../src/report.js'
 import { compare, comparisonMarkdown } from '../src/compare.js'
+import { models, loadVectors } from '../src/vectors.js'
+import { compareModel } from '../src/semantic-evaluation.js'
+import { semanticMarkdown } from '../src/semantic-report.js'
 
 const args = process.argv.slice(2)
 const check = args.length === 1 && args[0] === '--check'
@@ -31,11 +34,28 @@ for (const name of ['full', 'home']) {
   }
 }
 
+const semantic = { split: 'dev', documents: documents.length, models: {} }
+for (const name of Object.keys(models)) {
+  const result = compareModel(cases, loadVectors(name, cases), keyword)
+  semantic.models[name] = result
+  console.log(
+    name,
+    'auf Platz eins ohne Filter',
+    result.full.raw.summary.correctFirst,
+    'mit Filter',
+    result.full.filtered.summary.correctFirst,
+    'ab',
+    result.threshold,
+  )
+}
+
 const reports = {
   'baseline.json': JSON.stringify(results, null, 2) + '\n',
   'baseline.md': markdown(results),
   'keyword.json': JSON.stringify(keyword, null, 2) + '\n',
   'keyword.md': comparisonMarkdown(results, keyword),
+  'semantic.json': JSON.stringify(semantic, null, 2) + '\n',
+  'semantic.md': semanticMarkdown(semantic, keyword, cases),
 }
 if (!check) mkdirSync('results', { recursive: true })
 for (const [file, text] of Object.entries(reports)) {

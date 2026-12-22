@@ -2,13 +2,13 @@
 
 Wenn ich „Overfitting“ eingebe, finde ich [meine Notiz](https://werzingerma.github.io/#n34) sofort. Bei „Mein Modell lernt auswendig“ bleibt die Liste in der bisherigen Suche leer. Lösche ich das erste Wort, taucht die Notiz wieder auf. An diesem kleinen Unterschied hat der Versuch angefangen.
 
-In **Phase 01** habe ich die Suche meines [Entwickler-Wikis](https://werzingerma.github.io/#suche) nachgebaut. In **Phase 02** probiere ich aus, wie weit ich mit einer klassischen Wortsuche komme. Bei 72 von 87 beantwortbaren Entwicklungsanfragen steht jetzt ein passender Abschnitt ganz oben. Vorher waren es 34. Die neue Suche läuft hier im Repository. Im Portfolio ist noch die ursprüngliche Version eingebaut.
+In **Phase 01** habe ich die Suche meines [Entwickler-Wikis](https://werzingerma.github.io/#suche) nachgebaut. In **Phase 02** habe ich die Wortsuche verbessert. In **Phase 03** vergleiche ich sie mit drei lokalen Embedding-Modellen. Die Versuche laufen hier im Repository. Im Portfolio ist noch die ursprüngliche Version eingebaut.
 
-[Vergleich aller fünf Schritte](results/keyword.md) · [Ranglisten als JSON](results/keyword.json) · [Ursprüngliche Messung](results/baseline.md) · [Entwicklungsfragen](data/dev.tsv)
+[Semantische Suche](results/semantic.md) · [Wortsuche](results/keyword.md) · [Ursprüngliche Messung](results/baseline.md) · [Entwicklungsfragen](data/dev.tsv)
 
 ## Selbst ausprobieren
 
-Ich verwende Node.js 22.15.0 und npm. Alle Dokumente und Suchfragen liegen im Repository. Nach der Installation funktioniert die Messung offline.
+Ich verwende Node.js 22.15.0 und npm. Alle Dokumente, Entwicklungsfragen und vorberechneten Vektoren liegen im Repository. Nach der Installation funktioniert der Vergleich offline. Für eigene Fragen an ein Embedding-Modell brauche ich zusätzlich [Python und das jeweilige Modell](#eigene-fragen).
 
 ```sh
 git clone https://github.com/werzingerma/wiki-search.git
@@ -17,11 +17,91 @@ npm ci
 npm run query -- "Overfitting"
 npm run query -- "Mein Modell lernt auswendig"
 npm run query -- --compare "Lernarte"
+npm run semantic -- gemma "Warum ist mein Modell nur auf den Trainingsdaten gut?"
+npm run semantic -- e5 "Mein Modell lernt auswendig"
+npm run semantic -- minilm "Random Forest"
 npm test
 npm run check
 ```
 
 `npm run query` zeigt die ersten fünf Treffer der neuen Vollsuche und die bis zu drei Vorschläge für die Startseite. Mit `--compare` sehe ich auch die bisherige Suche und alle Zwischenschritte samt Suchbegriffen. Mit `npm run check` berechne ich die Ergebnisse im Speicher neu und vergleiche sie mit den gespeicherten Berichten. `npm run benchmark` schreibt die Berichte neu.
+
+## Phase 03
+
+### Was erkennt die Suche an der Bedeutung?
+
+„Warum ist mein Modell nur auf den Trainingsdaten gut?“ In der Wortsuche steht ein Artikel über kleine Sprachmodelle ganz oben. Die Notiz zu Overfitting fehlt sogar unter den ersten fünf Treffern. E5, MiniLM und EmbeddingGemma finden sie alle auf Platz eins.
+
+Ich hätte erwartet, dass „Mein Modell lernt auswendig“ mindestens genauso einfach ist. Diesmal gewinnt die Wortsuche. E5 schlägt Knowledge Distillation vor, die anderen beiden Modelle zeigen mir den Artikel über Pretraining. An diesen zwei Formulierungen lässt sich gut sehen, warum ich mir die einzelnen Treffer ansehe.
+
+### Was mache ich, wenn die Antwort fehlt?
+
+Bei 87 meiner 100 Entwicklungsfragen kenne ich mindestens einen passenden Abschnitt. Bei den übrigen 13 soll die Liste leer bleiben. Eine Suche nach dem ähnlichsten Text hat damit ein Problem. Selbst wenn alle Texte schlecht passen, liegt einer davon vorne.
+
+| Verfahren | Richtiger erster Treffer ohne Filter | Mit Filter | Fehlalarme mit Filter |
+| --- | ---: | ---: | ---: |
+| E5 Small | 56/87 | 26/87 | 1/13 |
+| MiniLM | 53/87 | 39/87 | 1/13 |
+| EmbeddingGemma | 77/87 | 66/87 | 1/13 |
+
+Die Wortsuche aus Phase 02 hat 72 richtige erste Treffer und einen Fehlalarm. Ohne Filter liefern alle drei Modelle bei jeder unbeantwortbaren Frage einen Vorschlag. Deshalb habe ich für jedes Modell den kleinsten Grenzwert in Tausendstelschritten gesucht, bei dem höchstens ein Fehlalarm übrig bleibt. Ein Treffer wird ab diesem Wert angezeigt. In diesem Versuch sind die Grenzen 0,866 für E5, 0,501 für MiniLM und 0,410 für EmbeddingGemma. Diese Werte sind Kosinusähnlichkeiten und keine Wahrscheinlichkeiten.
+
+Für die Schwelle entscheidet hier schon der zweithöchste Wert unter den 13 Negativfällen. Ich verwende zur Auswertung dieselben Fragen, mit denen ich die Schwelle eingestellt habe. Die geringe Zahl an Fehlalarmen ist dadurch vorgegeben. Ob die Regeln bei anderen Fragen halten, ist offen. Die 50 Abschlussfragen bleiben reserviert.
+
+Der knappe Fall ist für mich „Warum ändert sich die Antwort bei höherer Temperatur?“. EmbeddingGemma findet den richtigen [Abschnitt zum Sampling](https://werzingerma.github.io/#n52) mit 0,412. Die Frage „GitHub Rechnung als PDF herunterladen“ landet bei 0,421 im [Projekt für wissenschaftliche Berichte](https://werzingerma.github.io/#osws). Drehe ich die Schwelle hoch genug, um die falsche Anleitung zu entfernen, verliere ich vorher die richtige.
+
+### Vom Artikel zur Rangliste
+
+Ich übernehme die 113 Dokumente aus Phase 01 und behalte die IDs der Abschnitte. Bei langen Texten würde ein festes Tokenlimit ausgerechnet das Beispiel am Ende abschneiden. Also zerlege ich den Text in Fenster von 96 Tokens. Zwei benachbarte Fenster teilen sich 16 Tokens. Den Titel, einen gegebenenfalls abweichenden Themennamen und das jeweilige Dokumentpräfix stelle ich jedem Fenster voran. Dafür reserviere ich zusammen höchstens 24 Tokens. Jeder Tokenizer zerlegt den Text etwas anders. Für E5 und MiniLM entstehen je 472 Fenster, für EmbeddingGemma 481.
+
+Die [lokale Berechnung](semantic/encode.py) verarbeitet jedes Fenster einzeln und ohne Auffüllung. Bei [E5](https://huggingface.co/intfloat/multilingual-e5-small) kennzeichne ich Suchanfragen mit `query: ` und Dokumente mit `passage: `. Bei [MiniLM](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2) entfällt das Präfix. Bei beiden bilde ich den Mittelwert der Tokenvektoren. Bei [EmbeddingGemma](https://huggingface.co/onnx-community/embeddinggemma-300m-ONNX) verwende ich die Vorlage für Suchanfragen und Dokumenttitel sowie den fertigen Modellausgang `sentence_embedding`.
+
+Ich normiere alle Vektoren auf Länge eins. Dann reicht im [JavaScript-Code](src/semantic.js) das Skalarprodukt für die Kosinusähnlichkeit. Jedes Dokument erhält den Wert seines besten Fensters und erscheint höchstens einmal. Ein langer Artikel hat dadurch mehr Chancen auf einen hohen Zufallstreffer. Die [Ranglisten](results/semantic.json) enthalten die Fensternummer ab eins, den Wert und die Filterentscheidung für die ersten fünf Dokumente. Die Startseite übernimmt die ersten drei Plätze derselben Liste.
+
+### Was kostet eine Anfrage auf meinem Rechner?
+
+Gemessen auf einem i9-9900K unter Windows mit vier CPU-Threads und quantisierten ONNX-Modellen. Die Dateigröße enthält Modell und Tokenizer. Die Ladezeit beginnt nach dem Download und der Prüfsummenkontrolle. Die Zeiten pro Frage gelten für das bereits geladene Modell nach dem Indexieren.
+
+| Modell | Dateien | Laden | Index aufbauen | Anfrage p50 / p95 | Prozessspeicher nach 100 Fragen |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| E5 Small | 135 MB | 608 ms | 5,0 s | 2,6 / 3,4 ms | 467 MB |
+| MiniLM | 135 MB | 583 ms | 4,9 s | 2,1 / 3,0 ms | 466 MB |
+| EmbeddingGemma | 330 MB | 1.116 ms | 72,6 s | 101,9 / 105,2 ms | 1.420 MB |
+
+Die Spalte zum Speicher zeigt den gesamten Python-Prozess zum Messzeitpunkt. Für die spätere Website interessiert mich besonders der Unterschied zwischen den fertigen Dokumentvektoren und dem Modell. Die Vektoren belegen je nach Modell rund 0,72 oder 1,48 MB. Eine neue Frage muss aber mit demselben Modell eingebettet werden. Das wäre der große Download im Browser.
+
+Mit `npm run profile:semantic` messe ich den Vergleich und die Sortierung der Vektoren in Node separat. Nach zwei Aufwärmrunden laufen 1.000 Anfragen pro Modell. Die Werte für die Einbettung stammen aus dem letzten lokalen Python-Lauf, sofern vorhanden. Die [gespeicherte Messung](results/semantic-profile.json) ist ein einzelner Durchlauf auf meinem Rechner. Die Browserlaufzeit ist noch offen.
+
+### Was ich für die kombinierte Suche mitnehme
+
+EmbeddingGemma löst mit Filter elf Fragen, bei denen die Wortsuche auf Platz eins danebenliegt. Gleichzeitig gehen 17 richtige erste Treffer verloren. Gerade diese beiden Gruppen würde ich als Erstes vergleichen, wenn beide Verfahren gemeinsam eine Rangliste erzeugen. Die [Einzelbeispiele](results/semantic.md) zeigen auch, bei welchen Fragen beide falsch liegen.
+
+### Eigene Fragen
+
+Für eine der gespeicherten Entwicklungsfragen verwendet `npm run semantic` den vorhandenen Anfragevektor. Bei jeder anderen Eingabe startet es einen lokalen Python-Prozess und übergibt die Frage per Standardeingabe. Dafür habe ich Python 3.13 verwendet. Unter Windows richte ich beispielsweise E5 so ein.
+
+```powershell
+py -3.13 -m venv .local/semantic
+.local/semantic/Scripts/python.exe -m pip install -r semantic/requirements.txt
+.local/semantic/Scripts/python.exe semantic/download.py e5
+npm run semantic -- e5 "Warum schwankt meine Vorhersage so stark?"
+```
+
+Unter Linux und macOS verwende ich `python3.13` und `.local/semantic/bin/python`. Über `WIKI_PYTHON` kann ich einen anderen Python-Interpreter wählen. Für die anderen Modelle ersetze ich `e5` durch `minilm` oder `gemma`. Wird kein Modellname beim Download angegeben, lädt das Skript alle drei Modelle mit zusammen rund 601 MB. Lange Fragen über 128 Tokens inklusive Präfix und Sonderzeichen werden abgewiesen. Bei einem separaten CLI-Aufruf kommt die Ladezeit jedes Mal hinzu.
+
+Die [Modelldateien und Prüfsummen](semantic/models.json) sind auf feste Versionen der ONNX-Exporte von [Xenova für E5](https://huggingface.co/Xenova/multilingual-e5-small), [Xenova für MiniLM](https://huggingface.co/Xenova/paraphrase-multilingual-MiniLM-L12-v2) und [ONNX Community für EmbeddingGemma](https://huggingface.co/onnx-community/embeddinggemma-300m-ONNX) festgelegt. Die Gewichte bleiben unter `.local/models`. Für die Nutzung der Modelle gelten die jeweiligen Modellbedingungen. An Hugging Face gehen beim Herunterladen nur Dateianfragen.
+
+Mit allen drei Modellen kann ich die gespeicherten Vektoren stichprobenartig prüfen. Für einen vollständigen Neuaufbau führe ich anschließend die drei Encoder-Läufe aus. Sie überschreiben die jeweiligen lokalen Vektordateien. Je nach Laufzeitumgebung kann es kleine numerische Abweichungen geben.
+
+```powershell
+.local/semantic/Scripts/python.exe semantic/download.py
+.local/semantic/Scripts/python.exe semantic/test_encoder.py
+.local/semantic/Scripts/python.exe semantic/encode.py e5
+.local/semantic/Scripts/python.exe semantic/encode.py minilm
+.local/semantic/Scripts/python.exe semantic/encode.py gemma
+npm run benchmark
+npm run profile:semantic
+```
 
 ## Phase 02 · Was bringt welcher Schritt?
 

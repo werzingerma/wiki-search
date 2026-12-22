@@ -3,3 +3,5 @@ coverage/
 *.log
 .env*
 .local/
+__pycache__/
+.venv/

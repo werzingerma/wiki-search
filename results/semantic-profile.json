@@ -1,0 +1,72 @@
+{
+  "node": "v22.15.0",
+  "cpu": "Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz",
+  "models": {
+    "e5": {
+      "embedding": {
+        "python": "3.13.0",
+        "system": "Windows",
+        "cpuThreads": 4,
+        "provider": "CPUExecutionProvider",
+        "modelBytes": 135390915,
+        "loadMs": 608.03,
+        "indexMs": 5009.49,
+        "queries": 100,
+        "passages": 472,
+        "rssAfterQueries": 467009536,
+        "p50Ms": 2.574,
+        "p95Ms": 3.419
+      },
+      "ranking": {
+        "indexBytes": 724992,
+        "queries": 1000,
+        "p50Ms": 0.224,
+        "p95Ms": 0.25
+      }
+    },
+    "gemma": {
+      "embedding": {
+        "python": "3.13.0",
+        "system": "Windows",
+        "cpuThreads": 4,
+        "provider": "CPUExecutionProvider",
+        "modelBytes": 329781810,
+        "loadMs": 1115.76,
+        "indexMs": 72590.17,
+        "queries": 100,
+        "passages": 481,
+        "rssAfterQueries": 1419653120,
+        "p50Ms": 101.851,
+        "p95Ms": 105.161
+      },
+      "ranking": {
+        "indexBytes": 1477632,
+        "queries": 1000,
+        "p50Ms": 1.027,
+        "p95Ms": 1.113
+      }
+    },
+    "minilm": {
+      "embedding": {
+        "python": "3.13.0",
+        "system": "Windows",
+        "cpuThreads": 4,
+        "provider": "CPUExecutionProvider",
+        "modelBytes": 135391039,
+        "loadMs": 583.31,
+        "indexMs": 4932.31,
+        "queries": 100,
+        "passages": 472,
+        "rssAfterQueries": 466452480,
+        "p50Ms": 2.14,
+        "p95Ms": 3.025
+      },
+      "ranking": {
+        "indexBytes": 724992,
+        "queries": 1000,
+        "p50Ms": 0.515,
+        "p95Ms": 0.562
+      }
+    }
+  }
+}
