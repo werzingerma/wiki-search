@@ -1,8 +1,8 @@
 # Wiki Search
 
-Wenn ich „Overfitting“ eingebe, finde ich [meine Notiz](https://werzingerma.github.io/#n34) sofort. Bei „Mein Modell lernt auswendig“ bleibt die Liste in der bisherigen Suche leer. Lösche ich das erste Wort, taucht die Notiz wieder auf. An diesem kleinen Unterschied hat der Versuch angefangen.
+Wenn ich „Overfitting“ eingab, fand ich [meine Notiz](https://werzingerma.github.io/#n34) sofort. Bei „Mein Modell lernt auswendig“ blieb die Liste leer. Löschte ich das erste Wort, tauchte die Notiz wieder auf. An diesem kleinen Unterschied hat der Versuch angefangen.
 
-In **Phase 01** habe ich die Suche meines [Entwickler-Wikis](https://werzingerma.github.io/#suche) nachgebaut. In **Phase 02** habe ich die Wortsuche verbessert und in **Phase 03** drei lokale Embedding-Modelle ausprobiert. In **Phase 04** untersuche ich, wann es sich lohnt, ein Modell dazuzunehmen. Im Portfolio läuft noch die ursprüngliche Suche.
+In **Phase 01** habe ich die Suche meines [Entwickler-Wikis](https://werzingerma.github.io/#suche) nachgebaut. In **Phase 02** habe ich die Wortsuche verbessert und in **Phase 03** drei lokale Embedding-Modelle ausprobiert. In **Phase 04** habe ich untersucht, wann es sich lohnt, ein Modell dazuzunehmen. In **Phase 05** habe ich die Suche ins Wiki eingebaut.
 
 [Hybride Suche](results/hybrid.md) · [Semantische Suche](results/semantic.md) · [Wortsuche](results/keyword.md) · [Ursprüngliche Messung](results/baseline.md) · [Entwicklungsfragen](data/dev.tsv)
 
@@ -28,6 +28,25 @@ npm run check
 ```
 
 `npm run query` zeigt die ersten fünf Treffer der neuen Vollsuche und die bis zu drei Vorschläge für die Startseite. Mit `--compare` sehe ich auch die bisherige Suche und alle Zwischenschritte samt Suchbegriffen. Mit `npm run check` berechne ich die Ergebnisse im Speicher neu und vergleiche sie mit den gespeicherten Berichten. `npm run benchmark` schreibt die Berichte neu.
+
+## Phase 05
+
+### Was passiert im Browser?
+
+Bei „Mein Modell lernt auswendig“ steht Overfitting jetzt direkt an erster Stelle. Dafür reicht schon die Wortsuche. Zum Ausprobieren der zweiten Suche gebe ich in der [Vollsuche](https://werzingerma.github.io/#suche) „Warum ist mein Modell nur auf den Trainingsdaten gut?“ ein. Zuerst steht dort der Artikel über kleine Sprachmodelle. Wenn ich unter „Semantische Suche“ das Modell einschalte, rückt Overfitting nach vorne.
+
+Die Wortsuche läuft bei jedem Tastendruck. Wenn der erste Treffer unvollständig ist oder die Liste leer bleibt, wartet die zweite Suche 350 ms nach der letzten Eingabe. Dann berechnet ein Web Worker die Einbettung der Frage mit ONNX Runtime und WebAssembly. Für die Dokumente liegen die Vektoren schon vor. Auch wenn die Berechnung ein bisschen dauert, kann ich weitertippen. Eine verspätete Antwort auf eine frühere Eingabe wird verworfen.
+
+Für den ersten Start lädt der Browser rund 330 MB Modelldaten von Hugging Face und 14 MB für Laufzeit und Index von der Website. Beim Test ist mir aufgefallen, dass Chrome zwei der drei Modelldateien gespeichert hat. Ausgerechnet die größte mit 309 MB fehlte nach dem Neuladen. Ich zerlege sie deshalb zum Speichern in vier Teile. Vor der Berechnung prüfe ich die wieder zusammengesetzte Datei gegen die hinterlegte Prüfsumme. Die Fragen gehen an keinen Suchdienst.
+
+### Zwei Stellen, an denen ich aufpassen muss
+
+- Ein neuer Absatz kann die Vektoren verändern, selbst wenn die Artikel-ID gleich bleibt. Deshalb prüft der Build den Inhalt aller Suchfelder gegen den Stand, aus dem ich die Vektoren berechnet habe. Bei einer Abweichung bleibt die Wortsuche aktiv und die Modelloption verschwindet bis zur nächsten Aktualisierung.
+- Eine lange Eingabe ist nicht automatisch ein guter Test für das Tokenlimit. Ich hatte 140-mal „Beispiel“ eingegeben. Die Wortsuche zählt das als einen bekannten Begriff und startet das Modell gar nicht. Erst mit einem unbekannten Wort lande ich tatsächlich im Test für zu lange Modellanfragen.
+
+Das Portfolio bindet die Suchlogik aus diesem Repository über einen festen Commit ein. Der [Browsertest](https://github.com/werzingerma/werzingerma.github.io/blob/main/_engineering/scripts/search-browser.mjs) vergleicht beide Eingabefelder mit den Ergebnissen aus Phase 02. Im optionalen Lauf mit dem echten Modell vergleiche ich die ersten fünf Treffer der 39 Fallback-Fragen mit Phase 04. Die 50 Abschlussfragen bleiben außen vor.
+
+[Einbindung in Angular](https://github.com/werzingerma/werzingerma.github.io/blob/main/_engineering/src/wiki-search.ts) · [Berechnung im Worker](https://github.com/werzingerma/werzingerma.github.io/blob/main/_engineering/src/embedding.worker.js)
 
 ## Phase 04
 
