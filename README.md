@@ -1,10 +1,10 @@
 # Wiki Search
 
-Wenn ich „Overfitting“ eingebe, finde ich [meine Notiz](https://werzingerma.github.io/#n34) sofort. Bei „Mein Modell lernt auswendig“ bleibt die Liste leer. Das Wort „mein“ reicht hier schon aus, um den Treffer zu verlieren.
+Wenn ich „Overfitting“ eingebe, finde ich [meine Notiz](https://werzingerma.github.io/#n34) sofort. Bei „Mein Modell lernt auswendig“ bleibt die Liste in der bisherigen Suche leer. Lösche ich das erste Wort, taucht die Notiz wieder auf. An diesem kleinen Unterschied hat der Versuch angefangen.
 
-Wie viel davon lässt sich mit einer besseren Wortsuche lösen? Und bei welchen Fragen lohnt es sich, ein zusätzliches Modell in den Browser zu laden? Für den Vergleich brauche ich erst einmal einen festen Ausgangspunkt. **Phase 01** bildet die bisherige Suche meines [Entwickler-Wikis](https://werzingerma.github.io/#suche) nach.
+In **Phase 01** habe ich die Suche meines [Entwickler-Wikis](https://werzingerma.github.io/#suche) nachgebaut. In **Phase 02** probiere ich aus, wie weit ich mit einer klassischen Wortsuche komme. Bei 72 von 87 beantwortbaren Entwicklungsanfragen steht jetzt ein passender Abschnitt ganz oben. Vorher waren es 34. Die neue Suche läuft hier im Repository. Im Portfolio ist noch die ursprüngliche Version eingebaut.
 
-[Messbericht mit allen Anfragen](results/baseline.md) · [Einzelwerte als JSON](results/baseline.json) · [Entwicklungsfragen](data/dev.tsv)
+[Vergleich aller fünf Schritte](results/keyword.md) · [Ranglisten als JSON](results/keyword.json) · [Ursprüngliche Messung](results/baseline.md) · [Entwicklungsfragen](data/dev.tsv)
 
 ## Selbst ausprobieren
 
@@ -16,13 +16,53 @@ cd wiki-search
 npm ci
 npm run query -- "Overfitting"
 npm run query -- "Mein Modell lernt auswendig"
+npm run query -- --compare "Lernarte"
 npm test
 npm run check
 ```
 
-`npm run query` zeigt die ersten fünf Treffer der Vollsuche und die bis zu drei Vorschläge auf der Startseite. Mit `npm run check` berechne ich die Ergebnisse im Speicher neu und vergleiche sie mit beiden gespeicherten Berichten. `npm run benchmark` schreibt die Berichte neu.
+`npm run query` zeigt die ersten fünf Treffer der neuen Vollsuche und die bis zu drei Vorschläge für die Startseite. Mit `--compare` sehe ich auch die bisherige Suche und alle Zwischenschritte samt Suchbegriffen. Mit `npm run check` berechne ich die Ergebnisse im Speicher neu und vergleiche sie mit den gespeicherten Berichten. `npm run benchmark` schreibt die Berichte neu.
 
-## Was die Suche heute findet
+## Phase 02 · Was bringt welcher Schritt?
+
+Jede Zeile baut auf der vorherigen auf. Die Reihenfolge spielt dabei eine Rolle. „Cosinusähnlichkeit“ findet schon die Tippfehlerkorrektur, weil sich das Wort nur in einem Buchstaben von „Kosinusähnlichkeit“ unterscheidet. Das Wörterbuch bekommt dafür später keinen zusätzlichen Punkt.
+
+| Vollsuche | Passender erster Treffer | Leere Liste trotz Antwort | Fehlalarme |
+| --- | ---: | ---: | ---: |
+| Ausgangspunkt | 34/87 | 51 | 2/13 |
+| Schreibweise und Stoppwörter | 38/87 | 47 | 2/13 |
+| Tippfehler | 49/87 | 35 | 2/13 |
+| Wortstämme | 54/87 | 28 | 2/13 |
+| Synonyme | 55/87 | 27 | 2/13 |
+| Neue Gewichtung und Teiltreffer | 72/87 | 6 | 1/13 |
+
+### Was mit einer Frage passiert
+
+Bei „Mein Modell lernt auswendig“ reicht es, „mein“ wegzulassen. Großschreibung, verschiedene Unicode-Schreibweisen und ß vereinheitliche ich vorher. Wörter wie „nicht“ und „ohne“ bleiben erhalten. Bei einer reinen Stoppwortanfrage gibt es keine Vorschläge. Eine Suche nach „C++“ soll sich weiterhin von „C#“ unterscheiden.
+
+Bei „Lernarte“ sind zwei Buchstaben vertauscht. Ich tausche benachbarte Zeichen probeweise zurück und schaue im Wortschatz des Index nach. Nur wenn genau eine Korrektur passt, übernehme ich sie. Für unbekannte Wörter aus 5 bis 40 Buchstaben erlaubt MiniSearch sonst einen Bearbeitungsschritt. Bei „E18“ wäre ein einziger Schritt zu „E17“ schon ein ganz anderer Fehler. Kennungen mit Buchstaben und Ziffern müssen deshalb auch bei längeren Fragen exakt vorkommen.
+
+Für deutsche Wortformen verwende ich den Stemmer aus `@orama/stemmers/german`. „Haus“ und „Häuser“ bekommen denselben Stamm. Bei englischen Begriffen muss ich etwas aufpassen. Aus „Forest“ würde der Stemmer „for“ machen. Wenn so ein Stoppwort entsteht, behalte ich die ursprüngliche Form.
+
+Das [kleine Wörterbuch](src/german.js) verarbeitet Wortgruppen vor dem Kürzen der Endungen. „Learning Rate“ und „Lernrate“ bekommen einen gemeinsamen Suchbegriff. Beim Indexieren behalte ich zusätzlich die Einzelwörter, damit ich auch nach „Learning“ allein suchen kann. Die Stufen zeigen, wann welche Funktion dazukommt. Die Verarbeitung einer einzelnen Frage folgt dabei der Reihenfolge im Code.
+
+### Warum „PDF bearbeiten“ kein Treffer mehr ist
+
+Im Artikel über Agenten steht am Anfang, wie ich eine Anfrage **bearbeiten** möchte. Viel später geht es um **PDF**. Früher haben diese beiden Wörter für einen Treffer gereicht. Für zwei Suchbegriffe verlange ich jetzt, dass beide innerhalb von 60 aufbereiteten Wörtern vorkommen.
+
+Bei längeren Anfragen lasse ich Teiltreffer zu. Mindestens 60 Prozent der unterschiedlichen Begriffe müssen passen, aufgerundet und mindestens zwei. Bei einem Teiltreffer muss diese Mindestzahl auch im selben Fenster vorkommen. Enthält ein Dokument alle drei oder mehr Begriffe, darf es auch mit größerem Abstand in der Liste bleiben.
+
+Die [Sortierung](src/keyword.js) startet mit dem MiniSearch-Score. Der Titel behält sein bisheriges Gewicht, der Name bekommt Faktor 2, die Kurzfassung 1,5 und das Thema 0,3. Ich multipliziere den Score mit dem Quadrat des passenden Anteils. Vollständige Treffer bekommen zusätzlich Faktor 2, nahe Treffer Faktor 1,5. Die Gewichte und die Fenstergröße sind Versuchsparameter, die ich anhand der Entwicklungsfragen ausgewählt habe.
+
+### Was noch schiefgeht
+
+„Support Telefonnummer“ findet den Datenschutzartikel. Dort steht, dass der Support die Telefonnummer einer Kundin für eine Zusammenfassung kaum braucht. Wer die Nummer des Supports sucht, ist damit keinen Schritt weiter. Die beiden Begriffe stehen im selben Absatz. Ein kleineres Fenster allein löst das Problem kaum.
+
+Bei „Agenten“ rutscht auf der Startseite nach der letzten Änderung der Beitrag zum Code Review vor den allgemeinen Einstieg. Bei „Warum ist mein Modell nur auf den Trainingsdaten gut?“ fehlt die Notiz zu Overfitting sogar unter den ersten fünf Treffern. Diese Fälle möchte ich beim Vergleich mit einer semantischen Suche einzeln wieder ansehen.
+
+Die [Einzelwerte](results/keyword.md) enthalten auch die Verschlechterungen zwischen zwei Stufen. Die 50 Abschlussfragen bleiben für den späteren Vergleich reserviert. Wie gut die neuen Regeln bei bisher ungesehenen Formulierungen funktionieren, ist damit noch offen.
+
+## Phase 01 · Ausgangspunkt
 
 Von den 100 Entwicklungsanfragen haben 87 mindestens einen passenden Abschnitt. Bei 34 davon landet einer ganz oben. Bei 51 bekomme ich überhaupt keinen Treffer. Das ist für den nächsten Versuch wichtig. Bei einer leeren Liste kann eine bessere Sortierung alleine nichts ändern.
 
@@ -33,9 +73,9 @@ Von den 100 Entwicklungsanfragen haben 87 mindestens einen passenden Abschnitt. 
 | Wie teste ich eine Suche ohne Sprachmodell? | Ich bekomme den Artikel über die Größe von Werkzeugantworten. Den Versuch zur Trefferqualität finde ich damit nicht. |
 | PDF bearbeiten | Der Artikel über Agenten enthält beide Wörter. Eine Anleitung zum Bearbeiten einer PDF-Datei gibt es im Wiki trotzdem nicht. |
 
-Bei **16 von 17 Fachbegriffen** ist der erste Treffer passend. Bei den **23 ausformulierten Fragen** klappt das fünfmal. Die zehn absichtlich eingebauten Tippfehler verfehlen alle ihr Ziel. Eine erste Idee für den nächsten Versuch ist deshalb, die Schreibweise und die Rolle kurzer Wörter getrennt zu testen. Wenn die Suche dann häufiger etwas findet, will ich auch wissen, wie oft sie eine unpassende Seite vorschlägt.
+Bei **16 von 17 Fachbegriffen** ist der erste Treffer passend. Bei den **23 ausformulierten Fragen** klappt das fünfmal. Die zehn absichtlich eingebauten Tippfehler verfehlen alle ihr Ziel.
 
-## Was genau läuft hier?
+### Wie die ursprüngliche Suche arbeitet
 
 Die [113 Dokumente](data/corpus.json) stammen aus dem Portfolio vom [Stand 00ecd08](https://github.com/werzingerma/werzingerma.github.io/tree/00ecd085692bdfea921e9bda6e9b44dbc21974a8/_engineering). Die 100 nummerierten Themen umfassen auch Projekte und Labore. Dazu kommen 13 eigenständige Texte. Das Wiki gruppiert viele Themen in längeren Kapiteln. Die Suche liefert weiterhin den einzelnen Abschnitt mit seiner eigenen ID.
 
@@ -82,7 +122,7 @@ Für die folgenden Werte zähle ich ab zwei Punkten einen Treffer. Jede beantwor
 - **MRR@k** bewertet die erste passende Position. Auf Platz zwei gibt es einen halben Punkt, außerhalb der ersten k Plätze null.
 - **nDCG@k** berücksichtigt auch die Abstufungen inklusive Hintergrundwissen. Der Gewinn pro Position ist `(2^Punkte − 1) / log2(Rang + 1)`. Die Summe wird durch den Wert der bestmöglichen Reihenfolge geteilt.
 
-Für die 13 Fragen ohne Antwort zähle ich getrennt, wie oft die Suche dennoch mindestens einen Treffer ausgibt. Aktuell sind es zwei. Würde ich einfach alle Wörter mit ODER verknüpfen, wäre genau diese Fehlerquote für mich besonders interessant.
+Für die 13 Fragen ohne Antwort zähle ich getrennt, wie oft die Suche dennoch mindestens einen Treffer ausgibt. In Phase 01 waren es zwei, in Phase 02 ist es einer.
 
 ## Laufzeit auf dem eigenen Rechner
 
@@ -90,7 +130,7 @@ Für die 13 Fragen ohne Antwort zähle ich getrennt, wie oft die Suche dennoch m
 npm run profile
 ```
 
-Das Skript misst einmal den Aufbau des Index nach dem Laden der Dokumente, die Größe des als JSON serialisierten Index in Bytes und den belegten JavaScript-Heap des Prozesses nach dem Aufbau. Der Heap enthält auch die Dokumente und den übrigen Prozesszustand. Die Größe des Index entspricht keiner zusätzlichen Downloadgröße im aktuellen Portfolio.
+Das Skript misst für die ursprüngliche und die neue Suche je einmal den Aufbau nach dem Laden der Dokumente, die Größe der als JSON serialisierten Suchdaten in Bytes und den belegten JavaScript-Heap des Prozesses nach dem Aufbau. Für Phase 02 sind Wörterbuch der indexierten Begriffe und Wortfolgen für den Abstandsvergleich enthalten. Der Heap enthält auch die Dokumente und den übrigen Prozesszustand. Beide Varianten laufen nacheinander im selben Prozess. Aus der Differenz der Heap-Werte lässt sich der Speicherbedarf eines einzelnen Index daher nicht ableiten.
 
 Nach fünf Aufwärmrunden laufen 30 Durchgänge mit je 100 Entwicklungsanfragen durch die Vollsuche. Für p50 und p95 nehme ich den aufgerundeten Rang der sortierten Einzelzeiten. Netzwerk, Angular und die Darstellung im Browser sind dabei außen vor. Die Zeiten hängen vom Rechner ab und entscheiden deshalb nicht darüber, ob die Tests bestanden sind.
 
@@ -109,6 +149,6 @@ cd ../../wiki-search
 npm run parity -- ../werzingerma.github.io/_engineering/preview.html
 ```
 
-Der [Browsertest](scripts/parity.js) gibt die Entwicklungsfragen in beide Eingabefelder ein und vergleicht alle zurückgegebenen IDs in ihrer Reihenfolge. Beim ersten Durchlauf stimmten alle 200 Listen überein. Die CI prüft die gespeicherten Ergebnisse und die Tests für Daten und Metriken ohne zweites Repository.
+Der [Browsertest](scripts/parity.js) gibt die Entwicklungsfragen in beide Eingabefelder ein und vergleicht alle zurückgegebenen IDs in ihrer Reihenfolge mit **Phase 01**. Beim ersten Durchlauf stimmten alle 200 Listen überein. Die CI prüft die gespeicherten Ergebnisse beider Phasen und die Tests für Daten und Metriken ohne zweites Repository.
 
 Um die Dokumente erneut zu exportieren, liest `node scripts/export.js ../werzingerma.github.io/_engineering/src/generated.ts` die vom Portfolio erzeugten Daten und gibt nur die Suchfelder und IDs als JSON aus. Das Skript führt die Datei nicht aus. Bei einem neuen Stand des Wikis würde ich den bisherigen Korpus als eigene Version behalten, die Ziel-IDs prüfen und alle Varianten noch einmal mit demselben Stand vergleichen.

@@ -3,6 +3,7 @@ import { buildIndex, search } from '../src/search.js'
 import { loadCases, documents } from '../src/data.js'
 import { evaluate } from '../src/evaluation.js'
 import { markdown } from '../src/report.js'
+import { compare, comparisonMarkdown } from '../src/compare.js'
 
 const args = process.argv.slice(2)
 const check = args.length === 1 && args[0] === '--check'
@@ -16,11 +17,25 @@ const results = {
   full: evaluate(cases, (query) => search(index, query, 'full'), 5),
   home: evaluate(cases, (query) => search(index, query, 'home'), 3),
 }
-for (const name of ['full', 'home']) console.log(name, results[name].summary)
+const keyword = compare(documents, cases, results)
+for (const name of ['full', 'home']) {
+  console.log(name)
+  for (const [stage, { summary: s }] of Object.entries({ baseline: results[name], ...keyword[name] })) {
+    console.log(
+      stage,
+      s.correctFirst + '/' + s.answerable,
+      'auf Platz eins,',
+      s.falsePositives,
+      s.falsePositives === 1 ? 'Fehlalarm' : 'Fehlalarme',
+    )
+  }
+}
 
 const reports = {
   'baseline.json': JSON.stringify(results, null, 2) + '\n',
   'baseline.md': markdown(results),
+  'keyword.json': JSON.stringify(keyword, null, 2) + '\n',
+  'keyword.md': comparisonMarkdown(results, keyword),
 }
 if (!check) mkdirSync('results', { recursive: true })
 for (const [file, text] of Object.entries(reports)) {

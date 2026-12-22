@@ -1,0 +1,4236 @@
+{
+  "split": "dev",
+  "documents": 113,
+  "full": {
+    "normalized": {
+      "summary": {
+        "total": 100,
+        "answerable": 87,
+        "absent": 13,
+        "correctFirst": 38,
+        "emptyOnAnswerable": 47,
+        "noRelevant": 48,
+        "hit1": 0.4367816091954023,
+        "recall": 0.35842911877394634,
+        "mrr": 0.4425287356321839,
+        "ndcg": 0.378340260448204,
+        "falsePositives": 2,
+        "falsePositiveRate": 0.15384615384615385
+      },
+      "groups": {
+        "term": {
+          "total": 17,
+          "answerable": 17,
+          "absent": 0,
+          "correctFirst": 16,
+          "emptyOnAnswerable": 1,
+          "noRelevant": 1,
+          "hit1": 0.9411764705882353,
+          "recall": 0.8431372549019607,
+          "mrr": 0.9411764705882353,
+          "ndcg": 0.8823081100479402,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "question": {
+          "total": 23,
+          "answerable": 23,
+          "absent": 0,
+          "correctFirst": 6,
+          "emptyOnAnswerable": 16,
+          "noRelevant": 17,
+          "hit1": 0.2608695652173913,
+          "recall": 0.21739130434782608,
+          "mrr": 0.2608695652173913,
+          "ndcg": 0.21578462574912965,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "paraphrase": {
+          "total": 17,
+          "answerable": 17,
+          "absent": 0,
+          "correctFirst": 4,
+          "emptyOnAnswerable": 13,
+          "noRelevant": 13,
+          "hit1": 0.23529411764705882,
+          "recall": 0.1372549019607843,
+          "mrr": 0.23529411764705882,
+          "ndcg": 0.16879885422230512,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "typo": {
+          "total": 10,
+          "answerable": 10,
+          "absent": 0,
+          "correctFirst": 0,
+          "emptyOnAnswerable": 10,
+          "noRelevant": 10,
+          "hit1": 0,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "mixed": {
+          "total": 10,
+          "answerable": 10,
+          "absent": 0,
+          "correctFirst": 3,
+          "emptyOnAnswerable": 7,
+          "noRelevant": 7,
+          "hit1": 0.3,
+          "recall": 0.2,
+          "mrr": 0.3,
+          "ndcg": 0.24003017957564304,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "ambiguous": {
+          "total": 10,
+          "answerable": 10,
+          "absent": 0,
+          "correctFirst": 9,
+          "emptyOnAnswerable": 0,
+          "noRelevant": 0,
+          "hit1": 0.9,
+          "recall": 0.7516666666666667,
+          "mrr": 0.95,
+          "ndcg": 0.7683436078413168,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "absent": {
+          "total": 13,
+          "answerable": 0,
+          "absent": 13,
+          "correctFirst": 0,
+          "emptyOnAnswerable": 0,
+          "noRelevant": 0,
+          "hit1": null,
+          "recall": null,
+          "mrr": null,
+          "ndcg": null,
+          "falsePositives": 2,
+          "falsePositiveRate": 0.15384615384615385
+        }
+      },
+      "changes": {
+        "wins": [
+          "dev-038",
+          "dev-041",
+          "dev-072",
+          "dev-075"
+        ],
+        "losses": [],
+        "added": [],
+        "removed": []
+      },
+      "results": {
+        "dev-001": [
+          "n28",
+          "plattform"
+        ],
+        "dev-002": [
+          "n41",
+          "n29",
+          "n40",
+          "n91",
+          "agents-md"
+        ],
+        "dev-003": [
+          "n34"
+        ],
+        "dev-004": [
+          "n26",
+          "n27",
+          "n37"
+        ],
+        "dev-005": [],
+        "dev-006": [
+          "n93",
+          "tracing"
+        ],
+        "dev-007": [
+          "n40"
+        ],
+        "dev-008": [
+          "n78"
+        ],
+        "dev-009": [
+          "osws"
+        ],
+        "dev-010": [
+          "n82",
+          "rag-lab",
+          "n55",
+          "retrieval",
+          "n14"
+        ],
+        "dev-011": [
+          "agents-md"
+        ],
+        "dev-012": [
+          "n97"
+        ],
+        "dev-013": [
+          "n61",
+          "n59",
+          "llm-bench"
+        ],
+        "dev-014": [
+          "n32"
+        ],
+        "dev-015": [
+          "n31"
+        ],
+        "dev-016": [
+          "n63",
+          "n60"
+        ],
+        "dev-017": [
+          "n25"
+        ],
+        "dev-018": [],
+        "dev-019": [],
+        "dev-020": [],
+        "dev-021": [],
+        "dev-022": [],
+        "dev-023": [
+          "tracing",
+          "n88"
+        ],
+        "dev-024": [],
+        "dev-025": [
+          "tools"
+        ],
+        "dev-026": [],
+        "dev-027": [
+          "mandanten",
+          "rag-lab",
+          "tools",
+          "schema"
+        ],
+        "dev-028": [],
+        "dev-029": [],
+        "dev-030": [
+          "llm-bench"
+        ],
+        "dev-031": [],
+        "dev-032": [],
+        "dev-033": [
+          "gesten"
+        ],
+        "dev-034": [],
+        "dev-035": [],
+        "dev-036": [
+          "osws"
+        ],
+        "dev-037": [],
+        "dev-038": [
+          "n94"
+        ],
+        "dev-039": [],
+        "dev-040": [],
+        "dev-041": [
+          "n34"
+        ],
+        "dev-042": [],
+        "dev-043": [],
+        "dev-044": [],
+        "dev-045": [],
+        "dev-046": [],
+        "dev-047": [],
+        "dev-048": [],
+        "dev-049": [],
+        "dev-050": [
+          "evals"
+        ],
+        "dev-051": [],
+        "dev-052": [
+          "kontext"
+        ],
+        "dev-053": [
+          "gesten"
+        ],
+        "dev-054": [],
+        "dev-055": [],
+        "dev-056": [],
+        "dev-057": [],
+        "dev-058": [],
+        "dev-059": [],
+        "dev-060": [],
+        "dev-061": [],
+        "dev-062": [],
+        "dev-063": [],
+        "dev-064": [],
+        "dev-065": [],
+        "dev-066": [],
+        "dev-067": [],
+        "dev-068": [],
+        "dev-069": [],
+        "dev-070": [],
+        "dev-071": [],
+        "dev-072": [
+          "n80"
+        ],
+        "dev-073": [
+          "schema"
+        ],
+        "dev-074": [],
+        "dev-075": [
+          "n44"
+        ],
+        "dev-076": [],
+        "dev-077": [],
+        "dev-078": [
+          "n69",
+          "n68",
+          "n9",
+          "n90",
+          "n10"
+        ],
+        "dev-079": [
+          "n63",
+          "kontext",
+          "n87",
+          "n5",
+          "n60"
+        ],
+        "dev-080": [
+          "n21",
+          "n29",
+          "n40",
+          "n43",
+          "n42"
+        ],
+        "dev-081": [
+          "n2",
+          "n56",
+          "n60",
+          "vektoren",
+          "n9"
+        ],
+        "dev-082": [
+          "n14",
+          "n84",
+          "n73",
+          "evals",
+          "tools"
+        ],
+        "dev-083": [
+          "n36",
+          "osws"
+        ],
+        "dev-084": [
+          "n27",
+          "n26",
+          "n37",
+          "n80",
+          "n76"
+        ],
+        "dev-085": [
+          "n50",
+          "n97",
+          "n63",
+          "n62",
+          "n59"
+        ],
+        "dev-086": [
+          "n67",
+          "retrieval",
+          "mcp",
+          "rag-lab",
+          "n93"
+        ],
+        "dev-087": [
+          "n67",
+          "n72",
+          "rag-lab",
+          "retrieval",
+          "kontext"
+        ],
+        "dev-088": [],
+        "dev-089": [],
+        "dev-090": [
+          "tools"
+        ],
+        "dev-091": [],
+        "dev-092": [],
+        "dev-093": [
+          "pii",
+          "tools"
+        ],
+        "dev-094": [],
+        "dev-095": [],
+        "dev-096": [],
+        "dev-097": [],
+        "dev-098": [],
+        "dev-099": [],
+        "dev-100": []
+      }
+    },
+    "fuzzy": {
+      "summary": {
+        "total": 100,
+        "answerable": 87,
+        "absent": 13,
+        "correctFirst": 49,
+        "emptyOnAnswerable": 35,
+        "noRelevant": 37,
+        "hit1": 0.5632183908045977,
+        "recall": 0.4791187739463601,
+        "mrr": 0.5689655172413793,
+        "ndcg": 0.5003304580661978,
+        "falsePositives": 2,
+        "falsePositiveRate": 0.15384615384615385
+      },
+      "groups": {
+        "term": {
+          "total": 17,
+          "answerable": 17,
+          "absent": 0,
+          "correctFirst": 17,
+          "emptyOnAnswerable": 0,
+          "noRelevant": 0,
+          "hit1": 1,
+          "recall": 0.9019607843137254,
+          "mrr": 1,
+          "ndcg": 0.941131639459705,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "question": {
+          "total": 23,
+          "answerable": 23,
+          "absent": 0,
+          "correctFirst": 6,
+          "emptyOnAnswerable": 15,
+          "noRelevant": 17,
+          "hit1": 0.2608695652173913,
+          "recall": 0.21739130434782608,
+          "mrr": 0.2608695652173913,
+          "ndcg": 0.21578462574912965,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "paraphrase": {
+          "total": 17,
+          "answerable": 17,
+          "absent": 0,
+          "correctFirst": 4,
+          "emptyOnAnswerable": 13,
+          "noRelevant": 13,
+          "hit1": 0.23529411764705882,
+          "recall": 0.1372549019607843,
+          "mrr": 0.23529411764705882,
+          "ndcg": 0.16879885422230512,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "typo": {
+          "total": 10,
+          "answerable": 10,
+          "absent": 0,
+          "correctFirst": 10,
+          "emptyOnAnswerable": 0,
+          "noRelevant": 0,
+          "hit1": 1,
+          "recall": 0.95,
+          "mrr": 1,
+          "ndcg": 0.9613147192765459,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "mixed": {
+          "total": 10,
+          "answerable": 10,
+          "absent": 0,
+          "correctFirst": 3,
+          "emptyOnAnswerable": 7,
+          "noRelevant": 7,
+          "hit1": 0.3,
+          "recall": 0.2,
+          "mrr": 0.3,
+          "ndcg": 0.24003017957564304,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "ambiguous": {
+          "total": 10,
+          "answerable": 10,
+          "absent": 0,
+          "correctFirst": 9,
+          "emptyOnAnswerable": 0,
+          "noRelevant": 0,
+          "hit1": 0.9,
+          "recall": 0.7516666666666667,
+          "mrr": 0.95,
+          "ndcg": 0.7683436078413168,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "absent": {
+          "total": 13,
+          "answerable": 0,
+          "absent": 13,
+          "correctFirst": 0,
+          "emptyOnAnswerable": 0,
+          "noRelevant": 0,
+          "hit1": null,
+          "recall": null,
+          "mrr": null,
+          "ndcg": null,
+          "falsePositives": 2,
+          "falsePositiveRate": 0.15384615384615385
+        }
+      },
+      "changes": {
+        "wins": [
+          "dev-005",
+          "dev-058",
+          "dev-059",
+          "dev-060",
+          "dev-061",
+          "dev-062",
+          "dev-063",
+          "dev-064",
+          "dev-065",
+          "dev-066",
+          "dev-067"
+        ],
+        "losses": [],
+        "added": [],
+        "removed": []
+      },
+      "results": {
+        "dev-001": [
+          "n28",
+          "plattform"
+        ],
+        "dev-002": [
+          "n41",
+          "n29",
+          "n40",
+          "n91",
+          "agents-md"
+        ],
+        "dev-003": [
+          "n34"
+        ],
+        "dev-004": [
+          "n26",
+          "n27",
+          "n37"
+        ],
+        "dev-005": [
+          "n16"
+        ],
+        "dev-006": [
+          "n93",
+          "tracing"
+        ],
+        "dev-007": [
+          "n40"
+        ],
+        "dev-008": [
+          "n78"
+        ],
+        "dev-009": [
+          "osws"
+        ],
+        "dev-010": [
+          "n82",
+          "rag-lab",
+          "n55",
+          "retrieval",
+          "n14"
+        ],
+        "dev-011": [
+          "agents-md"
+        ],
+        "dev-012": [
+          "n97"
+        ],
+        "dev-013": [
+          "n61",
+          "n59",
+          "llm-bench"
+        ],
+        "dev-014": [
+          "n32"
+        ],
+        "dev-015": [
+          "n31"
+        ],
+        "dev-016": [
+          "n63",
+          "n60"
+        ],
+        "dev-017": [
+          "n25"
+        ],
+        "dev-018": [],
+        "dev-019": [],
+        "dev-020": [],
+        "dev-021": [],
+        "dev-022": [],
+        "dev-023": [
+          "tracing",
+          "n88"
+        ],
+        "dev-024": [],
+        "dev-025": [
+          "tools"
+        ],
+        "dev-026": [],
+        "dev-027": [
+          "mandanten",
+          "rag-lab",
+          "tools",
+          "schema"
+        ],
+        "dev-028": [
+          "tools"
+        ],
+        "dev-029": [],
+        "dev-030": [
+          "llm-bench"
+        ],
+        "dev-031": [],
+        "dev-032": [],
+        "dev-033": [
+          "gesten"
+        ],
+        "dev-034": [],
+        "dev-035": [],
+        "dev-036": [
+          "osws"
+        ],
+        "dev-037": [],
+        "dev-038": [
+          "n94"
+        ],
+        "dev-039": [],
+        "dev-040": [],
+        "dev-041": [
+          "n34"
+        ],
+        "dev-042": [],
+        "dev-043": [],
+        "dev-044": [],
+        "dev-045": [],
+        "dev-046": [],
+        "dev-047": [],
+        "dev-048": [],
+        "dev-049": [],
+        "dev-050": [
+          "evals"
+        ],
+        "dev-051": [],
+        "dev-052": [
+          "kontext"
+        ],
+        "dev-053": [
+          "gesten"
+        ],
+        "dev-054": [],
+        "dev-055": [],
+        "dev-056": [],
+        "dev-057": [],
+        "dev-058": [
+          "n28",
+          "plattform"
+        ],
+        "dev-059": [
+          "n41",
+          "n29",
+          "n40",
+          "n91",
+          "agents-md"
+        ],
+        "dev-060": [
+          "n34"
+        ],
+        "dev-061": [
+          "n61",
+          "n59",
+          "llm-bench"
+        ],
+        "dev-062": [
+          "n25"
+        ],
+        "dev-063": [
+          "n51",
+          "vektoren"
+        ],
+        "dev-064": [
+          "n93",
+          "tracing"
+        ],
+        "dev-065": [
+          "n95"
+        ],
+        "dev-066": [
+          "n27",
+          "n26",
+          "n37",
+          "n28"
+        ],
+        "dev-067": [
+          "n40"
+        ],
+        "dev-068": [],
+        "dev-069": [],
+        "dev-070": [],
+        "dev-071": [],
+        "dev-072": [
+          "n80"
+        ],
+        "dev-073": [
+          "schema"
+        ],
+        "dev-074": [],
+        "dev-075": [
+          "n44"
+        ],
+        "dev-076": [],
+        "dev-077": [],
+        "dev-078": [
+          "n69",
+          "n68",
+          "n9",
+          "n90",
+          "n10"
+        ],
+        "dev-079": [
+          "n63",
+          "kontext",
+          "n87",
+          "n5",
+          "n60"
+        ],
+        "dev-080": [
+          "n21",
+          "n29",
+          "n40",
+          "n43",
+          "n42"
+        ],
+        "dev-081": [
+          "n2",
+          "n56",
+          "n60",
+          "vektoren",
+          "n9"
+        ],
+        "dev-082": [
+          "n14",
+          "n84",
+          "n73",
+          "evals",
+          "tools"
+        ],
+        "dev-083": [
+          "n36",
+          "osws"
+        ],
+        "dev-084": [
+          "n27",
+          "n26",
+          "n37",
+          "n80",
+          "n76"
+        ],
+        "dev-085": [
+          "n50",
+          "n97",
+          "n63",
+          "n62",
+          "n59"
+        ],
+        "dev-086": [
+          "n67",
+          "retrieval",
+          "mcp",
+          "rag-lab",
+          "n93"
+        ],
+        "dev-087": [
+          "n67",
+          "n72",
+          "rag-lab",
+          "retrieval",
+          "kontext"
+        ],
+        "dev-088": [],
+        "dev-089": [],
+        "dev-090": [
+          "tools"
+        ],
+        "dev-091": [],
+        "dev-092": [],
+        "dev-093": [
+          "pii",
+          "tools"
+        ],
+        "dev-094": [],
+        "dev-095": [],
+        "dev-096": [],
+        "dev-097": [],
+        "dev-098": [],
+        "dev-099": [],
+        "dev-100": []
+      }
+    },
+    "stems": {
+      "summary": {
+        "total": 100,
+        "answerable": 87,
+        "absent": 13,
+        "correctFirst": 54,
+        "emptyOnAnswerable": 28,
+        "noRelevant": 31,
+        "hit1": 0.6206896551724138,
+        "recall": 0.5226053639846743,
+        "mrr": 0.6302681992337165,
+        "ndcg": 0.5503031658751586,
+        "falsePositives": 2,
+        "falsePositiveRate": 0.15384615384615385
+      },
+      "groups": {
+        "term": {
+          "total": 17,
+          "answerable": 17,
+          "absent": 0,
+          "correctFirst": 17,
+          "emptyOnAnswerable": 0,
+          "noRelevant": 0,
+          "hit1": 1,
+          "recall": 0.9019607843137254,
+          "mrr": 1,
+          "ndcg": 0.941131639459705,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "question": {
+          "total": 23,
+          "answerable": 23,
+          "absent": 0,
+          "correctFirst": 8,
+          "emptyOnAnswerable": 12,
+          "noRelevant": 14,
+          "hit1": 0.34782608695652173,
+          "recall": 0.2644927536231884,
+          "mrr": 0.36231884057971014,
+          "ndcg": 0.273269279907582,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "paraphrase": {
+          "total": 17,
+          "answerable": 17,
+          "absent": 0,
+          "correctFirst": 6,
+          "emptyOnAnswerable": 10,
+          "noRelevant": 11,
+          "hit1": 0.35294117647058826,
+          "recall": 0.196078431372549,
+          "mrr": 0.35294117647058826,
+          "ndcg": 0.2614052781035959,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "typo": {
+          "total": 10,
+          "answerable": 10,
+          "absent": 0,
+          "correctFirst": 10,
+          "emptyOnAnswerable": 0,
+          "noRelevant": 0,
+          "hit1": 1,
+          "recall": 0.95,
+          "mrr": 1,
+          "ndcg": 0.9613147192765459,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "mixed": {
+          "total": 10,
+          "answerable": 10,
+          "absent": 0,
+          "correctFirst": 4,
+          "emptyOnAnswerable": 6,
+          "noRelevant": 6,
+          "hit1": 0.4,
+          "recall": 0.35,
+          "mrr": 0.4,
+          "ndcg": 0.3787154602990972,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "ambiguous": {
+          "total": 10,
+          "answerable": 10,
+          "absent": 0,
+          "correctFirst": 9,
+          "emptyOnAnswerable": 0,
+          "noRelevant": 0,
+          "hit1": 0.9,
+          "recall": 0.7716666666666666,
+          "mrr": 0.95,
+          "ndcg": 0.7747752598931879,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "absent": {
+          "total": 13,
+          "answerable": 0,
+          "absent": 13,
+          "correctFirst": 0,
+          "emptyOnAnswerable": 0,
+          "noRelevant": 0,
+          "hit1": null,
+          "recall": null,
+          "mrr": null,
+          "ndcg": null,
+          "falsePositives": 2,
+          "falsePositiveRate": 0.15384615384615385
+        }
+      },
+      "changes": {
+        "wins": [
+          "dev-019",
+          "dev-032",
+          "dev-045",
+          "dev-049",
+          "dev-070"
+        ],
+        "losses": [],
+        "added": [],
+        "removed": []
+      },
+      "results": {
+        "dev-001": [
+          "n28",
+          "plattform"
+        ],
+        "dev-002": [
+          "n41",
+          "n29",
+          "n40",
+          "n91",
+          "agents-md"
+        ],
+        "dev-003": [
+          "n34"
+        ],
+        "dev-004": [
+          "n26",
+          "n27",
+          "n37"
+        ],
+        "dev-005": [
+          "n16"
+        ],
+        "dev-006": [
+          "n93",
+          "tracing"
+        ],
+        "dev-007": [
+          "n40"
+        ],
+        "dev-008": [
+          "n78"
+        ],
+        "dev-009": [
+          "osws"
+        ],
+        "dev-010": [
+          "n82",
+          "rag-lab",
+          "n55",
+          "retrieval",
+          "n14"
+        ],
+        "dev-011": [
+          "agents-md"
+        ],
+        "dev-012": [
+          "n97"
+        ],
+        "dev-013": [
+          "n61",
+          "n59",
+          "llm-bench",
+          "n56"
+        ],
+        "dev-014": [
+          "n32"
+        ],
+        "dev-015": [
+          "n31"
+        ],
+        "dev-016": [
+          "n63",
+          "n60"
+        ],
+        "dev-017": [
+          "n25"
+        ],
+        "dev-018": [],
+        "dev-019": [
+          "n61"
+        ],
+        "dev-020": [],
+        "dev-021": [],
+        "dev-022": [],
+        "dev-023": [
+          "tracing",
+          "n88"
+        ],
+        "dev-024": [],
+        "dev-025": [
+          "tools",
+          "llm-bench",
+          "n81"
+        ],
+        "dev-026": [],
+        "dev-027": [
+          "mandanten",
+          "rag-lab",
+          "tools",
+          "schema"
+        ],
+        "dev-028": [
+          "tools"
+        ],
+        "dev-029": [],
+        "dev-030": [
+          "llm-bench",
+          "n58",
+          "n61"
+        ],
+        "dev-031": [],
+        "dev-032": [
+          "migration"
+        ],
+        "dev-033": [
+          "gesten"
+        ],
+        "dev-034": [],
+        "dev-035": [],
+        "dev-036": [
+          "osws"
+        ],
+        "dev-037": [
+          "n45"
+        ],
+        "dev-038": [
+          "n94"
+        ],
+        "dev-039": [],
+        "dev-040": [],
+        "dev-041": [
+          "n34"
+        ],
+        "dev-042": [],
+        "dev-043": [],
+        "dev-044": [],
+        "dev-045": [
+          "n51",
+          "agents-md"
+        ],
+        "dev-046": [],
+        "dev-047": [],
+        "dev-048": [],
+        "dev-049": [
+          "n41"
+        ],
+        "dev-050": [
+          "evals"
+        ],
+        "dev-051": [
+          "tools"
+        ],
+        "dev-052": [
+          "kontext"
+        ],
+        "dev-053": [
+          "gesten"
+        ],
+        "dev-054": [],
+        "dev-055": [],
+        "dev-056": [],
+        "dev-057": [],
+        "dev-058": [
+          "n28",
+          "plattform"
+        ],
+        "dev-059": [
+          "n41",
+          "n29",
+          "n40",
+          "n91",
+          "agents-md"
+        ],
+        "dev-060": [
+          "n34"
+        ],
+        "dev-061": [
+          "n61",
+          "n59",
+          "llm-bench"
+        ],
+        "dev-062": [
+          "n25"
+        ],
+        "dev-063": [
+          "n51",
+          "vektoren",
+          "n90",
+          "n69"
+        ],
+        "dev-064": [
+          "n93",
+          "tracing"
+        ],
+        "dev-065": [
+          "n95"
+        ],
+        "dev-066": [
+          "n27",
+          "n26",
+          "n80",
+          "n37",
+          "n28"
+        ],
+        "dev-067": [
+          "n40"
+        ],
+        "dev-068": [],
+        "dev-069": [],
+        "dev-070": [
+          "n24"
+        ],
+        "dev-071": [],
+        "dev-072": [
+          "n80"
+        ],
+        "dev-073": [
+          "n66",
+          "schema"
+        ],
+        "dev-074": [],
+        "dev-075": [
+          "n44"
+        ],
+        "dev-076": [],
+        "dev-077": [],
+        "dev-078": [
+          "n69",
+          "n68",
+          "n9",
+          "n90",
+          "n10"
+        ],
+        "dev-079": [
+          "n63",
+          "n87",
+          "kontext",
+          "n5",
+          "n60"
+        ],
+        "dev-080": [
+          "n43",
+          "n40",
+          "n21",
+          "n29",
+          "n42"
+        ],
+        "dev-081": [
+          "n2",
+          "n56",
+          "vektoren",
+          "n69",
+          "n60"
+        ],
+        "dev-082": [
+          "n14",
+          "n72",
+          "n73",
+          "n84",
+          "n74"
+        ],
+        "dev-083": [
+          "n36",
+          "osws"
+        ],
+        "dev-084": [
+          "n27",
+          "n26",
+          "n80",
+          "n37",
+          "n76"
+        ],
+        "dev-085": [
+          "n50",
+          "n97",
+          "n63",
+          "n62",
+          "n59"
+        ],
+        "dev-086": [
+          "n67",
+          "retrieval",
+          "mcp",
+          "rag-lab",
+          "vektoren"
+        ],
+        "dev-087": [
+          "n67",
+          "n72",
+          "rag-lab",
+          "retrieval",
+          "kontext"
+        ],
+        "dev-088": [],
+        "dev-089": [],
+        "dev-090": [
+          "tools"
+        ],
+        "dev-091": [],
+        "dev-092": [],
+        "dev-093": [
+          "tools",
+          "pii"
+        ],
+        "dev-094": [],
+        "dev-095": [],
+        "dev-096": [],
+        "dev-097": [],
+        "dev-098": [],
+        "dev-099": [],
+        "dev-100": []
+      }
+    },
+    "synonyms": {
+      "summary": {
+        "total": 100,
+        "answerable": 87,
+        "absent": 13,
+        "correctFirst": 55,
+        "emptyOnAnswerable": 27,
+        "noRelevant": 30,
+        "hit1": 0.632183908045977,
+        "recall": 0.5340996168582375,
+        "mrr": 0.6417624521072797,
+        "ndcg": 0.5617974187487218,
+        "falsePositives": 2,
+        "falsePositiveRate": 0.15384615384615385
+      },
+      "groups": {
+        "term": {
+          "total": 17,
+          "answerable": 17,
+          "absent": 0,
+          "correctFirst": 17,
+          "emptyOnAnswerable": 0,
+          "noRelevant": 0,
+          "hit1": 1,
+          "recall": 0.9019607843137254,
+          "mrr": 1,
+          "ndcg": 0.941131639459705,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "question": {
+          "total": 23,
+          "answerable": 23,
+          "absent": 0,
+          "correctFirst": 8,
+          "emptyOnAnswerable": 12,
+          "noRelevant": 14,
+          "hit1": 0.34782608695652173,
+          "recall": 0.2644927536231884,
+          "mrr": 0.36231884057971014,
+          "ndcg": 0.273269279907582,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "paraphrase": {
+          "total": 17,
+          "answerable": 17,
+          "absent": 0,
+          "correctFirst": 6,
+          "emptyOnAnswerable": 10,
+          "noRelevant": 11,
+          "hit1": 0.35294117647058826,
+          "recall": 0.196078431372549,
+          "mrr": 0.35294117647058826,
+          "ndcg": 0.2614052781035959,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "typo": {
+          "total": 10,
+          "answerable": 10,
+          "absent": 0,
+          "correctFirst": 10,
+          "emptyOnAnswerable": 0,
+          "noRelevant": 0,
+          "hit1": 1,
+          "recall": 0.95,
+          "mrr": 1,
+          "ndcg": 0.9613147192765459,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "mixed": {
+          "total": 10,
+          "answerable": 10,
+          "absent": 0,
+          "correctFirst": 5,
+          "emptyOnAnswerable": 5,
+          "noRelevant": 5,
+          "hit1": 0.5,
+          "recall": 0.45,
+          "mrr": 0.5,
+          "ndcg": 0.4787154602990972,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "ambiguous": {
+          "total": 10,
+          "answerable": 10,
+          "absent": 0,
+          "correctFirst": 9,
+          "emptyOnAnswerable": 0,
+          "noRelevant": 0,
+          "hit1": 0.9,
+          "recall": 0.7716666666666666,
+          "mrr": 0.95,
+          "ndcg": 0.7747752598931879,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "absent": {
+          "total": 13,
+          "answerable": 0,
+          "absent": 13,
+          "correctFirst": 0,
+          "emptyOnAnswerable": 0,
+          "noRelevant": 0,
+          "hit1": null,
+          "recall": null,
+          "mrr": null,
+          "ndcg": null,
+          "falsePositives": 2,
+          "falsePositiveRate": 0.15384615384615385
+        }
+      },
+      "changes": {
+        "wins": [
+          "dev-068"
+        ],
+        "losses": [],
+        "added": [],
+        "removed": []
+      },
+      "results": {
+        "dev-001": [
+          "n28",
+          "plattform"
+        ],
+        "dev-002": [
+          "n41",
+          "n29",
+          "n40",
+          "n91",
+          "n45"
+        ],
+        "dev-003": [
+          "n34"
+        ],
+        "dev-004": [
+          "n26",
+          "n27",
+          "n37"
+        ],
+        "dev-005": [
+          "n16"
+        ],
+        "dev-006": [
+          "n93",
+          "tracing"
+        ],
+        "dev-007": [
+          "n40"
+        ],
+        "dev-008": [
+          "n78"
+        ],
+        "dev-009": [
+          "osws"
+        ],
+        "dev-010": [
+          "n82",
+          "rag-lab",
+          "n55",
+          "retrieval",
+          "n14"
+        ],
+        "dev-011": [
+          "agents-md"
+        ],
+        "dev-012": [
+          "n97"
+        ],
+        "dev-013": [
+          "n61",
+          "n59",
+          "llm-bench",
+          "n56"
+        ],
+        "dev-014": [
+          "n32"
+        ],
+        "dev-015": [
+          "n31"
+        ],
+        "dev-016": [
+          "n63",
+          "n60"
+        ],
+        "dev-017": [
+          "n25"
+        ],
+        "dev-018": [],
+        "dev-019": [
+          "n61"
+        ],
+        "dev-020": [],
+        "dev-021": [],
+        "dev-022": [],
+        "dev-023": [
+          "tracing",
+          "n88"
+        ],
+        "dev-024": [],
+        "dev-025": [
+          "llm-bench",
+          "tools",
+          "n81"
+        ],
+        "dev-026": [],
+        "dev-027": [
+          "mandanten",
+          "rag-lab",
+          "tools",
+          "schema"
+        ],
+        "dev-028": [
+          "tools"
+        ],
+        "dev-029": [],
+        "dev-030": [
+          "llm-bench",
+          "n58",
+          "n61"
+        ],
+        "dev-031": [],
+        "dev-032": [
+          "migration"
+        ],
+        "dev-033": [
+          "gesten"
+        ],
+        "dev-034": [],
+        "dev-035": [],
+        "dev-036": [
+          "osws"
+        ],
+        "dev-037": [
+          "n45"
+        ],
+        "dev-038": [
+          "n94"
+        ],
+        "dev-039": [],
+        "dev-040": [],
+        "dev-041": [
+          "n34"
+        ],
+        "dev-042": [],
+        "dev-043": [],
+        "dev-044": [],
+        "dev-045": [
+          "n51",
+          "agents-md"
+        ],
+        "dev-046": [],
+        "dev-047": [],
+        "dev-048": [],
+        "dev-049": [
+          "n41"
+        ],
+        "dev-050": [
+          "evals"
+        ],
+        "dev-051": [
+          "vektoren"
+        ],
+        "dev-052": [
+          "kontext"
+        ],
+        "dev-053": [
+          "gesten"
+        ],
+        "dev-054": [],
+        "dev-055": [],
+        "dev-056": [],
+        "dev-057": [],
+        "dev-058": [
+          "n28",
+          "plattform"
+        ],
+        "dev-059": [
+          "n41",
+          "n29",
+          "n40",
+          "n91",
+          "n45"
+        ],
+        "dev-060": [
+          "n34"
+        ],
+        "dev-061": [
+          "n61",
+          "n59",
+          "llm-bench"
+        ],
+        "dev-062": [
+          "n25"
+        ],
+        "dev-063": [
+          "n51",
+          "vektoren",
+          "n90",
+          "n69"
+        ],
+        "dev-064": [
+          "n93",
+          "tracing"
+        ],
+        "dev-065": [
+          "n95"
+        ],
+        "dev-066": [
+          "n27",
+          "n26",
+          "n80",
+          "n37",
+          "n28"
+        ],
+        "dev-067": [
+          "n40"
+        ],
+        "dev-068": [
+          "n36"
+        ],
+        "dev-069": [],
+        "dev-070": [
+          "n24"
+        ],
+        "dev-071": [],
+        "dev-072": [
+          "n80"
+        ],
+        "dev-073": [
+          "n66",
+          "schema"
+        ],
+        "dev-074": [],
+        "dev-075": [
+          "n44"
+        ],
+        "dev-076": [],
+        "dev-077": [],
+        "dev-078": [
+          "n69",
+          "n68",
+          "n9",
+          "n90",
+          "n10"
+        ],
+        "dev-079": [
+          "n63",
+          "n87",
+          "kontext",
+          "n5",
+          "n60"
+        ],
+        "dev-080": [
+          "n43",
+          "n40",
+          "n21",
+          "n29",
+          "n42"
+        ],
+        "dev-081": [
+          "n2",
+          "n56",
+          "vektoren",
+          "n69",
+          "n60"
+        ],
+        "dev-082": [
+          "n14",
+          "n72",
+          "n73",
+          "n84",
+          "n74"
+        ],
+        "dev-083": [
+          "n36",
+          "osws"
+        ],
+        "dev-084": [
+          "n27",
+          "n26",
+          "n80",
+          "n37",
+          "n76"
+        ],
+        "dev-085": [
+          "n50",
+          "n97",
+          "n63",
+          "n62",
+          "n59"
+        ],
+        "dev-086": [
+          "n67",
+          "retrieval",
+          "mcp",
+          "rag-lab",
+          "vektoren"
+        ],
+        "dev-087": [
+          "n67",
+          "n72",
+          "rag-lab",
+          "retrieval",
+          "kontext"
+        ],
+        "dev-088": [],
+        "dev-089": [],
+        "dev-090": [
+          "tools"
+        ],
+        "dev-091": [],
+        "dev-092": [],
+        "dev-093": [
+          "tools",
+          "pii"
+        ],
+        "dev-094": [],
+        "dev-095": [],
+        "dev-096": [],
+        "dev-097": [],
+        "dev-098": [],
+        "dev-099": [],
+        "dev-100": []
+      }
+    },
+    "ranked": {
+      "summary": {
+        "total": 100,
+        "answerable": 87,
+        "absent": 13,
+        "correctFirst": 72,
+        "emptyOnAnswerable": 6,
+        "noRelevant": 9,
+        "hit1": 0.8275862068965517,
+        "recall": 0.7764367816091952,
+        "mrr": 0.8572796934865899,
+        "ndcg": 0.7865513463394376,
+        "falsePositives": 1,
+        "falsePositiveRate": 0.07692307692307693
+      },
+      "groups": {
+        "term": {
+          "total": 17,
+          "answerable": 17,
+          "absent": 0,
+          "correctFirst": 17,
+          "emptyOnAnswerable": 0,
+          "noRelevant": 0,
+          "hit1": 1,
+          "recall": 0.9019607843137254,
+          "mrr": 1,
+          "ndcg": 0.941131639459705,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "question": {
+          "total": 23,
+          "answerable": 23,
+          "absent": 0,
+          "correctFirst": 16,
+          "emptyOnAnswerable": 3,
+          "noRelevant": 4,
+          "hit1": 0.6956521739130435,
+          "recall": 0.7391304347826086,
+          "mrr": 0.753623188405797,
+          "ndcg": 0.705032585074055,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "paraphrase": {
+          "total": 17,
+          "answerable": 17,
+          "absent": 0,
+          "correctFirst": 12,
+          "emptyOnAnswerable": 2,
+          "noRelevant": 3,
+          "hit1": 0.7058823529411765,
+          "recall": 0.6372549019607843,
+          "mrr": 0.75,
+          "ndcg": 0.6574910719765582,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "typo": {
+          "total": 10,
+          "answerable": 10,
+          "absent": 0,
+          "correctFirst": 10,
+          "emptyOnAnswerable": 0,
+          "noRelevant": 0,
+          "hit1": 1,
+          "recall": 0.95,
+          "mrr": 1,
+          "ndcg": 0.9613147192765459,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "mixed": {
+          "total": 10,
+          "answerable": 10,
+          "absent": 0,
+          "correctFirst": 8,
+          "emptyOnAnswerable": 1,
+          "noRelevant": 2,
+          "hit1": 0.8,
+          "recall": 0.75,
+          "mrr": 0.8,
+          "ndcg": 0.7787154602990972,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "ambiguous": {
+          "total": 10,
+          "answerable": 10,
+          "absent": 0,
+          "correctFirst": 9,
+          "emptyOnAnswerable": 0,
+          "noRelevant": 0,
+          "hit1": 0.9,
+          "recall": 0.7383333333333333,
+          "mrr": 0.95,
+          "ndcg": 0.7637329784654908,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "absent": {
+          "total": 13,
+          "answerable": 0,
+          "absent": 13,
+          "correctFirst": 0,
+          "emptyOnAnswerable": 0,
+          "noRelevant": 0,
+          "hit1": null,
+          "recall": null,
+          "mrr": null,
+          "ndcg": null,
+          "falsePositives": 1,
+          "falsePositiveRate": 0.07692307692307693
+        }
+      },
+      "changes": {
+        "wins": [
+          "dev-020",
+          "dev-021",
+          "dev-024",
+          "dev-026",
+          "dev-029",
+          "dev-034",
+          "dev-035",
+          "dev-039",
+          "dev-042",
+          "dev-043",
+          "dev-046",
+          "dev-047",
+          "dev-048",
+          "dev-057",
+          "dev-071",
+          "dev-076",
+          "dev-077"
+        ],
+        "losses": [],
+        "added": [],
+        "removed": [
+          "dev-090"
+        ]
+      },
+      "results": {
+        "dev-001": [
+          "n28",
+          "plattform"
+        ],
+        "dev-002": [
+          "n41",
+          "n29",
+          "n40",
+          "n91",
+          "n45"
+        ],
+        "dev-003": [
+          "n34"
+        ],
+        "dev-004": [
+          "n26",
+          "n27",
+          "n37"
+        ],
+        "dev-005": [
+          "n16"
+        ],
+        "dev-006": [
+          "n93",
+          "tracing"
+        ],
+        "dev-007": [
+          "n40"
+        ],
+        "dev-008": [
+          "n78"
+        ],
+        "dev-009": [
+          "osws"
+        ],
+        "dev-010": [
+          "n82",
+          "rag-lab",
+          "n55",
+          "retrieval",
+          "n14"
+        ],
+        "dev-011": [
+          "agents-md"
+        ],
+        "dev-012": [
+          "n97"
+        ],
+        "dev-013": [
+          "n61",
+          "n59",
+          "llm-bench",
+          "n56"
+        ],
+        "dev-014": [
+          "n32"
+        ],
+        "dev-015": [
+          "n31"
+        ],
+        "dev-016": [
+          "n63",
+          "n60"
+        ],
+        "dev-017": [
+          "n25"
+        ],
+        "dev-018": [
+          "n57",
+          "n85",
+          "n35",
+          "n42",
+          "n69"
+        ],
+        "dev-019": [
+          "n61",
+          "tools",
+          "n60",
+          "n58",
+          "n63"
+        ],
+        "dev-020": [
+          "evals",
+          "n84",
+          "n75"
+        ],
+        "dev-021": [
+          "n3",
+          "n93",
+          "evals",
+          "migration"
+        ],
+        "dev-022": [],
+        "dev-023": [
+          "tracing",
+          "n88"
+        ],
+        "dev-024": [
+          "n36"
+        ],
+        "dev-025": [
+          "llm-bench",
+          "tools",
+          "n81",
+          "rag-lab",
+          "kontext"
+        ],
+        "dev-026": [
+          "n55"
+        ],
+        "dev-027": [
+          "mandanten",
+          "rag-lab",
+          "tools",
+          "schema",
+          "kontext"
+        ],
+        "dev-028": [
+          "tools",
+          "pii",
+          "n71"
+        ],
+        "dev-029": [
+          "schema",
+          "n66"
+        ],
+        "dev-030": [
+          "llm-bench",
+          "n58",
+          "n60",
+          "n61"
+        ],
+        "dev-031": [],
+        "dev-032": [
+          "migration",
+          "tools",
+          "n89"
+        ],
+        "dev-033": [
+          "gesten"
+        ],
+        "dev-034": [
+          "n50",
+          "n55"
+        ],
+        "dev-035": [
+          "rag-lab",
+          "mandanten",
+          "n55",
+          "tools",
+          "retrieval"
+        ],
+        "dev-036": [
+          "osws"
+        ],
+        "dev-037": [
+          "n45",
+          "n41",
+          "n29",
+          "n43",
+          "n40"
+        ],
+        "dev-038": [
+          "n94",
+          "tracing",
+          "n99",
+          "n85"
+        ],
+        "dev-039": [
+          "n77"
+        ],
+        "dev-040": [],
+        "dev-041": [
+          "n34",
+          "n57",
+          "n37",
+          "n53",
+          "n56"
+        ],
+        "dev-042": [
+          "retrieval",
+          "n28"
+        ],
+        "dev-043": [
+          "n3",
+          "migration"
+        ],
+        "dev-044": [
+          "n14",
+          "rag-lab",
+          "n78",
+          "mcp"
+        ],
+        "dev-045": [
+          "n51",
+          "agents-md",
+          "n16",
+          "mcp",
+          "osws"
+        ],
+        "dev-046": [
+          "n26",
+          "mcp",
+          "osws",
+          "migration"
+        ],
+        "dev-047": [
+          "pii"
+        ],
+        "dev-048": [
+          "n32"
+        ],
+        "dev-049": [
+          "n41"
+        ],
+        "dev-050": [
+          "evals",
+          "n10"
+        ],
+        "dev-051": [
+          "vektoren",
+          "tools",
+          "n50",
+          "n68"
+        ],
+        "dev-052": [
+          "kontext",
+          "schema"
+        ],
+        "dev-053": [
+          "gesten"
+        ],
+        "dev-054": [],
+        "dev-055": [
+          "pii",
+          "migration",
+          "n1",
+          "vektoren"
+        ],
+        "dev-056": [],
+        "dev-057": [
+          "migration"
+        ],
+        "dev-058": [
+          "n28",
+          "plattform"
+        ],
+        "dev-059": [
+          "n41",
+          "n29",
+          "n40",
+          "n91",
+          "n45"
+        ],
+        "dev-060": [
+          "n34"
+        ],
+        "dev-061": [
+          "n61",
+          "n59",
+          "llm-bench"
+        ],
+        "dev-062": [
+          "n25"
+        ],
+        "dev-063": [
+          "n51",
+          "vektoren",
+          "n90",
+          "n69"
+        ],
+        "dev-064": [
+          "n93",
+          "tracing"
+        ],
+        "dev-065": [
+          "n95"
+        ],
+        "dev-066": [
+          "n27",
+          "n26",
+          "n80",
+          "n37",
+          "n28"
+        ],
+        "dev-067": [
+          "n40"
+        ],
+        "dev-068": [
+          "n36"
+        ],
+        "dev-069": [],
+        "dev-070": [
+          "n24"
+        ],
+        "dev-071": [
+          "llm-bench",
+          "n60"
+        ],
+        "dev-072": [
+          "n80",
+          "n79"
+        ],
+        "dev-073": [
+          "n66",
+          "schema"
+        ],
+        "dev-074": [
+          "vektoren"
+        ],
+        "dev-075": [
+          "n44"
+        ],
+        "dev-076": [
+          "n94",
+          "tracing",
+          "n71",
+          "n100"
+        ],
+        "dev-077": [
+          "vektoren",
+          "n69"
+        ],
+        "dev-078": [
+          "n69",
+          "n68",
+          "n9",
+          "n90",
+          "n10"
+        ],
+        "dev-079": [
+          "n63",
+          "n87",
+          "kontext",
+          "n5",
+          "n60"
+        ],
+        "dev-080": [
+          "n43",
+          "n40",
+          "n21",
+          "n29",
+          "n42"
+        ],
+        "dev-081": [
+          "n2",
+          "n56",
+          "n69",
+          "n60",
+          "n91"
+        ],
+        "dev-082": [
+          "n14",
+          "n72",
+          "n84",
+          "n73",
+          "n74"
+        ],
+        "dev-083": [
+          "n36",
+          "osws"
+        ],
+        "dev-084": [
+          "n27",
+          "n26",
+          "n80",
+          "n37",
+          "n76"
+        ],
+        "dev-085": [
+          "n50",
+          "n97",
+          "n63",
+          "n62",
+          "n59"
+        ],
+        "dev-086": [
+          "n67",
+          "retrieval",
+          "mcp",
+          "rag-lab",
+          "vektoren"
+        ],
+        "dev-087": [
+          "n67",
+          "n72",
+          "rag-lab",
+          "retrieval",
+          "kontext"
+        ],
+        "dev-088": [],
+        "dev-089": [],
+        "dev-090": [],
+        "dev-091": [],
+        "dev-092": [],
+        "dev-093": [
+          "pii"
+        ],
+        "dev-094": [],
+        "dev-095": [],
+        "dev-096": [],
+        "dev-097": [],
+        "dev-098": [],
+        "dev-099": [],
+        "dev-100": []
+      }
+    }
+  },
+  "home": {
+    "normalized": {
+      "summary": {
+        "total": 100,
+        "answerable": 87,
+        "absent": 13,
+        "correctFirst": 38,
+        "emptyOnAnswerable": 47,
+        "noRelevant": 48,
+        "hit1": 0.4367816091954023,
+        "recall": 0.3388888888888889,
+        "mrr": 0.4425287356321839,
+        "ndcg": 0.37215114978155334,
+        "falsePositives": 2,
+        "falsePositiveRate": 0.15384615384615385
+      },
+      "groups": {
+        "term": {
+          "total": 17,
+          "answerable": 17,
+          "absent": 0,
+          "correctFirst": 16,
+          "emptyOnAnswerable": 1,
+          "noRelevant": 1,
+          "hit1": 0.9411764705882353,
+          "recall": 0.8284313725490196,
+          "mrr": 0.9411764705882353,
+          "ndcg": 0.8735195932975619,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "question": {
+          "total": 23,
+          "answerable": 23,
+          "absent": 0,
+          "correctFirst": 6,
+          "emptyOnAnswerable": 16,
+          "noRelevant": 17,
+          "hit1": 0.2608695652173913,
+          "recall": 0.21739130434782608,
+          "mrr": 0.2608695652173913,
+          "ndcg": 0.21578462574912965,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "paraphrase": {
+          "total": 17,
+          "answerable": 17,
+          "absent": 0,
+          "correctFirst": 4,
+          "emptyOnAnswerable": 13,
+          "noRelevant": 13,
+          "hit1": 0.23529411764705882,
+          "recall": 0.1372549019607843,
+          "mrr": 0.23529411764705882,
+          "ndcg": 0.16879885422230512,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "typo": {
+          "total": 10,
+          "answerable": 10,
+          "absent": 0,
+          "correctFirst": 0,
+          "emptyOnAnswerable": 10,
+          "noRelevant": 10,
+          "hit1": 0,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "mixed": {
+          "total": 10,
+          "answerable": 10,
+          "absent": 0,
+          "correctFirst": 3,
+          "emptyOnAnswerable": 7,
+          "noRelevant": 7,
+          "hit1": 0.3,
+          "recall": 0.2,
+          "mrr": 0.3,
+          "ndcg": 0.24003017957564304,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "ambiguous": {
+          "total": 10,
+          "answerable": 10,
+          "absent": 0,
+          "correctFirst": 9,
+          "emptyOnAnswerable": 0,
+          "noRelevant": 0,
+          "hit1": 0.9,
+          "recall": 0.6066666666666667,
+          "mrr": 0.95,
+          "ndcg": 0.7294388235170987,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "absent": {
+          "total": 13,
+          "answerable": 0,
+          "absent": 13,
+          "correctFirst": 0,
+          "emptyOnAnswerable": 0,
+          "noRelevant": 0,
+          "hit1": null,
+          "recall": null,
+          "mrr": null,
+          "ndcg": null,
+          "falsePositives": 2,
+          "falsePositiveRate": 0.15384615384615385
+        }
+      },
+      "changes": {
+        "wins": [
+          "dev-038",
+          "dev-041",
+          "dev-072",
+          "dev-075"
+        ],
+        "losses": [],
+        "added": [],
+        "removed": []
+      },
+      "results": {
+        "dev-001": [
+          "n28",
+          "plattform"
+        ],
+        "dev-002": [
+          "n41",
+          "n29",
+          "n40"
+        ],
+        "dev-003": [
+          "n34"
+        ],
+        "dev-004": [
+          "n26",
+          "n27",
+          "n37"
+        ],
+        "dev-005": [],
+        "dev-006": [
+          "n93",
+          "tracing"
+        ],
+        "dev-007": [
+          "n40"
+        ],
+        "dev-008": [
+          "n78"
+        ],
+        "dev-009": [
+          "osws"
+        ],
+        "dev-010": [
+          "n82",
+          "rag-lab",
+          "n55"
+        ],
+        "dev-011": [
+          "agents-md"
+        ],
+        "dev-012": [
+          "n97"
+        ],
+        "dev-013": [
+          "n61",
+          "n59",
+          "llm-bench"
+        ],
+        "dev-014": [
+          "n32"
+        ],
+        "dev-015": [
+          "n31"
+        ],
+        "dev-016": [
+          "n63",
+          "n60"
+        ],
+        "dev-017": [
+          "n25"
+        ],
+        "dev-018": [],
+        "dev-019": [],
+        "dev-020": [],
+        "dev-021": [],
+        "dev-022": [],
+        "dev-023": [
+          "tracing",
+          "n88"
+        ],
+        "dev-024": [],
+        "dev-025": [
+          "tools"
+        ],
+        "dev-026": [],
+        "dev-027": [
+          "mandanten",
+          "rag-lab",
+          "tools"
+        ],
+        "dev-028": [],
+        "dev-029": [],
+        "dev-030": [
+          "llm-bench"
+        ],
+        "dev-031": [],
+        "dev-032": [],
+        "dev-033": [
+          "gesten"
+        ],
+        "dev-034": [],
+        "dev-035": [],
+        "dev-036": [
+          "osws"
+        ],
+        "dev-037": [],
+        "dev-038": [
+          "n94"
+        ],
+        "dev-039": [],
+        "dev-040": [],
+        "dev-041": [
+          "n34"
+        ],
+        "dev-042": [],
+        "dev-043": [],
+        "dev-044": [],
+        "dev-045": [],
+        "dev-046": [],
+        "dev-047": [],
+        "dev-048": [],
+        "dev-049": [],
+        "dev-050": [
+          "evals"
+        ],
+        "dev-051": [],
+        "dev-052": [
+          "kontext"
+        ],
+        "dev-053": [
+          "gesten"
+        ],
+        "dev-054": [],
+        "dev-055": [],
+        "dev-056": [],
+        "dev-057": [],
+        "dev-058": [],
+        "dev-059": [],
+        "dev-060": [],
+        "dev-061": [],
+        "dev-062": [],
+        "dev-063": [],
+        "dev-064": [],
+        "dev-065": [],
+        "dev-066": [],
+        "dev-067": [],
+        "dev-068": [],
+        "dev-069": [],
+        "dev-070": [],
+        "dev-071": [],
+        "dev-072": [
+          "n80"
+        ],
+        "dev-073": [
+          "schema"
+        ],
+        "dev-074": [],
+        "dev-075": [
+          "n44"
+        ],
+        "dev-076": [],
+        "dev-077": [],
+        "dev-078": [
+          "n69",
+          "n68",
+          "n9"
+        ],
+        "dev-079": [
+          "n63",
+          "kontext",
+          "n87"
+        ],
+        "dev-080": [
+          "n21",
+          "n29",
+          "n40"
+        ],
+        "dev-081": [
+          "n2",
+          "n56",
+          "n60"
+        ],
+        "dev-082": [
+          "n14",
+          "n84",
+          "n73"
+        ],
+        "dev-083": [
+          "n36",
+          "osws"
+        ],
+        "dev-084": [
+          "n27",
+          "n26",
+          "n80"
+        ],
+        "dev-085": [
+          "n50",
+          "n97",
+          "n63"
+        ],
+        "dev-086": [
+          "n67",
+          "retrieval",
+          "mcp"
+        ],
+        "dev-087": [
+          "n67",
+          "n72",
+          "rag-lab"
+        ],
+        "dev-088": [],
+        "dev-089": [],
+        "dev-090": [
+          "tools"
+        ],
+        "dev-091": [],
+        "dev-092": [],
+        "dev-093": [
+          "pii",
+          "tools"
+        ],
+        "dev-094": [],
+        "dev-095": [],
+        "dev-096": [],
+        "dev-097": [],
+        "dev-098": [],
+        "dev-099": [],
+        "dev-100": []
+      }
+    },
+    "fuzzy": {
+      "summary": {
+        "total": 100,
+        "answerable": 87,
+        "absent": 13,
+        "correctFirst": 49,
+        "emptyOnAnswerable": 35,
+        "noRelevant": 37,
+        "hit1": 0.5632183908045977,
+        "recall": 0.45957854406130255,
+        "mrr": 0.5689655172413793,
+        "ndcg": 0.49414134739954696,
+        "falsePositives": 2,
+        "falsePositiveRate": 0.15384615384615385
+      },
+      "groups": {
+        "term": {
+          "total": 17,
+          "answerable": 17,
+          "absent": 0,
+          "correctFirst": 17,
+          "emptyOnAnswerable": 0,
+          "noRelevant": 0,
+          "hit1": 1,
+          "recall": 0.8872549019607843,
+          "mrr": 1,
+          "ndcg": 0.9323431227093266,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "question": {
+          "total": 23,
+          "answerable": 23,
+          "absent": 0,
+          "correctFirst": 6,
+          "emptyOnAnswerable": 15,
+          "noRelevant": 17,
+          "hit1": 0.2608695652173913,
+          "recall": 0.21739130434782608,
+          "mrr": 0.2608695652173913,
+          "ndcg": 0.21578462574912965,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "paraphrase": {
+          "total": 17,
+          "answerable": 17,
+          "absent": 0,
+          "correctFirst": 4,
+          "emptyOnAnswerable": 13,
+          "noRelevant": 13,
+          "hit1": 0.23529411764705882,
+          "recall": 0.1372549019607843,
+          "mrr": 0.23529411764705882,
+          "ndcg": 0.16879885422230512,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "typo": {
+          "total": 10,
+          "answerable": 10,
+          "absent": 0,
+          "correctFirst": 10,
+          "emptyOnAnswerable": 0,
+          "noRelevant": 0,
+          "hit1": 1,
+          "recall": 0.95,
+          "mrr": 1,
+          "ndcg": 0.9613147192765459,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "mixed": {
+          "total": 10,
+          "answerable": 10,
+          "absent": 0,
+          "correctFirst": 3,
+          "emptyOnAnswerable": 7,
+          "noRelevant": 7,
+          "hit1": 0.3,
+          "recall": 0.2,
+          "mrr": 0.3,
+          "ndcg": 0.24003017957564304,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "ambiguous": {
+          "total": 10,
+          "answerable": 10,
+          "absent": 0,
+          "correctFirst": 9,
+          "emptyOnAnswerable": 0,
+          "noRelevant": 0,
+          "hit1": 0.9,
+          "recall": 0.6066666666666667,
+          "mrr": 0.95,
+          "ndcg": 0.7294388235170987,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "absent": {
+          "total": 13,
+          "answerable": 0,
+          "absent": 13,
+          "correctFirst": 0,
+          "emptyOnAnswerable": 0,
+          "noRelevant": 0,
+          "hit1": null,
+          "recall": null,
+          "mrr": null,
+          "ndcg": null,
+          "falsePositives": 2,
+          "falsePositiveRate": 0.15384615384615385
+        }
+      },
+      "changes": {
+        "wins": [
+          "dev-005",
+          "dev-058",
+          "dev-059",
+          "dev-060",
+          "dev-061",
+          "dev-062",
+          "dev-063",
+          "dev-064",
+          "dev-065",
+          "dev-066",
+          "dev-067"
+        ],
+        "losses": [],
+        "added": [],
+        "removed": []
+      },
+      "results": {
+        "dev-001": [
+          "n28",
+          "plattform"
+        ],
+        "dev-002": [
+          "n41",
+          "n29",
+          "n40"
+        ],
+        "dev-003": [
+          "n34"
+        ],
+        "dev-004": [
+          "n26",
+          "n27",
+          "n37"
+        ],
+        "dev-005": [
+          "n16"
+        ],
+        "dev-006": [
+          "n93",
+          "tracing"
+        ],
+        "dev-007": [
+          "n40"
+        ],
+        "dev-008": [
+          "n78"
+        ],
+        "dev-009": [
+          "osws"
+        ],
+        "dev-010": [
+          "n82",
+          "rag-lab",
+          "n55"
+        ],
+        "dev-011": [
+          "agents-md"
+        ],
+        "dev-012": [
+          "n97"
+        ],
+        "dev-013": [
+          "n61",
+          "n59",
+          "llm-bench"
+        ],
+        "dev-014": [
+          "n32"
+        ],
+        "dev-015": [
+          "n31"
+        ],
+        "dev-016": [
+          "n63",
+          "n60"
+        ],
+        "dev-017": [
+          "n25"
+        ],
+        "dev-018": [],
+        "dev-019": [],
+        "dev-020": [],
+        "dev-021": [],
+        "dev-022": [],
+        "dev-023": [
+          "tracing",
+          "n88"
+        ],
+        "dev-024": [],
+        "dev-025": [
+          "tools"
+        ],
+        "dev-026": [],
+        "dev-027": [
+          "mandanten",
+          "rag-lab",
+          "tools"
+        ],
+        "dev-028": [
+          "tools"
+        ],
+        "dev-029": [],
+        "dev-030": [
+          "llm-bench"
+        ],
+        "dev-031": [],
+        "dev-032": [],
+        "dev-033": [
+          "gesten"
+        ],
+        "dev-034": [],
+        "dev-035": [],
+        "dev-036": [
+          "osws"
+        ],
+        "dev-037": [],
+        "dev-038": [
+          "n94"
+        ],
+        "dev-039": [],
+        "dev-040": [],
+        "dev-041": [
+          "n34"
+        ],
+        "dev-042": [],
+        "dev-043": [],
+        "dev-044": [],
+        "dev-045": [],
+        "dev-046": [],
+        "dev-047": [],
+        "dev-048": [],
+        "dev-049": [],
+        "dev-050": [
+          "evals"
+        ],
+        "dev-051": [],
+        "dev-052": [
+          "kontext"
+        ],
+        "dev-053": [
+          "gesten"
+        ],
+        "dev-054": [],
+        "dev-055": [],
+        "dev-056": [],
+        "dev-057": [],
+        "dev-058": [
+          "n28",
+          "plattform"
+        ],
+        "dev-059": [
+          "n41",
+          "n29",
+          "n40"
+        ],
+        "dev-060": [
+          "n34"
+        ],
+        "dev-061": [
+          "n61",
+          "n59",
+          "llm-bench"
+        ],
+        "dev-062": [
+          "n25"
+        ],
+        "dev-063": [
+          "n51",
+          "vektoren"
+        ],
+        "dev-064": [
+          "n93",
+          "tracing"
+        ],
+        "dev-065": [
+          "n95"
+        ],
+        "dev-066": [
+          "n27",
+          "n26",
+          "n37"
+        ],
+        "dev-067": [
+          "n40"
+        ],
+        "dev-068": [],
+        "dev-069": [],
+        "dev-070": [],
+        "dev-071": [],
+        "dev-072": [
+          "n80"
+        ],
+        "dev-073": [
+          "schema"
+        ],
+        "dev-074": [],
+        "dev-075": [
+          "n44"
+        ],
+        "dev-076": [],
+        "dev-077": [],
+        "dev-078": [
+          "n69",
+          "n68",
+          "n9"
+        ],
+        "dev-079": [
+          "n63",
+          "kontext",
+          "n87"
+        ],
+        "dev-080": [
+          "n21",
+          "n29",
+          "n40"
+        ],
+        "dev-081": [
+          "n2",
+          "n56",
+          "n60"
+        ],
+        "dev-082": [
+          "n14",
+          "n84",
+          "n73"
+        ],
+        "dev-083": [
+          "n36",
+          "osws"
+        ],
+        "dev-084": [
+          "n27",
+          "n26",
+          "n80"
+        ],
+        "dev-085": [
+          "n50",
+          "n97",
+          "n63"
+        ],
+        "dev-086": [
+          "n67",
+          "retrieval",
+          "mcp"
+        ],
+        "dev-087": [
+          "n67",
+          "n72",
+          "rag-lab"
+        ],
+        "dev-088": [],
+        "dev-089": [],
+        "dev-090": [
+          "tools"
+        ],
+        "dev-091": [],
+        "dev-092": [],
+        "dev-093": [
+          "pii",
+          "tools"
+        ],
+        "dev-094": [],
+        "dev-095": [],
+        "dev-096": [],
+        "dev-097": [],
+        "dev-098": [],
+        "dev-099": [],
+        "dev-100": []
+      }
+    },
+    "stems": {
+      "summary": {
+        "total": 100,
+        "answerable": 87,
+        "absent": 13,
+        "correctFirst": 55,
+        "emptyOnAnswerable": 28,
+        "noRelevant": 31,
+        "hit1": 0.632183908045977,
+        "recall": 0.5045977011494251,
+        "mrr": 0.636015325670498,
+        "ndcg": 0.5441983565989129,
+        "falsePositives": 2,
+        "falsePositiveRate": 0.15384615384615385
+      },
+      "groups": {
+        "term": {
+          "total": 17,
+          "answerable": 17,
+          "absent": 0,
+          "correctFirst": 17,
+          "emptyOnAnswerable": 0,
+          "noRelevant": 0,
+          "hit1": 1,
+          "recall": 0.8872549019607843,
+          "mrr": 1,
+          "ndcg": 0.9323431227093266,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "question": {
+          "total": 23,
+          "answerable": 23,
+          "absent": 0,
+          "correctFirst": 8,
+          "emptyOnAnswerable": 12,
+          "noRelevant": 14,
+          "hit1": 0.34782608695652173,
+          "recall": 0.2644927536231884,
+          "mrr": 0.36231884057971014,
+          "ndcg": 0.2743405973566255,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "paraphrase": {
+          "total": 17,
+          "answerable": 17,
+          "absent": 0,
+          "correctFirst": 6,
+          "emptyOnAnswerable": 10,
+          "noRelevant": 11,
+          "hit1": 0.35294117647058826,
+          "recall": 0.196078431372549,
+          "mrr": 0.35294117647058826,
+          "ndcg": 0.2614052781035959,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "typo": {
+          "total": 10,
+          "answerable": 10,
+          "absent": 0,
+          "correctFirst": 10,
+          "emptyOnAnswerable": 0,
+          "noRelevant": 0,
+          "hit1": 1,
+          "recall": 0.95,
+          "mrr": 1,
+          "ndcg": 0.9613147192765459,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "mixed": {
+          "total": 10,
+          "answerable": 10,
+          "absent": 0,
+          "correctFirst": 4,
+          "emptyOnAnswerable": 6,
+          "noRelevant": 6,
+          "hit1": 0.4,
+          "recall": 0.35,
+          "mrr": 0.4,
+          "ndcg": 0.3787154602990972,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "ambiguous": {
+          "total": 10,
+          "answerable": 10,
+          "absent": 0,
+          "correctFirst": 10,
+          "emptyOnAnswerable": 0,
+          "noRelevant": 0,
+          "hit1": 1,
+          "recall": 0.6399999999999999,
+          "mrr": 1,
+          "ndcg": 0.7341398675326929,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "absent": {
+          "total": 13,
+          "answerable": 0,
+          "absent": 13,
+          "correctFirst": 0,
+          "emptyOnAnswerable": 0,
+          "noRelevant": 0,
+          "hit1": null,
+          "recall": null,
+          "mrr": null,
+          "ndcg": null,
+          "falsePositives": 2,
+          "falsePositiveRate": 0.15384615384615385
+        }
+      },
+      "changes": {
+        "wins": [
+          "dev-019",
+          "dev-032",
+          "dev-045",
+          "dev-049",
+          "dev-070",
+          "dev-082"
+        ],
+        "losses": [],
+        "added": [],
+        "removed": []
+      },
+      "results": {
+        "dev-001": [
+          "n28",
+          "plattform"
+        ],
+        "dev-002": [
+          "n41",
+          "n29",
+          "n40"
+        ],
+        "dev-003": [
+          "n34"
+        ],
+        "dev-004": [
+          "n26",
+          "n27",
+          "n37"
+        ],
+        "dev-005": [
+          "n16"
+        ],
+        "dev-006": [
+          "n93",
+          "tracing"
+        ],
+        "dev-007": [
+          "n40"
+        ],
+        "dev-008": [
+          "n78"
+        ],
+        "dev-009": [
+          "osws"
+        ],
+        "dev-010": [
+          "n82",
+          "rag-lab",
+          "n55"
+        ],
+        "dev-011": [
+          "agents-md"
+        ],
+        "dev-012": [
+          "n97"
+        ],
+        "dev-013": [
+          "n61",
+          "n59",
+          "llm-bench"
+        ],
+        "dev-014": [
+          "n32"
+        ],
+        "dev-015": [
+          "n31"
+        ],
+        "dev-016": [
+          "n63",
+          "n60"
+        ],
+        "dev-017": [
+          "n25"
+        ],
+        "dev-018": [],
+        "dev-019": [
+          "n61"
+        ],
+        "dev-020": [],
+        "dev-021": [],
+        "dev-022": [],
+        "dev-023": [
+          "tracing",
+          "n88"
+        ],
+        "dev-024": [],
+        "dev-025": [
+          "tools",
+          "llm-bench",
+          "n81"
+        ],
+        "dev-026": [],
+        "dev-027": [
+          "mandanten",
+          "rag-lab",
+          "tools"
+        ],
+        "dev-028": [
+          "tools"
+        ],
+        "dev-029": [],
+        "dev-030": [
+          "llm-bench",
+          "n58",
+          "n61"
+        ],
+        "dev-031": [],
+        "dev-032": [
+          "migration"
+        ],
+        "dev-033": [
+          "gesten"
+        ],
+        "dev-034": [],
+        "dev-035": [],
+        "dev-036": [
+          "osws"
+        ],
+        "dev-037": [
+          "n45"
+        ],
+        "dev-038": [
+          "n94"
+        ],
+        "dev-039": [],
+        "dev-040": [],
+        "dev-041": [
+          "n34"
+        ],
+        "dev-042": [],
+        "dev-043": [],
+        "dev-044": [],
+        "dev-045": [
+          "n51",
+          "agents-md"
+        ],
+        "dev-046": [],
+        "dev-047": [],
+        "dev-048": [],
+        "dev-049": [
+          "n41"
+        ],
+        "dev-050": [
+          "evals"
+        ],
+        "dev-051": [
+          "tools"
+        ],
+        "dev-052": [
+          "kontext"
+        ],
+        "dev-053": [
+          "gesten"
+        ],
+        "dev-054": [],
+        "dev-055": [],
+        "dev-056": [],
+        "dev-057": [],
+        "dev-058": [
+          "n28",
+          "plattform"
+        ],
+        "dev-059": [
+          "n41",
+          "n29",
+          "n40"
+        ],
+        "dev-060": [
+          "n34"
+        ],
+        "dev-061": [
+          "n61",
+          "n59",
+          "llm-bench"
+        ],
+        "dev-062": [
+          "n25"
+        ],
+        "dev-063": [
+          "n51",
+          "vektoren",
+          "n90"
+        ],
+        "dev-064": [
+          "n93",
+          "tracing"
+        ],
+        "dev-065": [
+          "n95"
+        ],
+        "dev-066": [
+          "n27",
+          "n26",
+          "n80"
+        ],
+        "dev-067": [
+          "n40"
+        ],
+        "dev-068": [],
+        "dev-069": [],
+        "dev-070": [
+          "n24"
+        ],
+        "dev-071": [],
+        "dev-072": [
+          "n80"
+        ],
+        "dev-073": [
+          "n66",
+          "schema"
+        ],
+        "dev-074": [],
+        "dev-075": [
+          "n44"
+        ],
+        "dev-076": [],
+        "dev-077": [],
+        "dev-078": [
+          "n69",
+          "n68",
+          "n9"
+        ],
+        "dev-079": [
+          "n63",
+          "n87",
+          "kontext"
+        ],
+        "dev-080": [
+          "n43",
+          "n40",
+          "n21"
+        ],
+        "dev-081": [
+          "n2",
+          "n56",
+          "vektoren"
+        ],
+        "dev-082": [
+          "n72",
+          "n14",
+          "n84"
+        ],
+        "dev-083": [
+          "n36",
+          "osws"
+        ],
+        "dev-084": [
+          "n27",
+          "n26",
+          "n80"
+        ],
+        "dev-085": [
+          "n50",
+          "n97",
+          "n63"
+        ],
+        "dev-086": [
+          "n67",
+          "retrieval",
+          "mcp"
+        ],
+        "dev-087": [
+          "n67",
+          "n72",
+          "rag-lab"
+        ],
+        "dev-088": [],
+        "dev-089": [],
+        "dev-090": [
+          "tools"
+        ],
+        "dev-091": [],
+        "dev-092": [],
+        "dev-093": [
+          "tools",
+          "pii"
+        ],
+        "dev-094": [],
+        "dev-095": [],
+        "dev-096": [],
+        "dev-097": [],
+        "dev-098": [],
+        "dev-099": [],
+        "dev-100": []
+      }
+    },
+    "synonyms": {
+      "summary": {
+        "total": 100,
+        "answerable": 87,
+        "absent": 13,
+        "correctFirst": 56,
+        "emptyOnAnswerable": 27,
+        "noRelevant": 30,
+        "hit1": 0.6436781609195402,
+        "recall": 0.5160919540229884,
+        "mrr": 0.6475095785440612,
+        "ndcg": 0.5556926094724761,
+        "falsePositives": 2,
+        "falsePositiveRate": 0.15384615384615385
+      },
+      "groups": {
+        "term": {
+          "total": 17,
+          "answerable": 17,
+          "absent": 0,
+          "correctFirst": 17,
+          "emptyOnAnswerable": 0,
+          "noRelevant": 0,
+          "hit1": 1,
+          "recall": 0.8872549019607843,
+          "mrr": 1,
+          "ndcg": 0.9323431227093266,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "question": {
+          "total": 23,
+          "answerable": 23,
+          "absent": 0,
+          "correctFirst": 8,
+          "emptyOnAnswerable": 12,
+          "noRelevant": 14,
+          "hit1": 0.34782608695652173,
+          "recall": 0.2644927536231884,
+          "mrr": 0.36231884057971014,
+          "ndcg": 0.2743405973566255,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "paraphrase": {
+          "total": 17,
+          "answerable": 17,
+          "absent": 0,
+          "correctFirst": 6,
+          "emptyOnAnswerable": 10,
+          "noRelevant": 11,
+          "hit1": 0.35294117647058826,
+          "recall": 0.196078431372549,
+          "mrr": 0.35294117647058826,
+          "ndcg": 0.2614052781035959,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "typo": {
+          "total": 10,
+          "answerable": 10,
+          "absent": 0,
+          "correctFirst": 10,
+          "emptyOnAnswerable": 0,
+          "noRelevant": 0,
+          "hit1": 1,
+          "recall": 0.95,
+          "mrr": 1,
+          "ndcg": 0.9613147192765459,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "mixed": {
+          "total": 10,
+          "answerable": 10,
+          "absent": 0,
+          "correctFirst": 5,
+          "emptyOnAnswerable": 5,
+          "noRelevant": 5,
+          "hit1": 0.5,
+          "recall": 0.45,
+          "mrr": 0.5,
+          "ndcg": 0.4787154602990972,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "ambiguous": {
+          "total": 10,
+          "answerable": 10,
+          "absent": 0,
+          "correctFirst": 10,
+          "emptyOnAnswerable": 0,
+          "noRelevant": 0,
+          "hit1": 1,
+          "recall": 0.6399999999999999,
+          "mrr": 1,
+          "ndcg": 0.7341398675326929,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "absent": {
+          "total": 13,
+          "answerable": 0,
+          "absent": 13,
+          "correctFirst": 0,
+          "emptyOnAnswerable": 0,
+          "noRelevant": 0,
+          "hit1": null,
+          "recall": null,
+          "mrr": null,
+          "ndcg": null,
+          "falsePositives": 2,
+          "falsePositiveRate": 0.15384615384615385
+        }
+      },
+      "changes": {
+        "wins": [
+          "dev-068"
+        ],
+        "losses": [],
+        "added": [],
+        "removed": []
+      },
+      "results": {
+        "dev-001": [
+          "n28",
+          "plattform"
+        ],
+        "dev-002": [
+          "n41",
+          "n29",
+          "n40"
+        ],
+        "dev-003": [
+          "n34"
+        ],
+        "dev-004": [
+          "n26",
+          "n27",
+          "n37"
+        ],
+        "dev-005": [
+          "n16"
+        ],
+        "dev-006": [
+          "n93",
+          "tracing"
+        ],
+        "dev-007": [
+          "n40"
+        ],
+        "dev-008": [
+          "n78"
+        ],
+        "dev-009": [
+          "osws"
+        ],
+        "dev-010": [
+          "n82",
+          "rag-lab",
+          "n55"
+        ],
+        "dev-011": [
+          "agents-md"
+        ],
+        "dev-012": [
+          "n97"
+        ],
+        "dev-013": [
+          "n61",
+          "n59",
+          "llm-bench"
+        ],
+        "dev-014": [
+          "n32"
+        ],
+        "dev-015": [
+          "n31"
+        ],
+        "dev-016": [
+          "n63",
+          "n60"
+        ],
+        "dev-017": [
+          "n25"
+        ],
+        "dev-018": [],
+        "dev-019": [
+          "n61"
+        ],
+        "dev-020": [],
+        "dev-021": [],
+        "dev-022": [],
+        "dev-023": [
+          "tracing",
+          "n88"
+        ],
+        "dev-024": [],
+        "dev-025": [
+          "llm-bench",
+          "tools",
+          "n81"
+        ],
+        "dev-026": [],
+        "dev-027": [
+          "mandanten",
+          "rag-lab",
+          "tools"
+        ],
+        "dev-028": [
+          "tools"
+        ],
+        "dev-029": [],
+        "dev-030": [
+          "llm-bench",
+          "n58",
+          "n61"
+        ],
+        "dev-031": [],
+        "dev-032": [
+          "migration"
+        ],
+        "dev-033": [
+          "gesten"
+        ],
+        "dev-034": [],
+        "dev-035": [],
+        "dev-036": [
+          "osws"
+        ],
+        "dev-037": [
+          "n45"
+        ],
+        "dev-038": [
+          "n94"
+        ],
+        "dev-039": [],
+        "dev-040": [],
+        "dev-041": [
+          "n34"
+        ],
+        "dev-042": [],
+        "dev-043": [],
+        "dev-044": [],
+        "dev-045": [
+          "n51",
+          "agents-md"
+        ],
+        "dev-046": [],
+        "dev-047": [],
+        "dev-048": [],
+        "dev-049": [
+          "n41"
+        ],
+        "dev-050": [
+          "evals"
+        ],
+        "dev-051": [
+          "vektoren"
+        ],
+        "dev-052": [
+          "kontext"
+        ],
+        "dev-053": [
+          "gesten"
+        ],
+        "dev-054": [],
+        "dev-055": [],
+        "dev-056": [],
+        "dev-057": [],
+        "dev-058": [
+          "n28",
+          "plattform"
+        ],
+        "dev-059": [
+          "n41",
+          "n29",
+          "n40"
+        ],
+        "dev-060": [
+          "n34"
+        ],
+        "dev-061": [
+          "n61",
+          "n59",
+          "llm-bench"
+        ],
+        "dev-062": [
+          "n25"
+        ],
+        "dev-063": [
+          "n51",
+          "vektoren",
+          "n90"
+        ],
+        "dev-064": [
+          "n93",
+          "tracing"
+        ],
+        "dev-065": [
+          "n95"
+        ],
+        "dev-066": [
+          "n27",
+          "n26",
+          "n80"
+        ],
+        "dev-067": [
+          "n40"
+        ],
+        "dev-068": [
+          "n36"
+        ],
+        "dev-069": [],
+        "dev-070": [
+          "n24"
+        ],
+        "dev-071": [],
+        "dev-072": [
+          "n80"
+        ],
+        "dev-073": [
+          "n66",
+          "schema"
+        ],
+        "dev-074": [],
+        "dev-075": [
+          "n44"
+        ],
+        "dev-076": [],
+        "dev-077": [],
+        "dev-078": [
+          "n69",
+          "n68",
+          "n9"
+        ],
+        "dev-079": [
+          "n63",
+          "n87",
+          "kontext"
+        ],
+        "dev-080": [
+          "n43",
+          "n40",
+          "n21"
+        ],
+        "dev-081": [
+          "n2",
+          "n56",
+          "vektoren"
+        ],
+        "dev-082": [
+          "n72",
+          "n14",
+          "n84"
+        ],
+        "dev-083": [
+          "n36",
+          "osws"
+        ],
+        "dev-084": [
+          "n27",
+          "n26",
+          "n80"
+        ],
+        "dev-085": [
+          "n50",
+          "n97",
+          "n63"
+        ],
+        "dev-086": [
+          "n67",
+          "retrieval",
+          "mcp"
+        ],
+        "dev-087": [
+          "n67",
+          "n72",
+          "rag-lab"
+        ],
+        "dev-088": [],
+        "dev-089": [],
+        "dev-090": [
+          "tools"
+        ],
+        "dev-091": [],
+        "dev-092": [],
+        "dev-093": [
+          "tools",
+          "pii"
+        ],
+        "dev-094": [],
+        "dev-095": [],
+        "dev-096": [],
+        "dev-097": [],
+        "dev-098": [],
+        "dev-099": [],
+        "dev-100": []
+      }
+    },
+    "ranked": {
+      "summary": {
+        "total": 100,
+        "answerable": 87,
+        "absent": 13,
+        "correctFirst": 72,
+        "emptyOnAnswerable": 6,
+        "noRelevant": 10,
+        "hit1": 0.8275862068965517,
+        "recall": 0.7344827586206896,
+        "mrr": 0.8544061302681992,
+        "ndcg": 0.7676066430558606,
+        "falsePositives": 1,
+        "falsePositiveRate": 0.07692307692307693
+      },
+      "groups": {
+        "term": {
+          "total": 17,
+          "answerable": 17,
+          "absent": 0,
+          "correctFirst": 17,
+          "emptyOnAnswerable": 0,
+          "noRelevant": 0,
+          "hit1": 1,
+          "recall": 0.8872549019607843,
+          "mrr": 1,
+          "ndcg": 0.9323431227093266,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "question": {
+          "total": 23,
+          "answerable": 23,
+          "absent": 0,
+          "correctFirst": 16,
+          "emptyOnAnswerable": 3,
+          "noRelevant": 4,
+          "hit1": 0.6956521739130435,
+          "recall": 0.6920289855072463,
+          "mrr": 0.753623188405797,
+          "ndcg": 0.6852051258601847,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "paraphrase": {
+          "total": 17,
+          "answerable": 17,
+          "absent": 0,
+          "correctFirst": 12,
+          "emptyOnAnswerable": 2,
+          "noRelevant": 4,
+          "hit1": 0.7058823529411765,
+          "recall": 0.5784313725490196,
+          "mrr": 0.7352941176470589,
+          "ndcg": 0.6321571567957703,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "typo": {
+          "total": 10,
+          "answerable": 10,
+          "absent": 0,
+          "correctFirst": 10,
+          "emptyOnAnswerable": 0,
+          "noRelevant": 0,
+          "hit1": 1,
+          "recall": 0.95,
+          "mrr": 1,
+          "ndcg": 0.9613147192765459,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "mixed": {
+          "total": 10,
+          "answerable": 10,
+          "absent": 0,
+          "correctFirst": 8,
+          "emptyOnAnswerable": 1,
+          "noRelevant": 2,
+          "hit1": 0.8,
+          "recall": 0.75,
+          "mrr": 0.8,
+          "ndcg": 0.7787154602990972,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "ambiguous": {
+          "total": 10,
+          "answerable": 10,
+          "absent": 0,
+          "correctFirst": 9,
+          "emptyOnAnswerable": 0,
+          "noRelevant": 0,
+          "hit1": 0.9,
+          "recall": 0.6066666666666667,
+          "mrr": 0.95,
+          "ndcg": 0.7025253503732577,
+          "falsePositives": 0,
+          "falsePositiveRate": null
+        },
+        "absent": {
+          "total": 13,
+          "answerable": 0,
+          "absent": 13,
+          "correctFirst": 0,
+          "emptyOnAnswerable": 0,
+          "noRelevant": 0,
+          "hit1": null,
+          "recall": null,
+          "mrr": null,
+          "ndcg": null,
+          "falsePositives": 1,
+          "falsePositiveRate": 0.07692307692307693
+        }
+      },
+      "changes": {
+        "wins": [
+          "dev-020",
+          "dev-021",
+          "dev-024",
+          "dev-026",
+          "dev-029",
+          "dev-034",
+          "dev-035",
+          "dev-039",
+          "dev-042",
+          "dev-043",
+          "dev-046",
+          "dev-047",
+          "dev-048",
+          "dev-057",
+          "dev-071",
+          "dev-076",
+          "dev-077"
+        ],
+        "losses": [
+          "dev-082"
+        ],
+        "added": [],
+        "removed": [
+          "dev-090"
+        ]
+      },
+      "results": {
+        "dev-001": [
+          "n28",
+          "plattform"
+        ],
+        "dev-002": [
+          "n41",
+          "n29",
+          "n40"
+        ],
+        "dev-003": [
+          "n34"
+        ],
+        "dev-004": [
+          "n26",
+          "n27",
+          "n37"
+        ],
+        "dev-005": [
+          "n16"
+        ],
+        "dev-006": [
+          "n93",
+          "tracing"
+        ],
+        "dev-007": [
+          "n40"
+        ],
+        "dev-008": [
+          "n78"
+        ],
+        "dev-009": [
+          "osws"
+        ],
+        "dev-010": [
+          "n82",
+          "rag-lab",
+          "n55"
+        ],
+        "dev-011": [
+          "agents-md"
+        ],
+        "dev-012": [
+          "n97"
+        ],
+        "dev-013": [
+          "n61",
+          "n59",
+          "llm-bench"
+        ],
+        "dev-014": [
+          "n32"
+        ],
+        "dev-015": [
+          "n31"
+        ],
+        "dev-016": [
+          "n63",
+          "n60"
+        ],
+        "dev-017": [
+          "n25"
+        ],
+        "dev-018": [
+          "n57",
+          "n85",
+          "n35"
+        ],
+        "dev-019": [
+          "n61",
+          "tools",
+          "n60"
+        ],
+        "dev-020": [
+          "evals",
+          "n84",
+          "n75"
+        ],
+        "dev-021": [
+          "n3",
+          "n93",
+          "evals"
+        ],
+        "dev-022": [],
+        "dev-023": [
+          "tracing",
+          "n88"
+        ],
+        "dev-024": [
+          "n36"
+        ],
+        "dev-025": [
+          "llm-bench",
+          "tools",
+          "n81"
+        ],
+        "dev-026": [
+          "n55"
+        ],
+        "dev-027": [
+          "mandanten",
+          "rag-lab",
+          "tools"
+        ],
+        "dev-028": [
+          "tools",
+          "pii",
+          "n71"
+        ],
+        "dev-029": [
+          "schema",
+          "n66"
+        ],
+        "dev-030": [
+          "llm-bench",
+          "n58",
+          "n60"
+        ],
+        "dev-031": [],
+        "dev-032": [
+          "migration",
+          "tools",
+          "n89"
+        ],
+        "dev-033": [
+          "gesten"
+        ],
+        "dev-034": [
+          "n50",
+          "n55"
+        ],
+        "dev-035": [
+          "rag-lab",
+          "mandanten",
+          "n55"
+        ],
+        "dev-036": [
+          "osws"
+        ],
+        "dev-037": [
+          "n45",
+          "n41",
+          "n29"
+        ],
+        "dev-038": [
+          "n94",
+          "tracing",
+          "n99"
+        ],
+        "dev-039": [
+          "n77"
+        ],
+        "dev-040": [],
+        "dev-041": [
+          "n34",
+          "n57",
+          "n37"
+        ],
+        "dev-042": [
+          "retrieval",
+          "n28"
+        ],
+        "dev-043": [
+          "n3",
+          "migration"
+        ],
+        "dev-044": [
+          "n14",
+          "rag-lab",
+          "n78"
+        ],
+        "dev-045": [
+          "n51",
+          "agents-md",
+          "n16"
+        ],
+        "dev-046": [
+          "n26",
+          "mcp",
+          "osws"
+        ],
+        "dev-047": [
+          "pii"
+        ],
+        "dev-048": [
+          "n32"
+        ],
+        "dev-049": [
+          "n41"
+        ],
+        "dev-050": [
+          "evals",
+          "n10"
+        ],
+        "dev-051": [
+          "vektoren",
+          "tools",
+          "n50"
+        ],
+        "dev-052": [
+          "kontext",
+          "schema"
+        ],
+        "dev-053": [
+          "gesten"
+        ],
+        "dev-054": [],
+        "dev-055": [
+          "pii",
+          "migration",
+          "n1"
+        ],
+        "dev-056": [],
+        "dev-057": [
+          "migration"
+        ],
+        "dev-058": [
+          "n28",
+          "plattform"
+        ],
+        "dev-059": [
+          "n41",
+          "n29",
+          "n40"
+        ],
+        "dev-060": [
+          "n34"
+        ],
+        "dev-061": [
+          "n61",
+          "n59",
+          "llm-bench"
+        ],
+        "dev-062": [
+          "n25"
+        ],
+        "dev-063": [
+          "n51",
+          "vektoren",
+          "n90"
+        ],
+        "dev-064": [
+          "n93",
+          "tracing"
+        ],
+        "dev-065": [
+          "n95"
+        ],
+        "dev-066": [
+          "n27",
+          "n26",
+          "n80"
+        ],
+        "dev-067": [
+          "n40"
+        ],
+        "dev-068": [
+          "n36"
+        ],
+        "dev-069": [],
+        "dev-070": [
+          "n24"
+        ],
+        "dev-071": [
+          "llm-bench",
+          "n60"
+        ],
+        "dev-072": [
+          "n80",
+          "n79"
+        ],
+        "dev-073": [
+          "n66",
+          "schema"
+        ],
+        "dev-074": [
+          "vektoren"
+        ],
+        "dev-075": [
+          "n44"
+        ],
+        "dev-076": [
+          "n94",
+          "tracing",
+          "n71"
+        ],
+        "dev-077": [
+          "vektoren",
+          "n69"
+        ],
+        "dev-078": [
+          "n69",
+          "n68",
+          "n9"
+        ],
+        "dev-079": [
+          "n63",
+          "n87",
+          "kontext"
+        ],
+        "dev-080": [
+          "n43",
+          "n40",
+          "n21"
+        ],
+        "dev-081": [
+          "n2",
+          "n56",
+          "n69"
+        ],
+        "dev-082": [
+          "n14",
+          "n72",
+          "n84"
+        ],
+        "dev-083": [
+          "n36",
+          "osws"
+        ],
+        "dev-084": [
+          "n27",
+          "n26",
+          "n80"
+        ],
+        "dev-085": [
+          "n50",
+          "n97",
+          "n63"
+        ],
+        "dev-086": [
+          "n67",
+          "retrieval",
+          "mcp"
+        ],
+        "dev-087": [
+          "n67",
+          "n72",
+          "rag-lab"
+        ],
+        "dev-088": [],
+        "dev-089": [],
+        "dev-090": [],
+        "dev-091": [],
+        "dev-092": [],
+        "dev-093": [
+          "pii"
+        ],
+        "dev-094": [],
+        "dev-095": [],
+        "dev-096": [],
+        "dev-097": [],
+        "dev-098": [],
+        "dev-099": [],
+        "dev-100": []
+      }
+    }
+  }
+}
