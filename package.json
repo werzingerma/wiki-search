@@ -10,7 +10,8 @@
   "scripts": {
     "test": "node --test",
     "benchmark": "node scripts/benchmark.js",
-    "check": "node scripts/benchmark.js --check",
+    "check": "node scripts/benchmark.js --check && node scripts/holdout.js --check",
+    "holdout": "node scripts/holdout.js",
     "query": "node scripts/query.js",
     "semantic": "node scripts/semantic-query.js",
     "hybrid": "node scripts/hybrid-query.js",

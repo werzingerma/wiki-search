@@ -6,6 +6,22 @@ In **Phase 01** habe ich die Suche meines [Entwickler-Wikis](https://werzingerma
 
 [Suchlabor ausprobieren](https://werzingerma.github.io/#suchlabor) · [Hybride Suche](results/hybrid.md) · [Semantische Suche](results/semantic.md) · [Wortsuche](results/keyword.md) · [Ursprüngliche Messung](results/baseline.md) · [Entwicklungsfragen](data/dev.tsv)
 
+## Phase 07
+
+Im [Projektbericht](report.md) gehe ich von der ersten MiniSearch-Konfiguration bis zum Test mit 50 zurückgelegten Fragen. Im [Portfolio](https://werzingerma.github.io/#wiki-search) kann ich die einzelnen Treffer durchgehen.
+
+Die Wortsuche beantwortet 29 von 43 Fragen auf Platz eins. Mit dem optionalen Fallback sind es 32. Vier Treffer kommen dazu und einer geht verloren. Bei den sieben Fragen ohne Antwort steigt die Zahl der Fehlalarme von zwei auf drei. Der Fallback brauchte 31 Modellanfragen. Die Variante, die Gemma nur bei leerer Wortliste aufruft, kommt mit 13 Anfragen auf dieselben Summen. Bei der Frage zur Maskierung und der zum Agenten liefern die beiden Varianten aber unterschiedliche erste Treffer.
+
+### Die Messung wiederholen
+
+1. Nach `npm ci` vergleicht `npm run check` die neu berechneten Entwicklungs- und Abschlussergebnisse mit den gespeicherten Dateien. Die Vektoren liegen im Repository. Dafür brauche ich weder Python noch einen Modelldownload.
+2. Mit `npm run holdout` schreibe ich nur die [Abschlusstabellen](results/holdout.md) und die [Ranglisten](results/holdout.json) neu. `npm run benchmark` bleibt auf die Entwicklungsfragen beschränkt.
+3. Optional kann ich nach der [Python-Einrichtung](#eigene-fragen) mit `python semantic/download.py` alle drei Modelle laden und mit `python semantic/holdout.py` die Anfragevektoren neu berechnen. Dafür verwende ich jeweils den Interpreter der virtuellen Umgebung. Die Dokumentvektoren bleiben unverändert. Rundungsunterschiede zwischen Systemen können die Binärdateien verändern.
+
+Der [Auswertungsplan](evaluation-plan.md) steht seit [471b49a](https://github.com/werzingerma/wiki-search/commit/471b49a) fest. Das Skript kontrolliert vor der Messung die Prüfsummen des eingefrorenen Stands. Es übernimmt die sechs Schwellen aus Phase 04 und bestimmt keine neuen. Pro Ansicht laufen 51 Varianten. Die weiteren Vergleiche dienen der Einordnung. Auf diesen Fragen würde ich keine neue Konfiguration auswählen.
+
+Die folgenden Abschnitte beschreiben den jeweiligen Entwicklungsstand vor dem Abschlusstest. Die 50 Fragen sind seit Phase 07 ein Regressionstest. Für eine neue unabhängige Messung brauche ich einen frischen Fragensatz.
+
 ## Selbst ausprobieren
 
 Ich verwende Node.js 22.15.0 und npm. Alle Dokumente, Entwicklungsfragen und vorberechneten Vektoren liegen im Repository. Nach der Installation funktioniert der Vergleich offline. Für eigene Fragen an ein Embedding-Modell brauche ich zusätzlich [Python und das jeweilige Modell](#eigene-fragen).
