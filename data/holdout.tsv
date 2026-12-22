@@ -1,0 +1,51 @@
+id	category	query	relevance
+holdout-001	term	Logistische Regression	n27:3
+holdout-002	term	Dropout	n44:3
+holdout-003	term	LoRA	n56:3
+holdout-004	term	Property-based Testing	n79:3
+holdout-005	term	Tokenisierung	n50:3
+holdout-006	term	MCP	mcp:3 n71:3
+holdout-007	term	AdamW	n42:3
+holdout-008	term	PCA	n33:3
+holdout-009	question	Wie teile ich meine Daten vor dem Training auf?	n25:3 n37:2
+holdout-010	question	Wie kann ich prüfen, ob mein Test einen kaputten Vergleich bemerkt?	n78:3
+holdout-011	question	Wann lohnt sich ein zusätzlicher SQL-Index?	n9:3
+holdout-012	question	Wie groß ist die Unsicherheit bei nur wenigen Testfällen?	n22:3
+holdout-013	question	Wie funktioniert die Kettenregel beim Lernen?	n21:3 n40:3
+holdout-014	question	Wofür brauche ich einen MCP-Adapter?	mcp:3 n71:2
+holdout-015	question	Was bedeutet das 95. Perzentil einer Antwortzeit?	n86:3 llm-bench:2
+holdout-016	question	Was sollte am Ende einer langen Fehlersuche im Kontext bleiben?	kontext:3 n65:2
+holdout-017	question	Warum betrifft ein Rollback nicht automatisch den externen Suchindex?	n10:3 n12:1
+holdout-018	question	Wie prüfe ich eine Antwort auf erfundene Behauptungen?	n82:3 retrieval:3 n54:2
+holdout-019	question	Wie unterscheide ich ein festes Programm von einem Agenten?	n72:3
+holdout-020	question	Warum darf kein API-Schlüssel im Frontend stehen?	n98:3
+holdout-021	paraphrase	Mein Netz erkennt immer dieselbe Kante an verschiedenen Stellen	n45:3
+holdout-022	paraphrase	Bei vielen Schichten kommt vorne kaum noch ein Lernsignal an	n43:3
+holdout-023	paraphrase	Der nächste Textbaustein soll zufällig ausgewählt werden	n52:3
+holdout-024	paraphrase	Eine zweite Maskierung soll denselben Text zurückgeben	n79:3 pii:1
+holdout-025	paraphrase	Ich will nur einen Teil der Schichten auf die Grafikkarte legen	n62:3
+holdout-026	paraphrase	Ein vollständiges Handbuch bei jeder Anfrage ist mir zu viel	tools:3 n68:2
+holdout-027	paraphrase	Zwei Größen verändern sich gemeinsam, aber was ist die Ursache?	n20:3
+holdout-028	paraphrase	Der gleiche Text taucht beim Lernen und beim Bewerten auf	n25:3
+holdout-029	typo	Tokenisierng	n50:3
+holdout-030	typo	Gradint Boosting	n29:3
+holdout-031	typo	Aktivierungsfunktin	n39:3
+holdout-032	typo	Transaktonen	n10:3
+holdout-033	typo	Konfidenzintervalll	n22:3
+holdout-034	mixed	Was bringt Weight Decay beim Training?	n44:3 n35:2
+holdout-035	mixed	Nearest Neighbors für neue Tickets	n30:3
+holdout-036	mixed	Cloud API oder On-Premises betreiben	n58:3
+holdout-037	mixed	Was ändert die Batch Size bei gleicher Zahl von Epochen?	n42:3
+holdout-038	mixed	Angular Requests mit switchMap abbrechen	n8:3
+holdout-039	ambiguous	Batch	n42:3 n63:3
+holdout-040	ambiguous	Versionierung	n91:3 n75:2 evals:2
+holdout-041	ambiguous	Tests	n76:3 n77:2 n78:2 n79:2 n80:2
+holdout-042	ambiguous	Gewichte	n35:3 n40:3 n41:2 n43:2
+holdout-043	ambiguous	Monitoring	n93:3 n92:2 tracing:2
+holdout-044	absent	Wie lange ist mein Paket unterwegs?	-
+holdout-045	absent	Wo beantrage ich einen neuen Reisepass?	-
+holdout-046	absent	SQL Server Lizenzkosten	-
+holdout-047	absent	Welche Version von Angular erscheint nächste Woche?	-
+holdout-048	absent	Wie richte ich die Zweifaktoranmeldung auf GitHub ein?	-
+holdout-049	absent	Handbuch für meine Waschmaschine	-
+holdout-050	absent	Kann ich eine Word-Datei digital unterschreiben?	-

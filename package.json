@@ -1,0 +1,25 @@
+{
+  "name": "wiki-search",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Reproduzierbarer Suchvergleich für das Entwickler-Wiki von Max Werzinger",
+  "engines": {
+    "node": ">=22.15"
+  },
+  "scripts": {
+    "test": "node --test",
+    "benchmark": "node scripts/benchmark.js",
+    "check": "node scripts/benchmark.js --check",
+    "query": "node scripts/query.js",
+    "profile": "node scripts/profile.js",
+    "export:corpus": "node scripts/export.js",
+    "parity": "node scripts/parity.js"
+  },
+  "dependencies": {
+    "minisearch": "7.2.0"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.0"
+  }
+}
