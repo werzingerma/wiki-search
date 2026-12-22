@@ -5,8 +5,11 @@ import { evaluate } from '../src/evaluation.js'
 import { markdown } from '../src/report.js'
 import { compare, comparisonMarkdown } from '../src/compare.js'
 import { models, loadVectors } from '../src/vectors.js'
-import { compareModel } from '../src/semantic-evaluation.js'
+import { compareModel, rankCases } from '../src/semantic-evaluation.js'
 import { semanticMarkdown } from '../src/semantic-report.js'
+import { buildKeywordIndex } from '../src/keyword.js'
+import { compareHybrid } from '../src/hybrid-evaluation.js'
+import { hybridMarkdown } from '../src/hybrid-report.js'
 
 const args = process.argv.slice(2)
 const check = args.length === 1 && args[0] === '--check'
@@ -35,9 +38,14 @@ for (const name of ['full', 'home']) {
 }
 
 const semantic = { split: 'dev', documents: documents.length, models: {} }
+const hybrid = { split: 'dev', documents: documents.length, models: {} }
+const engine = buildKeywordIndex(documents)
 for (const name of Object.keys(models)) {
-  const result = compareModel(cases, loadVectors(name, cases), keyword)
+  const vectors = loadVectors(name, cases)
+  const rankings = rankCases(cases, vectors)
+  const result = compareModel(cases, vectors, keyword, rankings)
   semantic.models[name] = result
+  hybrid.models[name] = compareHybrid(engine, cases, rankings, result.threshold, keyword)
   console.log(
     name,
     'auf Platz eins ohne Filter',
@@ -46,6 +54,15 @@ for (const name of Object.keys(models)) {
     result.full.filtered.summary.correctFirst,
     'ab',
     result.threshold,
+  )
+  const fallback = hybrid.models[name].strict.full.fallback
+  console.log(
+    name,
+    'strenger Fallback',
+    fallback.summary.correctFirst,
+    'auf Platz eins bei',
+    fallback.requests.length,
+    'Modellanfragen',
   )
 }
 
@@ -56,6 +73,8 @@ const reports = {
   'keyword.md': comparisonMarkdown(results, keyword),
   'semantic.json': JSON.stringify(semantic, null, 2) + '\n',
   'semantic.md': semanticMarkdown(semantic, keyword, cases),
+  'hybrid.json': JSON.stringify(hybrid, null, 2) + '\n',
+  'hybrid.md': hybridMarkdown(hybrid, keyword, cases),
 }
 if (!check) mkdirSync('results', { recursive: true })
 for (const [file, text] of Object.entries(reports)) {

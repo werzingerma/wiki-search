@@ -2,9 +2,9 @@
 
 Wenn ich „Overfitting“ eingebe, finde ich [meine Notiz](https://werzingerma.github.io/#n34) sofort. Bei „Mein Modell lernt auswendig“ bleibt die Liste in der bisherigen Suche leer. Lösche ich das erste Wort, taucht die Notiz wieder auf. An diesem kleinen Unterschied hat der Versuch angefangen.
 
-In **Phase 01** habe ich die Suche meines [Entwickler-Wikis](https://werzingerma.github.io/#suche) nachgebaut. In **Phase 02** habe ich die Wortsuche verbessert. In **Phase 03** vergleiche ich sie mit drei lokalen Embedding-Modellen. Die Versuche laufen hier im Repository. Im Portfolio ist noch die ursprüngliche Version eingebaut.
+In **Phase 01** habe ich die Suche meines [Entwickler-Wikis](https://werzingerma.github.io/#suche) nachgebaut. In **Phase 02** habe ich die Wortsuche verbessert und in **Phase 03** drei lokale Embedding-Modelle ausprobiert. In **Phase 04** untersuche ich, wann es sich lohnt, ein Modell dazuzunehmen. Im Portfolio läuft noch die ursprüngliche Suche.
 
-[Semantische Suche](results/semantic.md) · [Wortsuche](results/keyword.md) · [Ursprüngliche Messung](results/baseline.md) · [Entwicklungsfragen](data/dev.tsv)
+[Hybride Suche](results/hybrid.md) · [Semantische Suche](results/semantic.md) · [Wortsuche](results/keyword.md) · [Ursprüngliche Messung](results/baseline.md) · [Entwicklungsfragen](data/dev.tsv)
 
 ## Selbst ausprobieren
 
@@ -17,6 +17,9 @@ npm ci
 npm run query -- "Overfitting"
 npm run query -- "Mein Modell lernt auswendig"
 npm run query -- --compare "Lernarte"
+npm run hybrid -- "Warum ist mein Modell nur auf den Trainingsdaten gut?"
+npm run hybrid -- --method weighted75 "Wie finde ich Namen vor dem Aufruf eines Sprachmodells?"
+npm run hybrid -- --method rrf --model e5 --home "Random Forest"
 npm run semantic -- gemma "Warum ist mein Modell nur auf den Trainingsdaten gut?"
 npm run semantic -- e5 "Mein Modell lernt auswendig"
 npm run semantic -- minilm "Random Forest"
@@ -25,6 +28,52 @@ npm run check
 ```
 
 `npm run query` zeigt die ersten fünf Treffer der neuen Vollsuche und die bis zu drei Vorschläge für die Startseite. Mit `--compare` sehe ich auch die bisherige Suche und alle Zwischenschritte samt Suchbegriffen. Mit `npm run check` berechne ich die Ergebnisse im Speicher neu und vergleiche sie mit den gespeicherten Berichten. `npm run benchmark` schreibt die Berichte neu.
+
+## Phase 04
+
+### Wann lohnt sich die zweite Suche?
+
+„Warum ist mein Modell nur auf den Trainingsdaten gut?“ Die Wortsuche behält nach dem Kürzen drei Begriffe übrig. Der erste Treffer passt zu „Modell“ und „gut“. Ausgerechnet „Trainingsdaten“ fehlt. So lande ich bei [kleinen Sprachmodellen](https://werzingerma.github.io/#n57), obwohl ich eigentlich wissen möchte, warum mein Modell bei neuen Daten schlechter abschneidet.
+
+An der Stelle probiere ich einen **Fallback** aus. Ich schaue zuerst, wie viele Suchbegriffe der erste Worttreffer abdeckt. Fehlt mindestens einer oder ist die Liste leer, frage ich das Modell. Bei dieser Frage findet EmbeddingGemma [Overfitting](https://werzingerma.github.io/#n34) mit einer Ähnlichkeit von 0,517. Der Artikel kommt nach vorne. Mit den übrigen Worttreffern fülle ich freie Plätze auf. Schafft kein Vorschlag die Schwelle, bleibt die Wortsuche so, wie sie war.
+
+Was mir bei der Regel durchrutscht, sehe ich an „Wie finde ich Namen vor dem Aufruf eines Sprachmodells?“. Im ersten Artikel kommen alle vier gesuchten Wortstämme vor. Der Text handelt aber von Werkzeugen für Agenten. Die [Notiz zum Datenschutz](https://werzingerma.github.io/#pii) steht auf Platz zwei. Der Fallback springt gar nicht an.
+
+### Was passiert, wenn ich beide Listen zusammenlege?
+
+Für die Vollsuche nehme ich die ersten fünf Dokumente jeder Liste, für die Startseite jeweils drei. Bei den Modelltreffern gilt zusätzlich die Schwelle aus dem jeweiligen Versuch. Jedes Dokument kann am Ende nur einmal vorkommen.
+
+- **Reciprocal Rank Fusion** interessiert sich nur für die Reihenfolge. Platz eins gibt `1 / 61` Punkte, Platz zwei `1 / 62` und so weiter. Steht ein Dokument in beiden Listen, addiere ich die Punkte. Zwei zweite Plätze schlagen damit einen einzelnen ersten Platz.
+- **Gewichtete Suche** berücksichtigt die Abstände. Dazu teile ich jeden Wert durch den besten Wert seiner Liste. Bei 75 % Wortgewicht rechne ich `0,75 × Wortwert + 0,25 × Modellwert`. Fehlt ein Dokument in einer Liste, bekommt es dort null Punkte. Damit rückt beim Beispiel mit den Namen der Datenschutzartikel nach vorne. Ich teste zusätzlich 25 und 50 % Wortgewicht.
+
+Bei Gleichstand gilt zuerst die Reihenfolge der Wortsuche, dann die der Modelltreffer. Bei Kennungen mit Buchstaben und Ziffern bleibe ich immer bei der Wortsuche. Wenn ich nach `E18` suche, hilft mir ein ähnlich klingender Artikel zu `E17` wenig. Diese Regel greift auch bei Begriffen wie `GPT4`. Das kann zu streng sein.
+
+### Welche Variante würde ich einbauen?
+
+Bei „Support Telefonnummer“ liefert die Wortsuche einen falschen Treffer. Bei „GitHub Rechnung als PDF herunterladen“ passiert das Gleiche mit EmbeddingGemma. Zusammen komme ich auf zwei Fehlalarme. Deshalb probiere ich neben der Grenze aus Phase 03 (0,410) auch den ersten Tausendstelschritt über dem höchsten Modellwert der 13 unbeantwortbaren Fragen aus (0,422).
+
+| Vollsuche mit EmbeddingGemma | Platz 1 richtig | Fehlalarme | Fragen ans Modell |
+| --- | ---: | ---: | ---: |
+| Nur Wortsuche | 72/87 | 1/13 | 0/100 |
+| Reciprocal Rank Fusion ab 0,422 | 76/87 | 1/13 | 98/100 |
+| 75 % Wortgewicht ab 0,422 | 77/87 | 1/13 | 98/100 |
+| Modell nur bei leerer Liste ab 0,422 | 75/87 | 1/13 | 18/100 |
+| Fallback ab 0,422 | 77/87 | 1/13 | 39/100 |
+| Fallback ab 0,410 | 79/87 | 2/13 | 39/100 |
+
+Fürs Wiki würde ich zuerst die Wortsuche einbauen und den **Fallback ab 0,422** zum Zuschalten anbieten. Auf diesen Fragen bleiben alle 72 richtigen ersten Treffer erhalten und fünf kommen dazu. Die strengere Grenze kostet mich die Antworten zur Temperatur und zur früheren Trainingsrunde. Wenn ich die ganze Trefferliste ansehe, schneidet die gewichtete Suche etwas besser ab. Sie findet unter den ersten fünf im Mittel 83,3 % der relevanten Dokumente, der Fallback 81,7 %.
+
+Die 39 Modellanfragen sind keine 39 Downloads. Schon eine einzige neue Frage kann beim ersten Mal rund 330 MB für EmbeddingGemma erfordern. Für die Messung verwende ich die gespeicherten Vektoren aus Phase 03. Wie lange jemand im Browser wartet, ist noch offen.
+
+Als Gegenprobe habe ich lokal „Wieso werden meine Vorhersagen bei unbekannten Daten schlechter?“ eingegeben. Diesmal steht Overfitting erst auf Platz drei. Die Formulierung ist außerhalb der 100 Entwicklungsfragen. Mit denen habe ich sowohl die Schwellen gewählt als auch die Varianten verglichen. Die 50 Abschlussfragen bleiben für den späteren Test übrig.
+
+### Eine Frage selbst nachverfolgen
+
+`npm run hybrid` startet mit dem strengeren Fallback und EmbeddingGemma. Die Ausgabe zeigt die Abdeckung des besten Worttreffers und zu jedem Ergebnis den ursprünglichen Wortrang und die Kosinusähnlichkeit, sofern es in der jeweiligen Liste vorkam. Bei vollständigen Worttreffern bleiben die Vektordateien geschlossen. Fehlt für eine eigene Frage das lokale Modell, bekomme ich einen Hinweis und die Worttreffer.
+
+Mit `--method` wähle ich `rrf`, `weighted25`, `weighted50`, `weighted75`, `empty` (nur bei leerer Liste) oder `fallback`. Mit `--standard` verwende ich die Grenze aus Phase 03. `--model` nimmt `gemma`, `e5` oder `minilm` an. `--home` schaltet auf die Startseite um.
+
+[Alle Messungen und einzelne Suchfragen](results/hybrid.md) · [Suchlogik](src/hybrid.js) · [Tests](test/hybrid.test.js)
 
 ## Phase 03
 
@@ -229,6 +278,6 @@ cd ../../wiki-search
 npm run parity -- ../werzingerma.github.io/_engineering/preview.html
 ```
 
-Der [Browsertest](scripts/parity.js) gibt die Entwicklungsfragen in beide Eingabefelder ein und vergleicht alle zurückgegebenen IDs in ihrer Reihenfolge mit **Phase 01**. Beim ersten Durchlauf stimmten alle 200 Listen überein. Die CI prüft die gespeicherten Ergebnisse beider Phasen und die Tests für Daten und Metriken ohne zweites Repository.
+Der [Browsertest](scripts/parity.js) gibt die Entwicklungsfragen in beide Eingabefelder ein und vergleicht alle zurückgegebenen IDs in ihrer Reihenfolge mit **Phase 01**. Beim ersten Durchlauf stimmten alle 200 Listen überein. Die CI prüft die gespeicherten Ergebnisse aller vier Phasen und die Tests für Daten und Metriken ohne zweites Repository.
 
 Um die Dokumente erneut zu exportieren, liest `node scripts/export.js ../werzingerma.github.io/_engineering/src/generated.ts` die vom Portfolio erzeugten Daten und gibt nur die Suchfelder und IDs als JSON aus. Das Skript führt die Datei nicht aus. Bei einem neuen Stand des Wikis würde ich den bisherigen Korpus als eigene Version behalten, die Ziel-IDs prüfen und alle Varianten noch einmal mit demselben Stand vergleichen.

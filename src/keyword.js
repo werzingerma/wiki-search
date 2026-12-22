@@ -83,11 +83,14 @@ function inWindow(tokens, keys, minimum) {
   return false
 }
 
-export function keywordSearch(engine, query, profile = 'full') {
+export function isIdentifier(term) {
+  return /\p{L}/u.test(term) && /\d/u.test(term)
+}
+
+export function rankTerms(engine, terms, profile = 'full') {
   if (!Object.hasOwn(profiles, profile)) throw new Error('Unbekannte Suchansicht')
   const { title, limit } = profiles[profile]
   const { index, vocabulary, options } = engine
-  const terms = keywordTerms(engine, query)
   if (!terms.length) return []
   // The terms already went through the same analysis as the indexed text.
   const results = index.search(terms.join(' '), {
@@ -98,9 +101,9 @@ export function keywordSearch(engine, query, profile = 'full') {
     boost: options.ranked ? { title, name: 2, summary: 1.5, topic: 0.3 } : { title },
     combineWith: options.ranked ? 'OR' : 'AND',
   })
-  if (!options.ranked) return results.slice(0, limit).map((hit) => hit.id)
+  if (!options.ranked) return results.slice(0, limit).map(({ id, score }) => ({ id, score, coverage: 1 }))
   const minimum = terms.length === 1 ? 1 : Math.max(2, Math.ceil(terms.length * 0.6))
-  const identifiers = terms.filter((term) => /\p{L}/u.test(term) && /\d/u.test(term))
+  const identifiers = terms.filter(isIdentifier)
   const accepted = []
   for (const hit of results) {
     const matched = hit.queryTerms.length
@@ -110,10 +113,11 @@ export function keywordSearch(engine, query, profile = 'full') {
     if (!together && (matched < terms.length || terms.length === 2)) continue
     const coverage = matched / terms.length
     const boost = matched === terms.length ? 2 : 1
-    accepted.push({ id: hit.id, score: hit.score * coverage ** 2 * boost * (together ? 1.5 : 1) })
+    accepted.push({ id: hit.id, coverage, score: hit.score * coverage ** 2 * boost * (together ? 1.5 : 1) })
   }
-  return accepted
-    .sort((a, b) => b.score - a.score)
-    .slice(0, limit)
-    .map((hit) => hit.id)
+  return accepted.sort((a, b) => b.score - a.score).slice(0, limit)
+}
+
+export function keywordSearch(engine, query, profile = 'full') {
+  return rankTerms(engine, keywordTerms(engine, query), profile).map((hit) => hit.id)
 }

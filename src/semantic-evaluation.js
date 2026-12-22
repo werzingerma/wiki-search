@@ -30,10 +30,11 @@ export function measure(cases, rankings, threshold, k, keyword) {
   return { summary, groups, wins, losses }
 }
 
-export function compareModel(cases, vectors, keyword) {
-  const rankings = new Map(
-    cases.map((c) => [c.query, vectors.rank(vectors.byQuery.get(c.query)).slice(0, 5)]),
-  )
+export function rankCases(cases, vectors) {
+  return new Map(cases.map((c) => [c.query, vectors.rank(vectors.byQuery.get(c.query)).slice(0, 5)]))
+}
+
+export function compareModel(cases, vectors, keyword, rankings = rankCases(cases, vectors)) {
   const threshold = calibrate(cases, rankings, keyword.full.ranked.summary.falsePositives)
   function compare(view, k) {
     return {
@@ -52,14 +53,12 @@ export function compareModel(cases, vectors, keyword) {
     results: Object.fromEntries(
       cases.map((c) => [
         c.id,
-        rankings
-          .get(c.query)
-          .map(({ id, score, passage }) => ({
-            id,
-            passage,
-            score: Number(score.toFixed(7)),
-            accepted: score >= threshold,
-          })),
+        rankings.get(c.query).map(({ id, score, passage }) => ({
+          id,
+          passage,
+          score: Number(score.toFixed(7)),
+          accepted: score >= threshold,
+        })),
       ]),
     ),
   }
