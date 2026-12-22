@@ -4,7 +4,7 @@ Wenn ich „Overfitting“ eingab, fand ich [meine Notiz](https://werzingerma.gi
 
 In **Phase 01** habe ich die Suche meines [Entwickler-Wikis](https://werzingerma.github.io/#suche) nachgebaut. In **Phase 02** habe ich die Wortsuche verbessert und in **Phase 03** drei lokale Embedding-Modelle ausprobiert. In **Phase 04** habe ich untersucht, wann es sich lohnt, ein Modell dazuzunehmen. In **Phase 05** habe ich die Suche ins Wiki eingebaut.
 
-[Hybride Suche](results/hybrid.md) · [Semantische Suche](results/semantic.md) · [Wortsuche](results/keyword.md) · [Ursprüngliche Messung](results/baseline.md) · [Entwicklungsfragen](data/dev.tsv)
+[Suchlabor ausprobieren](https://werzingerma.github.io/#suchlabor) · [Hybride Suche](results/hybrid.md) · [Semantische Suche](results/semantic.md) · [Wortsuche](results/keyword.md) · [Ursprüngliche Messung](results/baseline.md) · [Entwicklungsfragen](data/dev.tsv)
 
 ## Selbst ausprobieren
 
@@ -28,6 +28,24 @@ npm run check
 ```
 
 `npm run query` zeigt die ersten fünf Treffer der neuen Vollsuche und die bis zu drei Vorschläge für die Startseite. Mit `--compare` sehe ich auch die bisherige Suche und alle Zwischenschritte samt Suchbegriffen. Mit `npm run check` berechne ich die Ergebnisse im Speicher neu und vergleiche sie mit den gespeicherten Berichten. `npm run benchmark` schreibt die Berichte neu.
+
+## Phase 06
+
+### Ab wann lohnt sich ein zusätzlicher Treffer?
+
+Im [Suchlabor](https://werzingerma.github.io/#suchlabor) starte ich mit der Frage zur Temperatur. Mit EmbeddingGemma und einer Schwelle von 0,422 bleibt die Liste der hybriden Suche leer. Wechsle ich auf 0,410, bekomme ich den Artikel über Sampling. Eigentlich würde ich die Schwelle jetzt so lassen.
+
+Dann probiere ich „GitHub Rechnung als PDF herunterladen“. Im Wiki gibt es dafür keine Anleitung. Das Modell schlägt trotzdem meinen wissenschaftlichen Bericht vor. Dessen Ähnlichkeit zur Frage ist mit 0,421 sogar etwas höher als die des richtigen Sampling-Artikels zu seiner Frage. Mit einer einzigen Schwelle kann ich diese beiden Fälle also nicht so trennen, wie ich es gern hätte.
+
+Im Diagramm wechsle ich deshalb zwischen „Richtiger erster Treffer“ und „Fehlalarme“. Bei der niedrigeren Schwelle gehen die richtigen ersten Treffer der hybriden Suche von 77 auf 79 hoch. Bei den 13 Fragen ohne Antwort steigt die Zahl der Fehlalarme von einem auf zwei. Die Auswahl unter dem Diagramm hilft beim Durchblättern der einzelnen Fragen. Sie verändert die Messreihe oben nicht.
+
+### Wie kommen die Zahlen ins Wiki?
+
+Beim Build übernehme ich die 100 Entwicklungsfragen samt Bewertungen und die fünf besten Dokumente pro Frage und Modell. Ich rechne dafür mit den gespeicherten Vektoren und behalte die ungerundeten Werte. „Angular Material“ ist ein guter Grund dafür. Der beste Gemma-Treffer liegt bei ungefähr 0,40965. Auf drei Stellen gerundet sieht er aus, als würde er die Schwelle von 0,410 schaffen.
+
+Beim Verschieben des Reglers berechnet der Browser die Trefferlisten und die Metriken neu. Für die Beispiele brauche ich weder Python noch einen Modelldownload. Der [Abgleich im Portfolio](https://github.com/werzingerma/werzingerma.github.io/blob/main/_engineering/scripts/test.mjs) prüft alle drei Modelle mit den beiden voreingestellten Schwellen gegen die Ergebnisse in diesem Repository.
+
+Bei einer eigenen Frage fehlen mir die Relevanzurteile. Ich kann die Reihenfolge vergleichen, aber daraus keinen Recall berechnen. Dafür lasse ich auf Wunsch EmbeddingGemma lokal laufen. Im Suchlabor berechne ich die reine Modellliste auch bei vollständigen Worttreffern, damit ich sie danebenlegen kann. Die hybride Liste folgt weiterhin der Regel aus Phase 04.
 
 ## Phase 05
 
