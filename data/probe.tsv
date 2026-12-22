@@ -1,0 +1,31 @@
+id	category	query	relevance
+probe-001	question	Wie finde ich mit Git den Commit, ab dem ein Test fehlschlägt?	n4:3
+probe-002	question	Warum zeigt meine Angular-Suche manchmal die Antwort zur vorigen Eingabe an?	n8:3
+probe-003	question	Warum ist eine fehlende Antwortzeit etwas anderes als null Sekunden?	n24:3
+probe-004	question	Woran erkenne ich im Flamegraph, wo mein Programm Zeit verbringt?	n6:3
+probe-005	question	Was gehört in einen Bugreport zu einer falschen Modellantwort?	n15:3
+probe-006	question	Wie schreibe ich nach einem Ausfall auf, was sicher ist und was nur eine Vermutung?	n100:3
+probe-007	question	Wie verhindere ich, dass der Compiler meinen Java-Benchmark wegoptimiert?	n87:3
+probe-008	question	Welche Daten kenne ich beim Eingang eines Tickets überhaupt schon?	n23:3 n25:1
+probe-009	paraphrase	Ich will alle Punkte eines Bildes um denselben Winkel drehen	n17:3
+probe-010	paraphrase	Ich staple zehn lineare Schichten und könnte sie doch durch eine einzige ersetzen	n38:3 n39:1
+probe-011	paraphrase	Ein Pronomen im Satz muss sich auf das richtige Wort beziehen	n47:3
+probe-012	paraphrase	Ein Bild erst durch einen engen Flaschenhals schicken und dann rekonstruieren	n48:3
+probe-013	paraphrase	Mit jedem weiteren Nutzer wächst die Warteschlange, obwohl kaum mehr Anfragen fertig werden	n88:3 n86:1
+probe-014	paraphrase	Nach der Pause soll der Assistent wissen, welche Schritte er schon ausgeführt hat	n73:3 kontext:2
+probe-015	paraphrase	Der Bewerter bevorzugt immer die Antwort, die ich ihm zuerst zeige	n83:3
+probe-016	paraphrase	Seit dem Update suchen alle etwas anderes, ist die Qualität jetzt schlechter?	n92:3
+probe-017	mixed	Wie kann ich mit einem Feature Flag ein Release absichern?	n90:3
+probe-018	mixed	Wieso wird ein Snapshot Test bei jedem geänderten Komma rot?	n77:3
+probe-019	mixed	Statt des ganzen Modells nur kleine Adapter trainieren mit LoRA	n56:3
+probe-020	mixed	Warum kann ein approximativer Vektorindex einen guten Nachbarn bei der Nearest Neighbor Search übersehen?	n69:3 n16:1 n51:1
+probe-021	term	Autoencoder	n48:3
+probe-022	term	F1-Score	n36:3
+probe-023	typo	Logistishe Regression	n27:3
+probe-024	typo	Transfomer und Attention	n47:3
+probe-025	absent	Wie exportiere ich meine Kontakte aus Outlook?	-
+probe-026	absent	Wie viel Speicher ist auf meinem Laptop noch frei?	-
+probe-027	absent	Welcher Drucker unterstützt doppelseitigen Druck?	-
+probe-028	absent	Wo ändere ich das Passwort für mein WLAN?	-
+probe-029	absent	Wann kommt das nächste Update für meinen Browser?	-
+probe-030	absent	Wie übersetze ich eine PDF-Datei ins Italienische?	-
