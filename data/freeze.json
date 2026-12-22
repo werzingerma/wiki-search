@@ -1,0 +1,53 @@
+{
+  "commit": "a6d6000cb513f37c340d74c4a38a521cb2723447",
+  "cutoffs": {
+    "e5": {
+      "standard": 0.866,
+      "strict": 0.867
+    },
+    "gemma": {
+      "standard": 0.41,
+      "strict": 0.422
+    },
+    "minilm": {
+      "standard": 0.501,
+      "strict": 0.566
+    }
+  },
+  "sha256": {
+    "data/corpus.json": "2e3fd105479392585aee5c52b1e9b5fdc1b0c46f9ad6478d7344b8d268a28ec5",
+    "data/dev.tsv": "db447092ed8286efe74d65b188077137ac6f7ce3e4f6761153b1005df5d20549",
+    "data/holdout.tsv": "8e08c8161c4bbdf15205cc0ed275256d9bd3827afb1e975bacc48d1557b60028",
+    "data/vectors/e5/dev.f32": "e8412ec238fb0dfa07223036489898cd78eff279b511f5d02e5d97a3259d235c",
+    "data/vectors/e5/documents.f32": "4390a60b260b80e6f7f711a3afc7b4d13ae1fe8ea65cd5b884a51d1fac760cef",
+    "data/vectors/e5/index.json": "3230948e7c5f6cc96ee3a4f7a206bac4c0f5d8d4d5180bd02ebed3cd0c02a9cb",
+    "data/vectors/gemma/dev.f32": "85551acbcc834d9014da0b92f29d9bece8b182114e9a202d94bdc9b30dcb4025",
+    "data/vectors/gemma/documents.f32": "0d3c994de2e79f54f5611131a70437f61654afa9658bc36c5aa105c8cdf42242",
+    "data/vectors/gemma/index.json": "1419b3b0e5fe7ab530cf689c8275fb0519d521ee8a4ed908bb9f90e0f2b494b5",
+    "data/vectors/minilm/dev.f32": "f1b081d415cd3399c9d779fd72fe2149c6d071d20e4595aac41c48a43c179691",
+    "data/vectors/minilm/documents.f32": "b4016fe76b6c3bbe9047324cac9ade4a516a81a6404955574c4a2031f34e567f",
+    "data/vectors/minilm/index.json": "d73ba5700b8ec8080f6c9e73eceedc8fbd45d6b276357a358dfe8e42fffa740d",
+    "package-lock.json": "8c32b326658f25c408c182bfabf9560dcb062b9037a95dadd659e453a91267a7",
+    "results/hybrid.json": "53f3208bed285921d3cf487766c1f58d4688083e92a1a5144004a8cb3feef42b",
+    "semantic/download.py": "52e5985cc8b3a5fd50b3a113d97f566b3214fbe2af3296b573793b60bb22051f",
+    "semantic/encode.py": "daf9322a9eaea9d3b26487398d618d66ee1685b54fac2aee12902c97e360f7d6",
+    "semantic/models.json": "d8e2374b9d20ee2cef76b893360f36f7e964e5fd5079b5fefec300208a67effc",
+    "semantic/requirements.txt": "65845aed388f6b67b271271eb7990c199c9dea4b1f31205956580548d32e3a9e",
+    "semantic/test_encoder.py": "1bee0aea0b5fc7bfdb39fd35aa41d1873d055225cb9c657c0bba43477b54dc3c",
+    "src/compare.js": "bd2832f86c159c992f490f344365aa6b64d739aa8df3e8e8999ce89a5b77dd1a",
+    "src/data.js": "df03d91a5dd28d4cd405022295fb1e0cf095b74fac9b918f2d5fb8c562b24cab",
+    "src/evaluation.js": "62a8916f6a79a8e4dee38d6811851f65cff4bac9baf564cd73a7a5139cd2dc42",
+    "src/german.js": "8ddf86fbd956da2d75bfcb85bcf3d09b72c185a5ff7864922f2609bc97907b6f",
+    "src/hybrid-evaluation.js": "1b12dce75bb46dd25c47ce783cdc3ac1ef69edc217b1be5fd95249ae56a6ea91",
+    "src/hybrid-report.js": "402e79d0a965badd30a96fac90dca9ce3d2931a007c632fbf5a34a315bbdcf9a",
+    "src/hybrid.js": "1d481ee3d94b0bde5b2323efb5d7faaa38a73f610f677a81e4edf09c9be178b8",
+    "src/keyword.js": "e7a3e9755d1e52b8376a24e88bc1aa402fb3865467e498d7c3c5f491fd7a8825",
+    "src/metrics.js": "c470f15538b9bf54bc9a99df054bfa6e405dc39587365db5aa6ad0abcaa02a8c",
+    "src/report.js": "34f2d08c9cd9e4a31681fb70a45bce49a9f27223a192b37c13a09691f47dc7d6",
+    "src/search.js": "b91278f8228cf81791f86d9a0a622c328a8e7851159433864d692aa5d7cabc10",
+    "src/semantic-evaluation.js": "6585e5d8d2d93741e458202da6ddfd83bb31ea08ffd8d69c67827954f1096be3",
+    "src/semantic-report.js": "e1ce1030385b79bd0e970c5bc749e5b3e108a97a9ba61892367e1b00bef2fe49",
+    "src/semantic.js": "dcad4353e7913c9c36583683d364a26d1b34978424a2fa494303325b59b1eb60",
+    "src/vectors.js": "521143c7f62366a9e40842bdcd214799e747192698f1df16555411616253fe08"
+  }
+}
