@@ -6,6 +6,16 @@ In **Phase 01** habe ich die Suche meines [Entwickler-Wikis](https://werzingerma
 
 [Suchlabor ausprobieren](https://werzingerma.github.io/#suchlabor) · [Hybride Suche](results/hybrid.md) · [Semantische Suche](results/semantic.md) · [Wortsuche](results/keyword.md) · [Ursprüngliche Messung](results/baseline.md) · [Entwicklungsfragen](data/dev.tsv)
 
+## Phase 10
+
+[Abschlussbericht mit interaktivem Vergleich](https://werzingerma.github.io/#suchprojekt) · [Vorab festgelegte Regeln](final-plan.md) · [Ergebnisse](results/final.md) · [Eingaben](data/final.tsv)
+
+In der normalen Suche probiere ich bei einer leeren Liste eine weitere Schreibweise aus. Dazu muss die gesamte Eingabe im Wörterbuch stehen. Die Suche zeigt an, welche Schreibweise den Treffer geliefert hat. Mit „F1-Score“ kann ich das ohne Modell ausprobieren. Der [Abschlussbericht](final.md) erklärt auch, warum ich die Schwelle bei 0,422 lasse.
+
+Nach `npm ci` prüft `npm run check:final` die 298 Fälle gegen den gespeicherten Stand. `npm test` prüft unter anderem die Freigaberegeln mit absichtlich verschlechterten Ranglisten. Für eine neue Referenz erzeugt `npm run benchmark:final` beide Berichte neu. Diese Dateien erst nach Prüfung der Unterschiede übernehmen.
+
+Die 88 zusätzlichen Bezeichnungen stammen aus [Wikidata](https://www.wikidata.org/wiki/Wikidata:Licensing) unter CC0. Der [gespeicherte Auszug](data/wikidata.json) enthält die jeweilige Revision. Der Test läuft offline. Nur für eine neue Erhebung fragt `node scripts/final-source.js` die aktuellen Bezeichnungen ab und ersetzt den Auszug. Dann erstelle ich mit `node scripts/final-cases.js` die Tabelle und mit `python semantic/final.py` die Fragevektoren in der Python-Umgebung aus Phase 03. Bei einer neuen Erhebung muss ich die Zuordnung zu den Artikeln erneut prüfen.
+
 ## Phase 09
 
 Warum finde ich den Artikel zur Klassifikation mit „F1“, aber nicht mit „F1-Score“? Im [interaktiven Vergleich](https://werzingerma.github.io/#kandidaten) kann ich die Worttreffer, den Grenzwert der Vektorsuche und die gemeinsame Liste für 210 Fragen durchgehen. Die 30 neuen Fragen testen gezielt das Wörterbuch. Ich werte sie getrennt von den älteren Fragen aus.
