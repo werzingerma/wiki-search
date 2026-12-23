@@ -1,0 +1,64 @@
+Feature engineering	n24:3
+Cross-validation (statistics)	n25:3 n37:2
+Leakage (machine learning)	n25:3
+Linear regression	n26:3
+Logistic regression	n27:3
+Decision tree learning	n28:3
+Random forest	n28:3 n29:2
+Bootstrap aggregating	n29:3
+Gradient boosting	n29:3
+XGBoost	n29:3
+K-nearest neighbors algorithm	n30:3
+Support vector machine	n30:3
+Naive Bayes classifier	n31:3
+K-means clustering	n32:3
+DBSCAN	n32:3
+Principal component analysis	n33:3
+Overfitting	n34:3 n44:2
+Bias–variance tradeoff	n34:3
+Regularization (mathematics)	n35:3 n44:2
+Ridge regression	n35:3
+Lasso (statistics)	n35:3
+Statistical classification	n36:3 n27:2
+F-score	n36:3
+Hyperparameter optimization	n37:3
+Multilayer perceptron	n38:3
+Activation function	n39:3
+Backpropagation	n40:3
+Gradient descent	n40:3 n41:2
+Learning rate	n41:3
+Stochastic gradient descent	n42:3
+Vanishing gradient problem	n43:3
+Dropout (neural networks)	n44:3
+Early stopping	n44:3
+Convolutional neural network	n45:3
+Recurrent neural network	n46:3
+Attention (machine learning)	n47:3
+Transformer (deep learning architecture)	n47:3
+Autoencoder	n48:3
+Diffusion model	n48:3
+Unit testing	n76:3
+Integration testing	n76:3
+Test-driven development	n76:3
+Regression testing	n76:3
+Test double	n77:3
+Mock object	n77:3
+Mutation testing	n78:3
+Fuzzing	n79:3
+Mean reciprocal rank	n81:3
+Benchmark (computing)	n85:3 n87:2 llm-bench:2
+Latency (engineering)	n86:3 tracing:2
+Throughput	n86:3
+Percentile	n86:3
+Computer mouse	-
+Inkjet printing	-
+Laser printing	-
+Mechanical keyboard	-
+USB flash drive	-
+Sound card	-
+Flat-panel display	-
+Webcam	-
+Network switch	-
+Optical disc drive	-
+Trackball	-
+Touchpad	-

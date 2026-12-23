@@ -1,0 +1,442 @@
+[
+  {
+    "topic": "Feature engineering",
+    "id": "Q22245680",
+    "revision": 2585143932,
+    "de": "Feature-Engineering",
+    "en": "feature engineering"
+  },
+  {
+    "topic": "Cross-validation (statistics)",
+    "id": "Q541014",
+    "revision": 2581554208,
+    "de": "Kreuzvalidierungsverfahren",
+    "en": "cross-validation"
+  },
+  {
+    "topic": "Leakage (machine learning)",
+    "id": "Q85776087",
+    "revision": 2585593312,
+    "en": "leakage"
+  },
+  {
+    "topic": "Linear regression",
+    "id": "Q10861030",
+    "revision": 2515772601,
+    "de": "lineare Regression",
+    "en": "linear regression"
+  },
+  {
+    "topic": "Logistic regression",
+    "id": "Q1132755",
+    "revision": 2583222010,
+    "de": "Logistische Regression",
+    "en": "logistic regression model"
+  },
+  {
+    "topic": "Decision tree learning",
+    "id": "Q16766476",
+    "revision": 2537398418,
+    "de": "lernen des Entscheidungsbaum",
+    "en": "decision tree learning"
+  },
+  {
+    "topic": "Random forest",
+    "id": "Q245748",
+    "revision": 2569035065,
+    "de": "Random Forest",
+    "en": "random forest"
+  },
+  {
+    "topic": "Bootstrap aggregating",
+    "id": "Q799897",
+    "revision": 2576835557,
+    "de": "Bootstrap aggregating",
+    "en": "bootstrap aggregating"
+  },
+  {
+    "topic": "Gradient boosting",
+    "id": "Q5591907",
+    "revision": 2542160180,
+    "en": "gradient boosting"
+  },
+  {
+    "topic": "XGBoost",
+    "id": "Q23793561",
+    "revision": 2551879522,
+    "de": "XGBoost",
+    "en": "XGBoost"
+  },
+  {
+    "topic": "K-nearest neighbors algorithm",
+    "id": "Q1071612",
+    "revision": 2569459853,
+    "de": "Nächste-Nachbarn-Klassifikation",
+    "en": "k-nearest neighbors algorithm"
+  },
+  {
+    "topic": "Support vector machine",
+    "id": "Q282453",
+    "revision": 2583283609,
+    "de": "Support Vector Machine",
+    "en": "support vector machine"
+  },
+  {
+    "topic": "Naive Bayes classifier",
+    "id": "Q812530",
+    "revision": 2569248552,
+    "de": "naiver Bayes-Klassifikator",
+    "en": "naive Bayes classifier"
+  },
+  {
+    "topic": "K-means clustering",
+    "id": "Q310401",
+    "revision": 2527197794,
+    "de": "k-Means-Algorithmus",
+    "en": "k-means clustering"
+  },
+  {
+    "topic": "DBSCAN",
+    "id": "Q1114630",
+    "revision": 2521722733,
+    "de": "DBSCAN",
+    "en": "DBSCAN"
+  },
+  {
+    "topic": "Principal component analysis",
+    "id": "Q2873",
+    "revision": 2582238611,
+    "de": "Hauptkomponentenanalyse",
+    "en": "principal component analysis"
+  },
+  {
+    "topic": "Overfitting",
+    "id": "Q331309",
+    "revision": 2582211900,
+    "de": "Überanpassung",
+    "en": "overfitting"
+  },
+  {
+    "topic": "Bias–variance tradeoff",
+    "id": "Q17003119",
+    "revision": 2576853730,
+    "de": "Verzerrung-Varianz-Dilemma",
+    "en": "bias–variance tradeoff"
+  },
+  {
+    "topic": "Regularization (mathematics)",
+    "id": "Q2061913",
+    "revision": 2582094864,
+    "de": "Regularisierung",
+    "en": "regularization"
+  },
+  {
+    "topic": "Ridge regression",
+    "id": "Q106091291",
+    "revision": 2582020799,
+    "de": "Ridge-Regression",
+    "en": "ridge regression"
+  },
+  {
+    "topic": "Lasso (statistics)",
+    "id": "Q20789991",
+    "revision": 2579619584,
+    "en": "lasso"
+  },
+  {
+    "topic": "Statistical classification",
+    "id": "Q1744628",
+    "revision": 2515911944,
+    "de": "Klassifikationsverfahren",
+    "en": "statistical classification"
+  },
+  {
+    "topic": "F-score",
+    "id": "Q6975395",
+    "revision": 2538894083,
+    "de": "F-Maß",
+    "en": "F1 score"
+  },
+  {
+    "topic": "Hyperparameter optimization",
+    "id": "Q48996162",
+    "revision": 2583605522,
+    "de": "Hyperparameteroptimierung",
+    "en": "hyperparameter optimization"
+  },
+  {
+    "topic": "Multilayer perceptron",
+    "id": "Q2991667",
+    "revision": 2583286213,
+    "de": "Mehrschicht-Perzeptron",
+    "en": "multilayer perceptron"
+  },
+  {
+    "topic": "Activation function",
+    "id": "Q4677469",
+    "revision": 2576853791,
+    "de": "Aktivierungsfunktion",
+    "en": "activation function"
+  },
+  {
+    "topic": "Backpropagation",
+    "id": "Q798503",
+    "revision": 2551366027,
+    "de": "Backpropagation",
+    "en": "backpropagation"
+  },
+  {
+    "topic": "Gradient descent",
+    "id": "Q1199743",
+    "revision": 2554126599,
+    "de": "Gradientenverfahren",
+    "en": "gradient descent"
+  },
+  {
+    "topic": "Learning rate",
+    "id": "Q65121812",
+    "revision": 2569432700,
+    "de": "Lernrate",
+    "en": "learning rate"
+  },
+  {
+    "topic": "Stochastic gradient descent",
+    "id": "Q7617819",
+    "revision": 2584170998,
+    "de": "Stochastisches Gradientenverfahren",
+    "en": "stochastic gradient descent"
+  },
+  {
+    "topic": "Vanishing gradient problem",
+    "id": "Q18358230",
+    "revision": 2515986087,
+    "de": "Problem der verschwindenden Gradienten",
+    "en": "vanishing gradient problem"
+  },
+  {
+    "topic": "Dropout (neural networks)",
+    "id": "Q25339462",
+    "revision": 2539217494,
+    "de": "Dropout",
+    "en": "dropout"
+  },
+  {
+    "topic": "Early stopping",
+    "id": "Q5326898",
+    "revision": 2582053721,
+    "de": "Early Stopping",
+    "en": "early stopping"
+  },
+  {
+    "topic": "Convolutional neural network",
+    "id": "Q17084460",
+    "revision": 2583753466,
+    "de": "Convolutional Neural Network",
+    "en": "convolutional neural network"
+  },
+  {
+    "topic": "Recurrent neural network",
+    "id": "Q1457734",
+    "revision": 2585618654,
+    "de": "Rückgekoppeltes Neuronales Netzwerk",
+    "en": "recurrent neural network"
+  },
+  {
+    "topic": "Attention (machine learning)",
+    "id": "Q103701642",
+    "revision": 2585618847,
+    "de": "Attention",
+    "en": "attention"
+  },
+  {
+    "topic": "Transformer (deep learning architecture)",
+    "id": "Q85810444",
+    "revision": 2585811382,
+    "de": "Transformer",
+    "en": "transformer"
+  },
+  {
+    "topic": "Autoencoder",
+    "id": "Q786435",
+    "revision": 2576835440,
+    "de": "Autoencoder",
+    "en": "autoencoder"
+  },
+  {
+    "topic": "Diffusion model",
+    "id": "Q114617315",
+    "revision": 2559896990,
+    "en": "diffusion model"
+  },
+  {
+    "topic": "Unit testing",
+    "id": "Q907375",
+    "revision": 2562227456,
+    "de": "Modultest",
+    "en": "unit testing"
+  },
+  {
+    "topic": "Integration testing",
+    "id": "Q782466",
+    "revision": 2560311403,
+    "de": "Integrationstest",
+    "en": "integration testing"
+  },
+  {
+    "topic": "Test-driven development",
+    "id": "Q950250",
+    "revision": 2583104734,
+    "de": "Testgetriebene Entwicklung",
+    "en": "test-driven development"
+  },
+  {
+    "topic": "Regression testing",
+    "id": "Q917415",
+    "revision": 2561473165,
+    "de": "Regressionstest",
+    "en": "regression testing"
+  },
+  {
+    "topic": "Test double",
+    "id": "Q11319265",
+    "revision": 2561773948,
+    "en": "test double"
+  },
+  {
+    "topic": "Mock object",
+    "id": "Q582253",
+    "revision": 2252887698,
+    "de": "Mock-Objekt",
+    "en": "mock object"
+  },
+  {
+    "topic": "Mutation testing",
+    "id": "Q4308623",
+    "revision": 2560656665,
+    "en": "mutation testing"
+  },
+  {
+    "topic": "Fuzzing",
+    "id": "Q1189053",
+    "revision": 2559577575,
+    "de": "Fuzzing",
+    "en": "fuzzing"
+  },
+  {
+    "topic": "Mean reciprocal rank",
+    "id": "Q3853443",
+    "revision": 2501420981,
+    "en": "mean reciprocal rank"
+  },
+  {
+    "topic": "Benchmark (computing)",
+    "id": "Q816747",
+    "revision": 2572174343,
+    "de": "Benchmark",
+    "en": "benchmark"
+  },
+  {
+    "topic": "Latency (engineering)",
+    "id": "Q1771903",
+    "revision": 2576865563,
+    "de": "Latenz",
+    "en": "latency"
+  },
+  {
+    "topic": "Throughput",
+    "id": "Q1383412",
+    "revision": 2552803551,
+    "de": "Durchsatz",
+    "en": "throughput"
+  },
+  {
+    "topic": "Percentile",
+    "id": "Q2913954",
+    "revision": 2582395365,
+    "de": "Perzentil",
+    "en": "percentile"
+  },
+  {
+    "topic": "Computer mouse",
+    "id": "Q7987",
+    "revision": 2582175858,
+    "de": "Computermaus",
+    "en": "computer mouse"
+  },
+  {
+    "topic": "Inkjet printing",
+    "id": "Q95474715",
+    "revision": 2566523974,
+    "de": "Tintenstrahldruck",
+    "en": "inkjet printing"
+  },
+  {
+    "topic": "Laser printing",
+    "id": "Q67972035",
+    "revision": 2563666523,
+    "en": "laser printing"
+  },
+  {
+    "topic": "Mechanical keyboard",
+    "id": "Q6398237",
+    "revision": 2576858429,
+    "de": "Tastatur-Technologie",
+    "en": "keyboard technology"
+  },
+  {
+    "topic": "USB flash drive",
+    "id": "Q1647694",
+    "revision": 2582124312,
+    "de": "USB-Stick",
+    "en": "USB flash drive"
+  },
+  {
+    "topic": "Sound card",
+    "id": "Q4343",
+    "revision": 2567573086,
+    "de": "Soundkarte",
+    "en": "sound card"
+  },
+  {
+    "topic": "Flat-panel display",
+    "id": "Q125171",
+    "revision": 2560563910,
+    "de": "Flachbildschirm",
+    "en": "flat-panel display"
+  },
+  {
+    "topic": "Webcam",
+    "id": "Q29576",
+    "revision": 2573754241,
+    "de": "Webcam",
+    "en": "webcam"
+  },
+  {
+    "topic": "Network switch",
+    "id": "Q4503",
+    "revision": 2555385377,
+    "de": "Switch",
+    "en": "network switch"
+  },
+  {
+    "topic": "Optical disc drive",
+    "id": "Q4492",
+    "revision": 2504962832,
+    "de": "optisches Laufwerk",
+    "en": "optical disc drive"
+  },
+  {
+    "topic": "Trackball",
+    "id": "Q20140",
+    "revision": 2538959586,
+    "de": "Trackball",
+    "en": "trackball"
+  },
+  {
+    "topic": "Touchpad",
+    "id": "Q20137",
+    "revision": 2538565016,
+    "de": "Touchpad",
+    "en": "touchpad"
+  }
+]

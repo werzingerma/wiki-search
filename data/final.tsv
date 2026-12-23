@@ -1,0 +1,89 @@
+id	category	query	relevance
+final-Q22245680-de	term	Feature-Engineering	n24:3
+final-Q541014-de	term	Kreuzvalidierungsverfahren	n25:3 n37:2
+final-Q541014-en	term	cross-validation	n25:3 n37:2
+final-Q85776087-en	term	leakage	n25:3
+final-Q10861030-en	term	linear regression	n26:3
+final-Q1132755-en	term	logistic regression model	n27:3
+final-Q16766476-de	term	lernen des Entscheidungsbaum	n28:3
+final-Q16766476-en	term	decision tree learning	n28:3
+final-Q799897-de	term	Bootstrap aggregating	n29:3
+final-Q5591907-en	term	gradient boosting	n29:3
+final-Q23793561-de	term	XGBoost	n29:3
+final-Q1071612-de	term	Nächste-Nachbarn-Klassifikation	n30:3
+final-Q1071612-en	term	k-nearest neighbors algorithm	n30:3
+final-Q812530-de	term	naiver Bayes-Klassifikator	n31:3
+final-Q812530-en	term	naive Bayes classifier	n31:3
+final-Q310401-de	term	k-Means-Algorithmus	n32:3
+final-Q310401-en	term	k-means clustering	n32:3
+final-Q2873-de	term	Hauptkomponentenanalyse	n33:3
+final-Q331309-de	term	Überanpassung	n34:3 n44:2
+final-Q17003119-de	term	Verzerrung-Varianz-Dilemma	n34:3
+final-Q17003119-en	term	bias–variance tradeoff	n34:3
+final-Q2061913-de	term	Regularisierung	n35:3 n44:2
+final-Q2061913-en	term	regularization	n35:3 n44:2
+final-Q106091291-de	term	Ridge-Regression	n35:3
+final-Q20789991-en	term	lasso	n35:3
+final-Q1744628-de	term	Klassifikationsverfahren	n36:3 n27:2
+final-Q1744628-en	term	statistical classification	n36:3 n27:2
+final-Q6975395-de	term	F-Maß	n36:3
+final-Q48996162-de	term	Hyperparameteroptimierung	n37:3
+final-Q48996162-en	term	hyperparameter optimization	n37:3
+final-Q2991667-de	term	Mehrschicht-Perzeptron	n38:3
+final-Q2991667-en	term	multilayer perceptron	n38:3
+final-Q4677469-de	term	Aktivierungsfunktion	n39:3
+final-Q4677469-en	term	activation function	n39:3
+final-Q798503-de	term	Backpropagation	n40:3
+final-Q1199743-de	term	Gradientenverfahren	n40:3 n41:2
+final-Q65121812-en	term	learning rate	n41:3
+final-Q7617819-de	term	Stochastisches Gradientenverfahren	n42:3
+final-Q7617819-en	term	stochastic gradient descent	n42:3
+final-Q18358230-de	term	Problem der verschwindenden Gradienten	n43:3
+final-Q18358230-en	term	vanishing gradient problem	n43:3
+final-Q5326898-de	term	Early Stopping	n44:3
+final-Q17084460-de	term	Convolutional Neural Network	n45:3
+final-Q1457734-de	term	Rückgekoppeltes Neuronales Netzwerk	n46:3
+final-Q1457734-en	term	recurrent neural network	n46:3
+final-Q103701642-de	term	Attention	n47:3
+final-Q85810444-de	term	Transformer	n47:3
+final-Q114617315-en	term	diffusion model	n48:3
+final-Q907375-de	term	Modultest	n76:3
+final-Q907375-en	term	unit testing	n76:3
+final-Q782466-de	term	Integrationstest	n76:3
+final-Q782466-en	term	integration testing	n76:3
+final-Q950250-de	term	Testgetriebene Entwicklung	n76:3
+final-Q950250-en	term	test-driven development	n76:3
+final-Q917415-de	term	Regressionstest	n76:3
+final-Q917415-en	term	regression testing	n76:3
+final-Q11319265-en	term	test double	n77:3
+final-Q582253-de	term	Mock-Objekt	n77:3
+final-Q582253-en	term	mock object	n77:3
+final-Q1189053-de	term	Fuzzing	n79:3
+final-Q3853443-en	term	mean reciprocal rank	n81:3
+final-Q816747-de	term	Benchmark	n85:3 n87:2 llm-bench:2
+final-Q1771903-de	term	Latenz	n86:3 tracing:2
+final-Q1771903-en	term	latency	n86:3 tracing:2
+final-Q1383412-de	term	Durchsatz	n86:3
+final-Q1383412-en	term	throughput	n86:3
+final-Q2913954-de	term	Perzentil	n86:3
+final-Q2913954-en	term	percentile	n86:3
+final-Q7987-de	absent	Computermaus	-
+final-Q7987-en	absent	computer mouse	-
+final-Q95474715-de	absent	Tintenstrahldruck	-
+final-Q95474715-en	absent	inkjet printing	-
+final-Q67972035-en	absent	laser printing	-
+final-Q6398237-de	absent	Tastatur-Technologie	-
+final-Q6398237-en	absent	keyboard technology	-
+final-Q1647694-de	absent	USB-Stick	-
+final-Q1647694-en	absent	USB flash drive	-
+final-Q4343-de	absent	Soundkarte	-
+final-Q4343-en	absent	sound card	-
+final-Q125171-de	absent	Flachbildschirm	-
+final-Q125171-en	absent	flat-panel display	-
+final-Q29576-de	absent	Webcam	-
+final-Q4503-de	absent	Switch	-
+final-Q4503-en	absent	network switch	-
+final-Q4492-de	absent	optisches Laufwerk	-
+final-Q4492-en	absent	optical disc drive	-
+final-Q20140-de	absent	Trackball	-
+final-Q20137-de	absent	Touchpad	-
