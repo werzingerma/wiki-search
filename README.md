@@ -6,6 +6,24 @@ In **Phase 01** habe ich die Suche meines [Entwickler-Wikis](https://werzingerma
 
 [Suchlabor ausprobieren](https://werzingerma.github.io/#suchlabor) · [Hybride Suche](results/hybrid.md) · [Semantische Suche](results/semantic.md) · [Wortsuche](results/keyword.md) · [Ursprüngliche Messung](results/baseline.md) · [Entwicklungsfragen](data/dev.tsv)
 
+## Phase 09
+
+Warum finde ich den Artikel zur Klassifikation mit „F1“, aber nicht mit „F1-Score“? Im [interaktiven Vergleich](https://werzingerma.github.io/#kandidaten) kann ich die Worttreffer, den Grenzwert der Vektorsuche und die gemeinsame Liste für 210 Fragen durchgehen. Die 30 neuen Fragen testen gezielt das Wörterbuch. Ich werte sie getrennt von den älteren Fragen aus.
+
+[Bericht](retrieval.md) · [Versuchsplan vor dem Lauf](https://github.com/werzingerma/wiki-search/commit/3fa8258) · [Wörterbuch](data/expansion.json) · [Alle Ergebnisse](results/retrieval.md)
+
+Nach `npm ci` berechnet `npm run benchmark:retrieval` die Ranglisten aus den gespeicherten Vektoren. Mit `npm run profile:retrieval` messe ich die Laufzeit ab dem fertigen Fragevektor. Die erste Runde wärmt die Indizes auf. In sieben weiteren Runden wechselt die Reihenfolge der Verfahren. Ich sortiere die 1.470 Zeiten je Variante und nehme den Wert an der aufgerundeten Position für das jeweilige Perzentil. Für die Vektorbytes zähle ich ausschließlich die Dokumentmatrix. Wer die zwei zusätzlichen Indizes und die neuen Fragevektoren mit dem lokalen Gemma-Modell aus Phase 03 neu berechnen will, startet `python semantic/retrieval.py` vor dem Benchmark.
+
+| Windows · Node 22.15.0 | Median in ms | p95 in ms | Vektorbytes |
+| --- | ---: | ---: | ---: |
+| Bisher | 1,079 | 1,241 | 1 477 632 |
+| Wörterbuch | 1,079 | 1,237 | 1 477 632 |
+| Kurze Abschnitte | 2,011 | 2,213 | 2 826 240 |
+| Ohne Überlappung | 0,977 | 1,142 | 1 302 528 |
+| RRF | 1,118 | 1,271 | 1 477 632 |
+| Kombiniert | 2,060 | 2,232 | 2 826 240 |
+| Schwelle 0,350 | 1,085 | 1,252 | 1 477 632 |
+
 ## Phase 08
 
 Im [Versuch zum Re-Ranking](https://werzingerma.github.io/#reranking) kann ich für 180 Fragen zwischen der bisherigen Reihenfolge und der Neusortierung der ersten drei oder fünf Treffer wechseln. Bei der Agentenfrage aus Phase 07 landet die passende Antwort mit drei Kandidaten auf Platz eins, mit fünf auf Platz zwei. In der neuen Gegenprobe kommt eine richtige erste Antwort dazu. Bei vier Fragen fehlt die passende Antwort schon in der Ausgangsliste.

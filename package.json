@@ -10,7 +10,9 @@
   "scripts": {
     "test": "node --test",
     "benchmark": "node scripts/benchmark.js",
-    "check": "node scripts/benchmark.js --check && node scripts/holdout.js --check && node scripts/rerank.js --check",
+    "check": "node scripts/benchmark.js --check && node scripts/holdout.js --check && node scripts/rerank.js --check && node scripts/retrieval.js --check",
+    "benchmark:retrieval": "node scripts/retrieval.js",
+    "profile:retrieval": "node scripts/retrieval-profile.js",
     "benchmark:rerank": "node scripts/rerank.js",
     "rerank": "node scripts/rerank-query.js",
     "holdout": "node scripts/holdout.js",
