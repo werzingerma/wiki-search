@@ -1,0 +1,31 @@
+id	category	query	relevance
+transfer-001	term	F1 Maß	n36:3
+transfer-002	term	kNN	n30:3
+transfer-003	term	Principal Component Analysis	n33:3
+transfer-004	term	Support Vector Machine	n30:3
+transfer-005	term	Faltungsnetz	n45:3
+transfer-006	term	Position Bias bei der Bewertung zweier Antworten	n83:3
+transfer-007	term	Lasso Regression	n35:3
+transfer-008	term	E2E Test	n76:3
+transfer-009	mixed	Was sagt das 95th percentile bei der Latenz aus?	n86:3
+transfer-010	mixed	Wie kann ich mit einem Contract Test zwei Dienste absichern?	n76:3 migration:1
+transfer-011	question	Warum entscheidet bei fünf Nachbarn eine andere Klasse als bei einem?	n30:3
+transfer-012	question	Wie bekomme ich einzelne Gewichte beim Training genau auf null?	n35:3
+transfer-013	question	Wie viele langsame Anfragen verschieben den p95 bei hundert Messungen?	n86:3
+transfer-014	question	Warum ist die Richtung mit der größten Varianz für die Klassentrennung manchmal nutzlos?	n33:3
+transfer-015	question	Was sagt der Kehrwert des Rangs über meine Suche aus?	n81:3 retrieval:1
+transfer-016	question	Warum sollte ich dem Bewerter die Modellnamen verheimlichen?	n83:3
+transfer-017	paraphrase	Mein Prompt ist so voll, dass kein Platz mehr für die Ausgabe bleibt	n50:3
+transfer-018	paraphrase	Aus zehn gemeldeten Vorfällen sind nur sechs echte Probleme	n36:3
+transfer-019	paraphrase	Der Test geht schon vor meiner Fehlerkorrektur durch	n76:3
+transfer-020	paraphrase	Ein Filter fährt Pixel für Pixel über ein Foto	n45:3
+transfer-021	paraphrase	Die Erfolgsquote sinkt allein durch einen anderen Mix an Supportfällen	n92:3
+transfer-022	paraphrase	Ich will beim Schreiben einer Antwort keine späteren Wörter sehen	n47:3
+transfer-023	typo	Regulrisierung mit L2	n35:3
+transfer-024	typo	Hauptkomponentenanlyse	n33:3
+transfer-025	absent	Wer hat das letzte F1 Rennen gewonnen?	-
+transfer-026	absent	Was bedeutet E18 bei meiner Spülmaschine?	-
+transfer-027	absent	Wie ändere ich das Limit meiner Kreditkarte?	-
+transfer-028	absent	Welche Kamera soll ich für Tieraufnahmen kaufen?	-
+transfer-029	absent	Wie kann ich eine gelöschte E-Mail wiederherstellen?	-
+transfer-030	absent	Welches Modell von meinem Handy unterstützt eSIM?	-
