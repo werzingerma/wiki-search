@@ -6,6 +6,30 @@ In **Phase 01** habe ich die Suche meines [Entwickler-Wikis](https://werzingerma
 
 [Suchlabor ausprobieren](https://werzingerma.github.io/#suchlabor) · [Hybride Suche](results/hybrid.md) · [Semantische Suche](results/semantic.md) · [Wortsuche](results/keyword.md) · [Ursprüngliche Messung](results/baseline.md) · [Entwicklungsfragen](data/dev.tsv)
 
+## Phase 08
+
+Im [Versuch zum Re-Ranking](https://werzingerma.github.io/#reranking) kann ich für 180 Fragen zwischen der bisherigen Reihenfolge und der Neusortierung der ersten drei oder fünf Treffer wechseln. Bei der Agentenfrage aus Phase 07 landet die passende Antwort mit drei Kandidaten auf Platz eins, mit fünf auf Platz zwei. In der neuen Gegenprobe kommt eine richtige erste Antwort dazu. Bei vier Fragen fehlt die passende Antwort schon in der Ausgangsliste.
+
+[Projektbericht](reranking.md) · [Versuchsplan vor dem Lauf](https://github.com/werzingerma/wiki-search/commit/72493e7) · [Neue Fragen](data/probe.tsv) · [Alle Varianten](results/rerank.md)
+
+### Ohne Modell-Download
+
+Nach `npm ci` zeigt `npm run rerank -- holdout-019` die ursprünglichen Plätze, beide neuen Reihenfolgen und die rohen Modellwerte. Auch `dev-035` und `probe-003` sind interessante Gegenbeispiele. Mit `npm run benchmark:rerank` erzeuge ich die Berichte aus den gespeicherten Modellwerten. `npm run check` vergleicht auch die Ergebnisse aus Phase 08. Der frühere Abschlusstest dient jetzt als Regressionstest.
+
+### Eigene Frage und lokale Messung
+
+Ich verwende die [Python-Umgebung aus Phase 03](#eigene-fragen). Mit aktiviertem Interpreter führe ich im Repository diese Befehle aus.
+
+```sh
+python semantic/download.py gemma
+python semantic/rerank.py --download
+npm run rerank -- "Wieso werden meine Vorhersagen bei unbekannten Daten schlechter?"
+```
+
+Bei einer exakten Übereinstimmung mit einem gespeicherten Beispiel verwende ich dessen Werte. Für eine neue Frage läuft der Fallback wie im Wiki. Nur bei mindestens zwei Treffern kommt der Cross-Encoder zum Einsatz. Die Bewertungen eigener Fragen bleiben offen.
+
+Um alle Modellwerte lokal neu zu berechnen, starte ich `python semantic/rerank.py` und anschließend `npm run benchmark:rerank`. Das Python-Skript überschreibt die neuen Anfragevektoren und Paarwerte. Das Laufzeitprotokoll landet unter `.local/rerank-profile.json`. Die erste Messung hatte einen Aufwärmdurchlauf und einen Durchlauf in fester Reihenfolge über die drei Fragensätze. Hardware und Rundung können die Werte beeinflussen. Die Inferenz läuft mit ONNX Runtime auf der CPU. Beide Modelle sind über Revision und Prüfsummen festgelegt. Die Gewichte bleiben lokal.
+
 ## Phase 07
 
 Im [Projektbericht](report.md) gehe ich von der ersten MiniSearch-Konfiguration bis zum Test mit 50 zurückgelegten Fragen. Im [Portfolio](https://werzingerma.github.io/#wiki-search) kann ich die einzelnen Treffer durchgehen.

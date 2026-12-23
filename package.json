@@ -10,7 +10,9 @@
   "scripts": {
     "test": "node --test",
     "benchmark": "node scripts/benchmark.js",
-    "check": "node scripts/benchmark.js --check && node scripts/holdout.js --check",
+    "check": "node scripts/benchmark.js --check && node scripts/holdout.js --check && node scripts/rerank.js --check",
+    "benchmark:rerank": "node scripts/rerank.js",
+    "rerank": "node scripts/rerank-query.js",
     "holdout": "node scripts/holdout.js",
     "query": "node scripts/query.js",
     "semantic": "node scripts/semantic-query.js",
