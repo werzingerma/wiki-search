@@ -1,3 +1,4 @@
+import { documentUrl } from './archive-links.js'
 import { readFileSync } from 'node:fs'
 import { encode } from './encode-query.js'
 import { documents, loadCases } from '../src/data.js'
@@ -31,6 +32,6 @@ for (const hit of ranked.slice(0, 5)) {
     selected.includes(hit) ? '*' : ' ',
     hit.score.toFixed(4),
     title,
-    'https://werzingerma.github.io/#' + hit.id,
+    documentUrl(hit.id),
   )
 }

@@ -1,3 +1,4 @@
+import { documentUrl } from './archive-links.js'
 import { readFileSync } from 'node:fs'
 import { parseArgs } from 'node:util'
 import { documents, loadCases } from '../src/data.js'
@@ -66,6 +67,6 @@ for (const [i, id] of result.ids.entries()) {
     word || '–',
     '· Kosinus',
     semantic?.score.toFixed(4) ?? '–',
-    'https://werzingerma.github.io/#' + id,
+    documentUrl(id),
   )
 }

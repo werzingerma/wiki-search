@@ -1,3 +1,4 @@
+import { documentUrl } from './archive-links.js'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { compareReranking } from '../src/rerank-evaluation.js'
 import { documents } from '../src/data.js'
@@ -25,7 +26,7 @@ const out = [
   'Die Tabellen darunter zeigen jeden Wechsel auf Platz eins beim Sortieren der ersten fünf Treffer. Ein Strich in der letzten Spalte bedeutet, dass die Bewertung gleich bleibt. Die [Ranglisten und Einzelwerte](rerank.json) enthalten auch die unveränderten Fälle.',
 ]
 const link = (id) =>
-  '[' + documents.find((d) => d.id === id).title + '](https://werzingerma.github.io/#' + id + ')'
+  '[' + documents.find((d) => d.id === id).title + '](' + documentUrl(id) + ')'
 for (const [split, { runs, ceiling, details }] of Object.entries(data)) {
   const { answerable, noRelevant, total } = runs.baseline.summary
   out.push(

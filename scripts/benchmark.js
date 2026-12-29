@@ -1,3 +1,4 @@
+import { archiveLinks } from './archive-links.js'
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { buildIndex, search } from '../src/search.js'
 import { loadCases, documents } from '../src/data.js'
@@ -77,7 +78,8 @@ const reports = {
   'hybrid.md': hybridMarkdown(hybrid, keyword, cases),
 }
 if (!check) mkdirSync('results', { recursive: true })
-for (const [file, text] of Object.entries(reports)) {
+for (const [file, raw] of Object.entries(reports)) {
+  const text = file.endsWith('.md') ? archiveLinks(raw) : raw
   const path = 'results/' + file
   if (check) {
     if (text !== readFileSync(path, 'utf8').replaceAll('\r\n', '\n'))

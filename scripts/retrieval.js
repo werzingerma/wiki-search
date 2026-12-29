@@ -7,7 +7,7 @@ const out = [
   '',
   'Top 5 zählt Fragen mit mindestens einem passenden Treffer. Recall@5 misst je Frage den Anteil aller passenden Artikel und mittelt diese Anteile. Gewinne und Verluste beziehen sich auf Top 5. Alle Varianten verwenden denselben Korpus.',
   '',
-  '[Versuchsplan](../retrieval-plan.md) · [Interaktiver Vergleich](https://werzingerma.github.io/#kandidaten)',
+  '[Versuchsplan](../retrieval-plan.md) · [Vergleich der Varianten](../retrieval.md)',
   '',
   '| Tokens | Überlappung | Abschnitte | Vektorbytes |',
   '| ---: | ---: | ---: | ---: |',

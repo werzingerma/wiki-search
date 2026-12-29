@@ -1,3 +1,4 @@
+import { documentUrl } from './archive-links.js'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { finalEvaluation, primary } from '../src/holdout.js'
 import { categories, documents } from '../src/data.js'
@@ -8,7 +9,7 @@ const data = finalEvaluation()
 const { details, cutoffs } = data
 const names = ['Ursprüngliche Suche', 'Wortsuche', 'EmbeddingGemma', 'Hybrid mit Fallback']
 const title = (id) => documents.find((d) => d.id === id)?.title
-const link = (id) => (id ? '[' + title(id) + '](https://werzingerma.github.io/#' + id + ')' : '–')
+const link = (id) => (id ? '[' + title(id) + '](' + documentUrl(id) + ')' : '–')
 const row = (cells) => '| ' + cells.join(' | ') + ' |'
 const decimal = (n) => n.toFixed(3).replace('.', ',')
 const out = [

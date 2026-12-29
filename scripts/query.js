@@ -1,3 +1,4 @@
+import { documentUrl } from './archive-links.js'
 import { buildIndex, profiles, search } from '../src/search.js'
 import { buildKeywordIndex, keywordSearch, keywordTerms, stages } from '../src/keyword.js'
 import { documents } from '../src/data.js'
@@ -18,7 +19,7 @@ for (const name of compare ? ['baseline', ...stages] : ['ranked']) {
     const ids = baseline ? search(index, query, profile) : keywordSearch(index, query, profile)
     console.log(profile, ids.length, 'Treffer')
     ids.slice(0, 5).forEach((id, i) => {
-      console.log(i + 1, titles.get(id), 'https://werzingerma.github.io/#' + id)
+      console.log(i + 1, titles.get(id), documentUrl(id))
     })
   }
 }
