@@ -2,11 +2,13 @@
 
 In meiner Notiz zur Klassifikation steht ein Absatz über Precision, Recall und F1. Suche ich nach „F1“, finde ich ihn sofort. Hänge ich „-Score“ an, geht die Suche leer aus. Ich wollte wissen, wo der Artikel verloren geht.
 
+[Suchlabor lokal starten](README.md#suchlabor-lokal-starten) · `preview.html#kandidaten`
+
 ## Zwei Wörter und eine Sonderregel
 
-Beim [letzten Versuch](https://werzingerma.github.io/#reranking) habe ich die ersten fünf Treffer von einem zweiten Modell sortieren lassen. Bei vier Fragen fehlte die passende Seite schon in dieser Liste. „F1-Score“ war eine davon. Den Fehler kann ich sogar ohne Modell nachstellen.
+Beim [letzten Versuch](reranking.md) habe ich die ersten fünf Treffer von einem zweiten Modell sortieren lassen. Bei vier Fragen fehlte die passende Seite schon in dieser Liste. „F1-Score“ war eine davon. Den Fehler kann ich sogar ohne Modell nachstellen.
 
-Meine Wortsuche zerlegt den Ausdruck am Bindestrich. Bei zwei Suchbegriffen müssen beide im Artikel vorkommen. In [Klassifikation und ungleiche Klassen](https://werzingerma.github.io/#n36) steht „F1 verbindet beide“. Das Wort „Score“ fehlt. Damit ist der Artikel raus.
+Meine Wortsuche zerlegt den Ausdruck am Bindestrich. Bei zwei Suchbegriffen müssen beide im Artikel vorkommen. In [Klassifikation und ungleiche Klassen](https://github.com/werzingerma/werzingerma.github.io/blob/00ecd085692bdfea921e9bda6e9b44dbc21974a8/_engineering/content/wissen/03.md#36-i-klassifikation-und-ungleiche-klassen) steht „F1 verbindet beide“. Das Wort „Score“ fehlt. Damit ist der Artikel raus.
 
 Eigentlich würde jetzt die Vektorsuche einspringen. Ich habe dafür aber eine Ausnahme eingebaut. Enthält ein Begriff Buchstaben und Ziffern, behandle ich ihn wie eine Kennung. Das fand ich bei Fehlercodes sinnvoll. Wer nach E18 sucht, dem möchte ich keine Anleitung für E17 geben. Aus Sicht dieser Regel sieht F1 genauso aus wie E18.
 
@@ -22,13 +24,13 @@ Im Versuch lässt sich für jede Frage nachsehen, was die Wortsuche liefert und 
 
 ## Drei andere Gründe für eine Lücke
 
-**Das Bild mit dem Flaschenhals.** Ich suche nach einem Netz, das ein Bild erst stark verkleinert und daraus wieder ein Bild erzeugt. Das Wort [Autoencoder](https://werzingerma.github.io/#n48) fällt mir gerade nicht ein. Der richtige Artikel steht in der Vektorsuche ganz oben. Seine Ähnlichkeit von 0,370 liegt allerdings unter meiner Schwelle von 0,422.
+**Das Bild mit dem Flaschenhals.** Ich suche nach einem Netz, das ein Bild erst stark verkleinert und daraus wieder ein Bild erzeugt. Das Wort [Autoencoder](https://github.com/werzingerma/werzingerma.github.io/blob/00ecd085692bdfea921e9bda6e9b44dbc21974a8/_engineering/content/wissen/04.md#48-d-autoencoder-und-diffusionsmodelle) fällt mir gerade nicht ein. Der richtige Artikel steht in der Vektorsuche ganz oben. Seine Ähnlichkeit von 0,370 liegt allerdings unter meiner Schwelle von 0,422.
 
 Meine Suche teilt jeden Artikel in Abschnitte auf. Ein Abschnitt enthält bis zu 96 Tokens aus dem Text, die letzten 16 stehen auch am Anfang des nächsten Abschnitts. Der Titel kommt jeweils dazu. Ich vergleiche die Frage mit jedem Abschnitt und behalte pro Artikel den besten Wert. Mit 48 Tokens und acht Tokens Überlappung erreicht der Autoencoder 0,439. Der Treffer kommt durch.
 
-**Der Bewerter, der die erste Antwort bevorzugt.** Für diese Frage ist der kürzere Ausschnitt sogar schlechter. Mit 96 Tokens und ohne Überlappung rutscht der [Artikel zum LLM als Bewerter](https://werzingerma.github.io/#n83) dagegen von 0,41679 auf 0,42278 und damit knapp über die Grenze. Wenn ich eine Überlappung entferne, beginnt der zweite Abschnitt an einer anderen Stelle. Dadurch liest das Modell eine andere Kombination von Sätzen. An der Frage hat sich nichts geändert.
+**Der Bewerter, der die erste Antwort bevorzugt.** Für diese Frage ist der kürzere Ausschnitt sogar schlechter. Mit 96 Tokens und ohne Überlappung rutscht der [Artikel zum LLM als Bewerter](https://github.com/werzingerma/werzingerma.github.io/blob/00ecd085692bdfea921e9bda6e9b44dbc21974a8/_engineering/content/wissen/08.md#83-e-llm-as-a-judge-und-menschliche-bewertung) dagegen von 0,41679 auf 0,42278 und damit knapp über die Grenze. Wenn ich eine Überlappung entferne, beginnt der zweite Abschnitt an einer anderen Stelle. Dadurch liest das Modell eine andere Kombination von Sätzen. An der Frage hat sich nichts geändert.
 
-**Das Pronomen.** In meiner [Notiz zu Attention](https://werzingerma.github.io/#n47) steht der Satz „Das Konto ist gesperrt, weil es inaktiv war“. Ich suche danach, wie sich ein Pronomen auf das richtige Wort bezieht. Bei den ursprünglichen Abschnitten landet die Notiz mit 0,187 auf Platz 15. Selbst ohne Schwelle würde ich sie unter den ersten fünf verfehlen. Keine der sieben Varianten löst diesen Fall.
+**Das Pronomen.** In meiner [Notiz zu Attention](https://github.com/werzingerma/werzingerma.github.io/blob/00ecd085692bdfea921e9bda6e9b44dbc21974a8/_engineering/content/wissen/04.md#47-i-attention-und-transformer) steht der Satz „Das Konto ist gesperrt, weil es inaktiv war“. Ich suche danach, wie sich ein Pronomen auf das richtige Wort bezieht. Bei den ursprünglichen Abschnitten landet die Notiz mit 0,187 auf Platz 15. Selbst ohne Schwelle würde ich sie unter den ersten fünf verfehlen. Keine der sieben Varianten löst diesen Fall.
 
 ## Wenn zwei Listen unterschiedliche Favoriten haben
 
@@ -64,4 +66,4 @@ Ich habe jede Variante nach einer Aufwärmrunde siebenmal über alle 210 Fragen 
 
 Für die nächste Änderung an meiner Suche würde ich mit den Schreibweisen anfangen. Die kann ich gezielt testen, ohne alle 113 Artikel neu einzubetten. Vorher fehlt mir noch eine Gegenprobe mit Fragen, die jemand unabhängig vom Wörterbuch formuliert hat. Die Suche oben auf dieser Seite läuft deshalb weiter mit dem bisherigen Index.
 
-[Alle Messungen](https://github.com/werzingerma/wiki-search/blob/main/results/retrieval.md) · [Wörterbuch](https://github.com/werzingerma/wiki-search/blob/main/data/expansion.json) · [Versuchsplan](https://github.com/werzingerma/wiki-search/blob/main/retrieval-plan.md) · [Lokal ausprobieren](https://github.com/werzingerma/wiki-search#phase-09)
+[Alle Messungen](results/retrieval.md) · [Wörterbuch](data/expansion.json) · [Versuchsplan](retrieval-plan.md) · [Lokal ausprobieren](README.md#phase-09)

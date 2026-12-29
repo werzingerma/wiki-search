@@ -1,14 +1,18 @@
 # Wiki Search
 
-Wenn ich „Overfitting“ eingab, fand ich [meine Notiz](https://werzingerma.github.io/#n34) sofort. Bei „Mein Modell lernt auswendig“ blieb die Liste leer. Löschte ich das erste Wort, tauchte die Notiz wieder auf. An diesem kleinen Unterschied hat der Versuch angefangen.
+Wenn ich „Overfitting“ eingab, fand ich [meine Notiz](https://github.com/werzingerma/werzingerma.github.io/blob/00ecd085692bdfea921e9bda6e9b44dbc21974a8/_engineering/content/wissen/03.md#34-i-underfitting-overfitting-und-bias-variance) sofort. Bei „Mein Modell lernt auswendig“ blieb die Liste leer. Löschte ich das erste Wort, tauchte die Notiz wieder auf. An diesem kleinen Unterschied hat der Versuch angefangen.
 
-In **Phase 01** habe ich die Suche meines [Entwickler-Wikis](https://werzingerma.github.io/#suche) nachgebaut. In **Phase 02** habe ich die Wortsuche verbessert und in **Phase 03** drei lokale Embedding-Modelle ausprobiert. In **Phase 04** habe ich untersucht, wann es sich lohnt, ein Modell dazuzunehmen. In **Phase 05** habe ich die Suche ins Wiki eingebaut.
+Die 113 Texte stammen aus einer früheren Version meines Wikis. Die Treffer führen direkt zu den damaligen Textstellen auf GitHub. Die interaktive Suche lässt sich lokal starten. Der heutige [Engineering Atlas](https://werzingerma.github.io/#baum) hat eine eigene Suche.
 
-[Suchlabor ausprobieren](https://werzingerma.github.io/#suchlabor) · [Hybride Suche](results/hybrid.md) · [Semantische Suche](results/semantic.md) · [Wortsuche](results/keyword.md) · [Ursprüngliche Messung](results/baseline.md) · [Entwicklungsfragen](data/dev.tsv)
+[Abschlussbericht](final.md) · [Suche im Terminal](#selbst-ausprobieren) · [Suchlabor lokal starten](#suchlabor-lokal-starten)
+
+In **Phase 01** habe ich die Suche meines damaligen Entwickler-Wikis nachgebaut. In **Phase 02** habe ich die Wortsuche verbessert und in **Phase 03** drei lokale Embedding-Modelle ausprobiert. In **Phase 04** habe ich untersucht, wann es sich lohnt, ein Modell dazuzunehmen. In **Phase 05** habe ich die Suche ins Wiki eingebaut.
+
+[Hybride Suche](results/hybrid.md) · [Semantische Suche](results/semantic.md) · [Wortsuche](results/keyword.md) · [Ursprüngliche Messung](results/baseline.md) · [Entwicklungsfragen](data/dev.tsv)
 
 ## Phase 10
 
-[Abschlussbericht mit interaktivem Vergleich](https://werzingerma.github.io/#suchprojekt) · [Vorab festgelegte Regeln](final-plan.md) · [Ergebnisse](results/final.md) · [Eingaben](data/final.tsv)
+[Vorab festgelegte Regeln](final-plan.md) · [Ergebnisse](results/final.md) · [Eingaben](data/final.tsv)
 
 In der normalen Suche probiere ich bei einer leeren Liste eine weitere Schreibweise aus. Dazu muss die gesamte Eingabe im Wörterbuch stehen. Die Suche zeigt an, welche Schreibweise den Treffer geliefert hat. Mit „F1-Score“ kann ich das ohne Modell ausprobieren. Der [Abschlussbericht](final.md) erklärt auch, warum ich die Schwelle bei 0,422 lasse.
 
@@ -18,9 +22,9 @@ Die 88 zusätzlichen Bezeichnungen stammen aus [Wikidata](https://www.wikidata.o
 
 ## Phase 09
 
-Warum finde ich den Artikel zur Klassifikation mit „F1“, aber nicht mit „F1-Score“? Im [interaktiven Vergleich](https://werzingerma.github.io/#kandidaten) kann ich die Worttreffer, den Grenzwert der Vektorsuche und die gemeinsame Liste für 210 Fragen durchgehen. Die 30 neuen Fragen testen gezielt das Wörterbuch. Ich werte sie getrennt von den älteren Fragen aus.
+Warum finde ich den Artikel zur Klassifikation mit „F1“, aber nicht mit „F1-Score“? Im [lokalen Vergleich](#suchlabor-lokal-starten) (`#kandidaten`) kann ich die Worttreffer, den Grenzwert der Vektorsuche und die gemeinsame Liste für 210 Fragen durchgehen. Die 30 neuen Fragen testen gezielt das Wörterbuch. Ich werte sie getrennt von den älteren Fragen aus.
 
-[Bericht](retrieval.md) · [Versuchsplan vor dem Lauf](https://github.com/werzingerma/wiki-search/commit/3fa8258) · [Wörterbuch](data/expansion.json) · [Alle Ergebnisse](results/retrieval.md)
+[Bericht](retrieval.md) · [Versuchsplan vor dem Lauf](https://github.com/werzingerma/wiki-search/commit/3fa82585b99fad8e5880f33b2a0dca2f9e10da4e) · [Wörterbuch](data/expansion.json) · [Alle Ergebnisse](results/retrieval.md)
 
 Nach `npm ci` berechnet `npm run benchmark:retrieval` die Ranglisten aus den gespeicherten Vektoren. Mit `npm run profile:retrieval` messe ich die Laufzeit ab dem fertigen Fragevektor. Die erste Runde wärmt die Indizes auf. In sieben weiteren Runden wechselt die Reihenfolge der Verfahren. Ich sortiere die 1.470 Zeiten je Variante und nehme den Wert an der aufgerundeten Position für das jeweilige Perzentil. Für die Vektorbytes zähle ich ausschließlich die Dokumentmatrix. Wer die zwei zusätzlichen Indizes und die neuen Fragevektoren mit dem lokalen Gemma-Modell aus Phase 03 neu berechnen will, startet `python semantic/retrieval.py` vor dem Benchmark.
 
@@ -36,9 +40,9 @@ Nach `npm ci` berechnet `npm run benchmark:retrieval` die Ranglisten aus den ges
 
 ## Phase 08
 
-Im [Versuch zum Re-Ranking](https://werzingerma.github.io/#reranking) kann ich für 180 Fragen zwischen der bisherigen Reihenfolge und der Neusortierung der ersten drei oder fünf Treffer wechseln. Bei der Agentenfrage aus Phase 07 landet die passende Antwort mit drei Kandidaten auf Platz eins, mit fünf auf Platz zwei. In der neuen Gegenprobe kommt eine richtige erste Antwort dazu. Bei vier Fragen fehlt die passende Antwort schon in der Ausgangsliste.
+In der [lokalen Demo](#suchlabor-lokal-starten) (`#reranking`) kann ich für 180 Fragen zwischen der bisherigen Reihenfolge und der Neusortierung der ersten drei oder fünf Treffer wechseln. Bei der Agentenfrage aus Phase 07 landet die passende Antwort mit drei Kandidaten auf Platz eins, mit fünf auf Platz zwei. In der neuen Gegenprobe kommt eine richtige erste Antwort dazu. Bei vier Fragen fehlt die passende Antwort schon in der Ausgangsliste.
 
-[Projektbericht](reranking.md) · [Versuchsplan vor dem Lauf](https://github.com/werzingerma/wiki-search/commit/72493e7) · [Neue Fragen](data/probe.tsv) · [Alle Varianten](results/rerank.md)
+[Projektbericht](reranking.md) · [Versuchsplan vor dem Lauf](https://github.com/werzingerma/wiki-search/commit/72493e722ba1df6d0c197b862a34b63534d152e5) · [Neue Fragen](data/probe.tsv) · [Alle Varianten](results/rerank.md)
 
 ### Ohne Modell-Download
 
@@ -60,7 +64,7 @@ Um alle Modellwerte lokal neu zu berechnen, starte ich `python semantic/rerank.p
 
 ## Phase 07
 
-Im [Projektbericht](report.md) gehe ich von der ersten MiniSearch-Konfiguration bis zum Test mit 50 zurückgelegten Fragen. Im [Portfolio](https://werzingerma.github.io/#wiki-search) kann ich die einzelnen Treffer durchgehen.
+Im [Projektbericht](report.md) gehe ich von der ersten MiniSearch-Konfiguration bis zum Test mit 50 zurückgelegten Fragen. Die [Ergebnistabelle](results/holdout.md) zeigt die einzelnen Treffer.
 
 Die Wortsuche beantwortet 29 von 43 Fragen auf Platz eins. Mit dem optionalen Fallback sind es 32. Vier Treffer kommen dazu und einer geht verloren. Bei den sieben Fragen ohne Antwort steigt die Zahl der Fehlalarme von zwei auf drei. Der Fallback brauchte 31 Modellanfragen. Die Variante, die Gemma nur bei leerer Wortliste aufruft, kommt mit 13 Anfragen auf dieselben Summen. Bei der Frage zur Maskierung und der zum Agenten liefern die beiden Varianten aber unterschiedliche erste Treffer.
 
@@ -70,7 +74,7 @@ Die Wortsuche beantwortet 29 von 43 Fragen auf Platz eins. Mit dem optionalen Fa
 2. Mit `npm run holdout` schreibe ich nur die [Abschlusstabellen](results/holdout.md) und die [Ranglisten](results/holdout.json) neu. `npm run benchmark` bleibt auf die Entwicklungsfragen beschränkt.
 3. Optional kann ich nach der [Python-Einrichtung](#eigene-fragen) mit `python semantic/download.py` alle drei Modelle laden und mit `python semantic/holdout.py` die Anfragevektoren neu berechnen. Dafür verwende ich jeweils den Interpreter der virtuellen Umgebung. Die Dokumentvektoren bleiben unverändert. Rundungsunterschiede zwischen Systemen können die Binärdateien verändern.
 
-Der [Auswertungsplan](evaluation-plan.md) steht seit [471b49a](https://github.com/werzingerma/wiki-search/commit/471b49a) fest. Das Skript kontrolliert vor der Messung die Prüfsummen des eingefrorenen Stands. Es übernimmt die sechs Schwellen aus Phase 04 und bestimmt keine neuen. Pro Ansicht laufen 51 Varianten. Die weiteren Vergleiche dienen der Einordnung. Auf diesen Fragen würde ich keine neue Konfiguration auswählen.
+Der [Auswertungsplan](evaluation-plan.md) steht seit [471b49a](https://github.com/werzingerma/wiki-search/commit/471b49a88783d3722f02bd7d253abc1bcd2fd590) fest. Das Skript kontrolliert vor der Messung die Prüfsummen des eingefrorenen Stands. Es übernimmt die sechs Schwellen aus Phase 04 und bestimmt keine neuen. Pro Ansicht laufen 51 Varianten. Die weiteren Vergleiche dienen der Einordnung. Auf diesen Fragen würde ich keine neue Konfiguration auswählen.
 
 Die folgenden Abschnitte beschreiben den jeweiligen Entwicklungsstand vor dem Abschlusstest. Die 50 Fragen sind seit Phase 07 ein Regressionstest. Für eine neue unabhängige Messung brauche ich einen frischen Fragensatz.
 
@@ -97,11 +101,38 @@ npm run check
 
 `npm run query` zeigt die ersten fünf Treffer der neuen Vollsuche und die bis zu drei Vorschläge für die Startseite. Mit `--compare` sehe ich auch die bisherige Suche und alle Zwischenschritte samt Suchbegriffen. Mit `npm run check` berechne ich die Ergebnisse im Speicher neu und vergleiche sie mit den gespeicherten Berichten. `npm run benchmark` schreibt die Berichte neu.
 
+## Suchlabor lokal starten
+
+Die letzte Angular-Version enthält die Vergleiche bis Phase 10. Ich verwende dafür Git, Node.js 22.15 und npm. In einem freien Ordner lade ich nur den benötigten Teil des damaligen Portfolios.
+
+```sh
+git clone --filter=blob:none --no-checkout https://github.com/werzingerma/werzingerma.github.io.git wiki-search-demo
+cd wiki-search-demo
+git sparse-checkout set _engineering
+git checkout --detach 6f2551675d870046493d7bf11d0befa1122934e2
+cd _engineering
+npm ci
+npm run build
+```
+
+Danach öffne ich `preview.html` im Browser und hänge `#suchlabor` an die Adresse an. Bei der Frage zur Temperatur kann ich die Schwelle von 0,422 auf 0,410 senken und direkt sehen, welcher Treffer dazukommt. Die Beispiele funktionieren ohne Modelldownload.
+
+| Ansicht | Adressende |
+| --- | --- |
+| Vollsuche | `preview.html#suche` |
+| Suchlabor | `preview.html#suchlabor` |
+| Erster Abschlusstest | `preview.html#wiki-search` |
+| Re-Ranking | `preview.html#reranking` |
+| Auswahl der Treffer | `preview.html#kandidaten` |
+| Abschlussvergleich | `preview.html#suchprojekt` |
+
+Für eigene Fragen mit dem Sprachmodell starte ich im selben Ordner `npm start` und öffne `http://localhost:4200/#suche`. Erst wenn ich die semantische Suche einschalte, lädt der Browser die Modelldaten.
+
 ## Phase 06
 
 ### Ab wann lohnt sich ein zusätzlicher Treffer?
 
-Im [Suchlabor](https://werzingerma.github.io/#suchlabor) starte ich mit der Frage zur Temperatur. Mit EmbeddingGemma und einer Schwelle von 0,422 bleibt die Liste der hybriden Suche leer. Wechsle ich auf 0,410, bekomme ich den Artikel über Sampling. Eigentlich würde ich die Schwelle jetzt so lassen.
+Im [Suchlabor](#suchlabor-lokal-starten) starte ich mit der Frage zur Temperatur. Mit EmbeddingGemma und einer Schwelle von 0,422 bleibt die Liste der hybriden Suche leer. Wechsle ich auf 0,410, bekomme ich den Artikel über Sampling. Eigentlich würde ich die Schwelle jetzt so lassen.
 
 Dann probiere ich „GitHub Rechnung als PDF herunterladen“. Im Wiki gibt es dafür keine Anleitung. Das Modell schlägt trotzdem meinen wissenschaftlichen Bericht vor. Dessen Ähnlichkeit zur Frage ist mit 0,421 sogar etwas höher als die des richtigen Sampling-Artikels zu seiner Frage. Mit einer einzigen Schwelle kann ich diese beiden Fälle also nicht so trennen, wie ich es gern hätte.
 
@@ -111,7 +142,7 @@ Im Diagramm wechsle ich deshalb zwischen „Richtiger erster Treffer“ und „F
 
 Beim Build übernehme ich die 100 Entwicklungsfragen samt Bewertungen und die fünf besten Dokumente pro Frage und Modell. Ich rechne dafür mit den gespeicherten Vektoren und behalte die ungerundeten Werte. „Angular Material“ ist ein guter Grund dafür. Der beste Gemma-Treffer liegt bei ungefähr 0,40965. Auf drei Stellen gerundet sieht er aus, als würde er die Schwelle von 0,410 schaffen.
 
-Beim Verschieben des Reglers berechnet der Browser die Trefferlisten und die Metriken neu. Für die Beispiele brauche ich weder Python noch einen Modelldownload. Der [Abgleich im Portfolio](https://github.com/werzingerma/werzingerma.github.io/blob/main/_engineering/scripts/test.mjs) prüft alle drei Modelle mit den beiden voreingestellten Schwellen gegen die Ergebnisse in diesem Repository.
+Beim Verschieben des Reglers berechnet der Browser die Trefferlisten und die Metriken neu. Für die Beispiele brauche ich weder Python noch einen Modelldownload. Der [Abgleich in der archivierten Demo](https://github.com/werzingerma/werzingerma.github.io/blob/6f2551675d870046493d7bf11d0befa1122934e2/_engineering/scripts/test.mjs) prüft alle drei Modelle mit den beiden voreingestellten Schwellen gegen die Ergebnisse in diesem Repository.
 
 Bei einer eigenen Frage fehlen mir die Relevanzurteile. Ich kann die Reihenfolge vergleichen, aber daraus keinen Recall berechnen. Dafür lasse ich auf Wunsch EmbeddingGemma lokal laufen. Im Suchlabor berechne ich die reine Modellliste auch bei vollständigen Worttreffern, damit ich sie danebenlegen kann. Die hybride Liste folgt weiterhin der Regel aus Phase 04.
 
@@ -119,7 +150,7 @@ Bei einer eigenen Frage fehlen mir die Relevanzurteile. Ich kann die Reihenfolge
 
 ### Was passiert im Browser?
 
-Bei „Mein Modell lernt auswendig“ steht Overfitting jetzt direkt an erster Stelle. Dafür reicht schon die Wortsuche. Zum Ausprobieren der zweiten Suche gebe ich in der [Vollsuche](https://werzingerma.github.io/#suche) „Warum ist mein Modell nur auf den Trainingsdaten gut?“ ein. Zuerst steht dort der Artikel über kleine Sprachmodelle. Wenn ich unter „Semantische Suche“ das Modell einschalte, rückt Overfitting nach vorne.
+Bei „Mein Modell lernt auswendig“ steht Overfitting jetzt direkt an erster Stelle. Dafür reicht schon die Wortsuche. Zum Ausprobieren der zweiten Suche gebe ich in der [lokalen Vollsuche](#suchlabor-lokal-starten) „Warum ist mein Modell nur auf den Trainingsdaten gut?“ ein. Zuerst steht dort der Artikel über kleine Sprachmodelle. Wenn ich unter „Semantische Suche“ das Modell einschalte, rückt Overfitting nach vorne.
 
 Die Wortsuche läuft bei jedem Tastendruck. Wenn der erste Treffer unvollständig ist oder die Liste leer bleibt, wartet die zweite Suche 350 ms nach der letzten Eingabe. Dann berechnet ein Web Worker die Einbettung der Frage mit ONNX Runtime und WebAssembly. Für die Dokumente liegen die Vektoren schon vor. Auch wenn die Berechnung ein bisschen dauert, kann ich weitertippen. Eine verspätete Antwort auf eine frühere Eingabe wird verworfen.
 
@@ -130,19 +161,19 @@ Für den ersten Start lädt der Browser rund 330 MB Modelldaten von Hugging Face
 - Ein neuer Absatz kann die Vektoren verändern, selbst wenn die Artikel-ID gleich bleibt. Deshalb prüft der Build den Inhalt aller Suchfelder gegen den Stand, aus dem ich die Vektoren berechnet habe. Bei einer Abweichung bleibt die Wortsuche aktiv und die Modelloption verschwindet bis zur nächsten Aktualisierung.
 - Eine lange Eingabe ist nicht automatisch ein guter Test für das Tokenlimit. Ich hatte 140-mal „Beispiel“ eingegeben. Die Wortsuche zählt das als einen bekannten Begriff und startet das Modell gar nicht. Erst mit einem unbekannten Wort lande ich tatsächlich im Test für zu lange Modellanfragen.
 
-Das Portfolio bindet die Suchlogik aus diesem Repository über einen festen Commit ein. Der [Browsertest](https://github.com/werzingerma/werzingerma.github.io/blob/main/_engineering/scripts/search-browser.mjs) vergleicht beide Eingabefelder mit den Ergebnissen aus Phase 02. Im optionalen Lauf mit dem echten Modell vergleiche ich die ersten fünf Treffer der 39 Fallback-Fragen mit Phase 04. Die 50 Abschlussfragen bleiben außen vor.
+Die archivierte Angular-Anwendung bindet die Suchlogik aus diesem Repository über einen festen Commit ein. Der [Browsertest](https://github.com/werzingerma/werzingerma.github.io/blob/6f2551675d870046493d7bf11d0befa1122934e2/_engineering/scripts/search-browser.mjs) vergleicht beide Eingabefelder mit den Ergebnissen aus Phase 02. Im optionalen Lauf mit dem echten Modell vergleiche ich die ersten fünf Treffer der 39 Fallback-Fragen mit Phase 04. Die 50 Abschlussfragen bleiben außen vor.
 
-[Einbindung in Angular](https://github.com/werzingerma/werzingerma.github.io/blob/main/_engineering/src/wiki-search.ts) · [Berechnung im Worker](https://github.com/werzingerma/werzingerma.github.io/blob/main/_engineering/src/embedding.worker.js)
+[Einbindung in Angular](https://github.com/werzingerma/werzingerma.github.io/blob/6f2551675d870046493d7bf11d0befa1122934e2/_engineering/src/wiki-search.ts) · [Berechnung im Worker](https://github.com/werzingerma/werzingerma.github.io/blob/6f2551675d870046493d7bf11d0befa1122934e2/_engineering/src/embedding.worker.js)
 
 ## Phase 04
 
 ### Wann lohnt sich die zweite Suche?
 
-„Warum ist mein Modell nur auf den Trainingsdaten gut?“ Die Wortsuche behält nach dem Kürzen drei Begriffe übrig. Der erste Treffer passt zu „Modell“ und „gut“. Ausgerechnet „Trainingsdaten“ fehlt. So lande ich bei [kleinen Sprachmodellen](https://werzingerma.github.io/#n57), obwohl ich eigentlich wissen möchte, warum mein Modell bei neuen Daten schlechter abschneidet.
+„Warum ist mein Modell nur auf den Trainingsdaten gut?“ Die Wortsuche behält nach dem Kürzen drei Begriffe übrig. Der erste Treffer passt zu „Modell“ und „gut“. Ausgerechnet „Trainingsdaten“ fehlt. So lande ich bei [kleinen Sprachmodellen](https://github.com/werzingerma/werzingerma.github.io/blob/00ecd085692bdfea921e9bda6e9b44dbc21974a8/_engineering/content/wissen/05.md#57-d-kleine-modelle-und-knowledge-distillation), obwohl ich eigentlich wissen möchte, warum mein Modell bei neuen Daten schlechter abschneidet.
 
-An der Stelle probiere ich einen **Fallback** aus. Ich schaue zuerst, wie viele Suchbegriffe der erste Worttreffer abdeckt. Fehlt mindestens einer oder ist die Liste leer, frage ich das Modell. Bei dieser Frage findet EmbeddingGemma [Overfitting](https://werzingerma.github.io/#n34) mit einer Ähnlichkeit von 0,517. Der Artikel kommt nach vorne. Mit den übrigen Worttreffern fülle ich freie Plätze auf. Schafft kein Vorschlag die Schwelle, bleibt die Wortsuche so, wie sie war.
+An der Stelle probiere ich einen **Fallback** aus. Ich schaue zuerst, wie viele Suchbegriffe der erste Worttreffer abdeckt. Fehlt mindestens einer oder ist die Liste leer, frage ich das Modell. Bei dieser Frage findet EmbeddingGemma [Overfitting](https://github.com/werzingerma/werzingerma.github.io/blob/00ecd085692bdfea921e9bda6e9b44dbc21974a8/_engineering/content/wissen/03.md#34-i-underfitting-overfitting-und-bias-variance) mit einer Ähnlichkeit von 0,517. Der Artikel kommt nach vorne. Mit den übrigen Worttreffern fülle ich freie Plätze auf. Schafft kein Vorschlag die Schwelle, bleibt die Wortsuche so, wie sie war.
 
-Was mir bei der Regel durchrutscht, sehe ich an „Wie finde ich Namen vor dem Aufruf eines Sprachmodells?“. Im ersten Artikel kommen alle vier gesuchten Wortstämme vor. Der Text handelt aber von Werkzeugen für Agenten. Die [Notiz zum Datenschutz](https://werzingerma.github.io/#pii) steht auf Platz zwei. Der Fallback springt gar nicht an.
+Was mir bei der Regel durchrutscht, sehe ich an „Wie finde ich Namen vor dem Aufruf eines Sprachmodells?“. Im ersten Artikel kommen alle vier gesuchten Wortstämme vor. Der Text handelt aber von Werkzeugen für Agenten. Die [Notiz zum Datenschutz](https://github.com/werzingerma/werzingerma.github.io/blob/00ecd085692bdfea921e9bda6e9b44dbc21974a8/_engineering/content/wissen/09.md#96-p-datenschutz-vor-dem-llm) steht auf Platz zwei. Der Fallback springt gar nicht an.
 
 ### Was passiert, wenn ich beide Listen zusammenlege?
 
@@ -202,7 +233,7 @@ Die Wortsuche aus Phase 02 hat 72 richtige erste Treffer und einen Fehlalarm. Oh
 
 Für die Schwelle entscheidet hier schon der zweithöchste Wert unter den 13 Negativfällen. Ich verwende zur Auswertung dieselben Fragen, mit denen ich die Schwelle eingestellt habe. Die geringe Zahl an Fehlalarmen ist dadurch vorgegeben. Ob die Regeln bei anderen Fragen halten, ist offen. Die 50 Abschlussfragen bleiben reserviert.
 
-Der knappe Fall ist für mich „Warum ändert sich die Antwort bei höherer Temperatur?“. EmbeddingGemma findet den richtigen [Abschnitt zum Sampling](https://werzingerma.github.io/#n52) mit 0,412. Die Frage „GitHub Rechnung als PDF herunterladen“ landet bei 0,421 im [Projekt für wissenschaftliche Berichte](https://werzingerma.github.io/#osws). Drehe ich die Schwelle hoch genug, um die falsche Anleitung zu entfernen, verliere ich vorher die richtige.
+Der knappe Fall ist für mich „Warum ändert sich die Antwort bei höherer Temperatur?“. EmbeddingGemma findet den richtigen [Abschnitt zum Sampling](https://github.com/werzingerma/werzingerma.github.io/blob/00ecd085692bdfea921e9bda6e9b44dbc21974a8/_engineering/content/wissen/05.md#52-i-sampling-temperature-top-k-und-top-p) mit 0,412. Die Frage „GitHub Rechnung als PDF herunterladen“ landet bei 0,421 im [Projekt für wissenschaftliche Berichte](https://github.com/werzingerma/werzingerma.github.io/blob/00ecd085692bdfea921e9bda6e9b44dbc21974a8/_engineering/content/osws.md). Drehe ich die Schwelle hoch genug, um die falsche Anleitung zu entfernen, verliere ich vorher die richtige.
 
 ### Vom Artikel zur Rangliste
 
@@ -370,7 +401,7 @@ Nach fünf Aufwärmrunden laufen 30 Durchgänge mit je 100 Entwicklungsanfragen 
 
 ## Gegen die Oberfläche prüfen
 
-Für den optionalen Abgleich brauche ich zusätzlich Chrome und eine lokale Kopie des Portfolios. Ich beginne im gemeinsamen übergeordneten Ordner der beiden Repositories.
+Dieser optionale Abgleich verwendet die ursprüngliche Suche aus Phase 01. Dafür brauche ich Chrome und eine separate Kopie des Portfolios. Ich beginne im gemeinsamen übergeordneten Ordner der beiden Repositories.
 
 ```sh
 git clone https://github.com/werzingerma/werzingerma.github.io.git

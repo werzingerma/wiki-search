@@ -1,6 +1,8 @@
 # Was bringt ein Sprachmodell in meiner Wiki-Suche?
 
-Für die Suche auf dieser Seite habe ich erst ein Wörterbuch gebaut und später ein Modell mit 330 MB eingebunden. Bei 50 zurückgelegten Fragen wollte ich wissen, wie oft ich mir den Download hätte sparen können.
+Für die Suche in meinem damaligen Wiki habe ich erst ein Wörterbuch gebaut und später ein Modell mit 330 MB eingebunden. Bei 50 zurückgelegten Fragen wollte ich wissen, wie oft ich mir den Download hätte sparen können.
+
+[Suchlabor lokal starten](README.md#suchlabor-lokal-starten) · `preview.html#wiki-search`
 
 ## Ein Wort zu viel
 
@@ -16,7 +18,7 @@ Für „Dropout“ hätte ich einfach den Artikel mit diesem Titel als richtig m
 
 Ich habe deshalb vor dem Vergleich pro Frage aufgeschrieben, welche Abschnitte ich selbst öffnen würde. Drei Punkte gebe ich für eine direkte Antwort, zwei für eine brauchbare Alternative und einen für Hintergrundwissen. Ab zwei Punkten zählt der Treffer. Wie viel diese Unterscheidung ausmacht, habe ich erst beim Auswerten gemerkt.
 
-Von 150 selbst formulierten Anfragen habe ich 100 für die Entwicklung benutzt. Mit denen konnte ich die Suche so oft ändern, wie ich wollte. Die anderen 50 lagen von Anfang an im öffentlichen Repository. Vor ihrer ersten Auswertung habe ich den [Versuchsplan und die Prüfsummen](https://github.com/werzingerma/wiki-search/blob/main/evaluation-plan.md) festgehalten. So lässt sich später prüfen, mit welchem Code, welchen Texten und welchen Schwellen ich gerechnet habe.
+Von 150 selbst formulierten Anfragen habe ich 100 für die Entwicklung benutzt. Mit denen konnte ich die Suche so oft ändern, wie ich wollte. Die anderen 50 lagen von Anfang an im öffentlichen Repository. Vor ihrer ersten Auswertung habe ich den [Versuchsplan und die Prüfsummen](evaluation-plan.md) festgehalten. So lässt sich später prüfen, mit welchem Code, welchen Texten und welchen Schwellen ich gerechnet habe.
 
 ## Was schon die Wortsuche schafft
 
@@ -32,7 +34,7 @@ Für die zweite Suche zerlege ich längere Artikel in überlappende Abschnitte. 
 
 Ich habe E5 Small, MiniLM und EmbeddingGemma ausprobiert. Auf den Entwicklungsfragen lag Gemma ohne Filter bei 77 von 87 beantwortbaren Fragen richtig. Bei allen 13 Fragen ohne Antwort hat es ebenfalls etwas vorgeschlagen. Auch der unpassendste Satz hat irgendwo einen nächsten Nachbarn.
 
-Die Schwelle dafür lässt sich im [Suchlabor](https://werzingerma.github.io/#suchlabor) verschieben. Ein Beispiel, bei dem ich mit dem Regler allein nicht weiterkomme, ist die Temperatur beim Sampling. Der passende Artikel erreicht 0,412. Eine Frage nach einer GitHub-Rechnung landet mit 0,421 beim Projekt über wissenschaftliche Berichte. Schließe ich die falsche Antwort aus, ist die richtige schon weg.
+Die Schwelle dafür lässt sich im [lokalen Suchlabor](README.md#suchlabor-lokal-starten) verschieben. Ein Beispiel, bei dem ich mit dem Regler allein nicht weiterkomme, ist die Temperatur beim Sampling. Der passende Artikel erreicht 0,412. Eine Frage nach einer GitHub-Rechnung landet mit 0,421 beim Projekt über wissenschaftliche Berichte. Schließe ich die falsche Antwort aus, ist die richtige schon weg.
 
 ## Wann ich die zweite Suche überhaupt brauche
 
@@ -72,11 +74,11 @@ einmal = maskieren(text)
 assert maskieren(einmal) == einmal
 ```
 
-Diese Eigenschaft heißt Idempotenz. Die Notiz zu [Property-based Testing](https://werzingerma.github.io/#n79) beginnt genau mit diesem Beispiel. In der Wortsuche fehlt sie unter den ersten fünf Treffern. Mit Gemma steht sie auf Platz eins. Hätte ich jeden thematisch verwandten Artikel als richtig gezählt, wäre mir diese Verbesserung entgangen.
+Diese Eigenschaft heißt Idempotenz. Die Notiz zu [Property-based Testing](https://github.com/werzingerma/werzingerma.github.io/blob/00ecd085692bdfea921e9bda6e9b44dbc21974a8/_engineering/content/wissen/08.md#79-e-property-based-testing-und-fuzzing) beginnt genau mit diesem Beispiel. In der Wortsuche fehlt sie unter den ersten fünf Treffern. Mit Gemma steht sie auf Platz eins. Hätte ich jeden thematisch verwandten Artikel als richtig gezählt, wäre mir diese Verbesserung entgangen.
 
 **„Wie unterscheide ich ein festes Programm von einem Agenten?“**
 
-Hier hätte ich die erste Antwort behalten sollen. Die Wortsuche liefert genau einen Treffer, [Workflow oder Agent](https://werzingerma.github.io/#n72). Er deckt drei der vier Begriffe ab. Das löst den Fallback aus. Jetzt steht ein Artikel über die Dokumentation von Agentenwerkzeugen vorne. Die richtige Antwort ist noch da, aber erst auf Platz drei.
+Hier hätte ich die erste Antwort behalten sollen. Die Wortsuche liefert genau einen Treffer, [Workflow oder Agent](https://github.com/werzingerma/werzingerma.github.io/blob/00ecd085692bdfea921e9bda6e9b44dbc21974a8/_engineering/content/wissen/07.md#72-i-workflow-oder-agent). Er deckt drei der vier Begriffe ab. Das löst den Fallback aus. Jetzt steht ein Artikel über die Dokumentation von Agentenwerkzeugen vorne. Die richtige Antwort ist noch da, aber erst auf Platz drei.
 
 Bei der Frage nach der nächsten Angular-Version passiert etwas anderes. Die Wortsuche lässt die Liste leer. Der Artikel über Secrets im Frontend erreicht mit Gemma rund 0,440 und kommt damit durch den Filter. Das ist der zusätzliche Fehlalarm. Die beiden anderen, zu SQL-Lizenzkosten und zur Zweifaktoranmeldung auf GitHub, stammen schon aus der Wortsuche.
 
@@ -96,4 +98,4 @@ Die Fragen und die Bewertungen kommen beide von mir. Außerdem reicht bei sieben
 
 Als Nächstes würde ich anderen Leuten eine konkrete Aufgabe geben und sie selbst formulieren lassen, wonach sie suchen. Gerade beim Beispiel mit dem Agenten interessiert mich, ob jemand den richtigen dritten Treffer noch öffnet oder vorher die Frage umschreibt.
 
-[Alle 50 Fragen und Ergebnisse](https://github.com/werzingerma/wiki-search/blob/main/results/holdout.md) · [Quellcode und Anleitung](https://github.com/werzingerma/wiki-search#phase-07) · [Suche ausprobieren](https://werzingerma.github.io/#suche)
+[Alle 50 Fragen und Ergebnisse](results/holdout.md) · [Quellcode und Anleitung](README.md#phase-07) · [Suche lokal starten](README.md#suchlabor-lokal-starten)
